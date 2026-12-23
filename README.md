@@ -1,0 +1,43 @@
+# Markowitz replication and robust portfolio ablation
+
+用 CVXPY 与 Clarabel 复现 Boyd 等人的 *Markowitz Portfolio Construction at Seventy*，并在同一份数据上分开检验均值保护和协方差保护。
+
+预测信号由未来五日收益加噪声构造，股票池存在幸存者偏差。实验用于比较配置规则，不能据此推断可交易收益。
+
+## 运行
+
+需要 macOS 或 Linux、Bash、curl 和 uv。项目锁定 Python 3.12。首次运行需要联网下载依赖和输入。每次运行都在 runs 下新建独立目录，并打印绝对路径。
+
+```bash
+git clone https://github.com/odsbaron/markowitz-repro.git
+cd markowitz-repro
+bash run.sh smoke
+```
+
+| 命令 | 计算范围 | 主要输出 |
+| --- | --- | --- |
+| `bash run.sh smoke` | 最后 1,800 行预热及回测，四组各 45 个交易日 | 验证 180 次求解、日期、持仓与净值 |
+| `bash run.sh ablation` | 四组各 4,436 日，独立复核资金账与风险上界 | `extension/summary.csv`、滚动波动、分年波动、回撤 |
+| `bash run.sh full` | 论文表 1、图 1–4、独立调参、表 2 九个规模与核验 | `comparison/`、`results/`、`logs/` |
+
+完整论文实验还需 Poppler 的 pdftotext。该命令包含 5 万资产的计时实验，耗时长且需要数 GiB 内存。年度调参默认 11 个并发任务，可用 `JOBS=2 bash run.sh full` 下调该阶段并发数。计时结果受机器与求解器影响。四组消融走单独的 ablation 命令。
+
+## 实验设计
+
+四组都调用作者的同一个优化模型，风险预算年化 10%。none 关闭两项保护，mean 按当日预测绝对值的第 20 百分位设定均值误差半径，cov 将协方差扰动系数设为 0.02，both 同时启用两项。回测保留价差和融资费用。短样本只供验证流程。
+
+- [四组组合构建](src/ablation.py) 与 [持仓、风险、资金核验](src/audit_extension.py)
+- [八种基准策略及补充情景](src/main_run.py) 与 [资金账复核](src/verify.py)
+- [二阶锥实现与年度调参](src/refit.py)、[CVXPY 调参对照](src/tune_exact.py) 和 [目标值核验](src/testcone.py)
+- [论文数据提取](src/reference.py)、[逐项对照](src/compare.py) 与 [完整性检测](src/qa.py)
+
+## 输入与版本
+
+原始数据、论文、作者代码和运行产物不随本仓库分发。[下载脚本](scripts/fetch.py) 从 [作者仓库固定版本](https://github.com/cvxgrp/markowitz-reference/tree/db09a5c9e36c5002e616517f1884a22756c2db20) 获取 19 个输入。完整实验额外获取 [2024 年 1 月 5 日作者公开稿](https://web.stanford.edu/~boyd/papers/pdf/markowitz.pdf)。脚本按 [SHA-256 清单](reference/sources.json) 校验后写入 inputs。若原文更新使校验失败，请使用相同版本的 PDF。使用上游代码、论文和数据须遵守各自授权及使用条款。
+
+也可以用已有文件初始化。下列目录须含 markowitz-reference/data、markowitz-reference/experiments 和 paper.pdf。只跑短样本或消融时可省略 PDF 及 --paper。
+
+```bash
+uv sync --frozen --python 3.12
+uv run --frozen python scripts/fetch.py --local /path/to/inputs --paper
+```

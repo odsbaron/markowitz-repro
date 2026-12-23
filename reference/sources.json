@@ -1,0 +1,22 @@
+{
+ "paper.pdf": "56f100aa22e018b1f2f8a9918f790a0c287c82a2bb05ec8cc3e6700c3c400c46",
+ "markowitz-reference/data/prices.csv": "515101031721e6dac6773a1975d59a716c9a8ad8be57f8773cfa6ab115ce7e7a",
+ "markowitz-reference/data/rf.csv": "647e746a6573eb9c3aaeb1fd3f0a5f1089372b0095d62ebb4ee790d2cc5f1c79",
+ "markowitz-reference/data/spreads.csv": "8a207ddd005fbf518736b7dd7194b390abc0f3dedf3345d59e7bb7a789433d49",
+ "markowitz-reference/data/volumes_shares.csv": "39edbb0a48de1702ade5590dddf06b4471d996ee5e79111c7eef5a5805411504",
+ "markowitz-reference/experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "markowitz-reference/experiments/backtest.py": "0f574b105fdb9c4b7d35536c85c880b0c3dacb83c8d3079eeeaf3cff84518360",
+ "markowitz-reference/experiments/markowitz.py": "adad0da1d10a1e025e9aee8239a617102118207197bc361dd3d9d3599f507bc2",
+ "markowitz-reference/experiments/scaling_large.py": "b7ead4ef5c2b1559f9ac5d05296a53a00b11ca08c12a8b0692200ae0ea164725",
+ "markowitz-reference/experiments/scaling_small.py": "fb62677d958c791b351115af15e12fb5dc8915f4b93acf0420e04ef5a5d7ae47",
+ "markowitz-reference/experiments/taming.py": "20c38ced8ac49ca230869a56bbfd55b071183d056675cc7ab2e4824350248c23",
+ "markowitz-reference/experiments/tuning_duals.py": "ed7bc7cded286283f4f18fdef25738610f3864e9ca23ca77642361b8fe68debe",
+ "markowitz-reference/experiments/tuning_example.py": "d76113563757bb229d36574879bb89515577fabafbe3c0e27ee7a78740d6b249",
+ "markowitz-reference/experiments/tuning_soft.py": "87d8a5ed359d709ed1fa4de19a6d1505e87834c34eb570f3b641b9a5f6120478",
+ "markowitz-reference/experiments/tuning_utils.py": "f2dd0ce8f11965cd46e1c4a468050e84c68dd5b692f35f5d788c2281ec114614",
+ "markowitz-reference/experiments/tuning_yearly_retune.py": "7313d570ac0f3ef7f76a1a47f5fda9f4c685b4c67a38200b3036e14a218c7bc7",
+ "markowitz-reference/experiments/utils.py": "ad3a3e2a761b08817ca402a3cace1083b1a731ad535fd5f5db8cee9207bcc8ef",
+ "markowitz-reference/experiments/yearly_metrics.py": "1caa6061a7a826af0b16a2c95e8dd993da9178e10a1e63722e1412031432c762",
+ "markowitz-reference/experiments/tuning_results/parameters.csv": "aa226deae449beb8ca6c8cae29c410365a48285de4c65be3dc970226d187642a",
+ "markowitz-reference/experiments/tuning_results/tuning_results.csv": "9ab0a70b27075137d9df5958b143b8b25ebbe52ac9edb44d11f0c14d51c0b55d"
+}
