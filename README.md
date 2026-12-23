@@ -4,6 +4,20 @@
 
 预测信号由未来五日收益加噪声构造，股票池存在幸存者偏差。实验用于比较配置规则，不能据此推断可交易收益。
 
+## 研究报告
+
+[Mean and Covariance Uncertainty in Robust Portfolio Optimization](report/Report.pdf) · [LaTeX 源文件](report/Report.tex) · [绘图脚本](report/figures.py)
+
+英文报告采用 APA 第 7 版学生论文格式，共 16 页。第 9 页对照八种配置规则和四组实验，第 10–12 页分析风险与回撤，第 13 页讨论参数敏感性。此版本为小组审阅稿，署名和日期尚未填写。
+
+三幅矢量图已随文提供，安装 XeLaTeX 和 latexmk 后可直接在仓库根目录编译。
+
+```bash
+(cd report && latexmk -xelatex Report.tex)
+```
+
+如需重绘，请先运行 `bash run.sh ablation`，将命令输出的实验目录作为参数传给 `uv run --frozen python report/figures.py`，再重新编译。报告附录中的 `verify.sh`、`rerun_extension.sh` 和 `reproduce.sh` 属于独立的课程复现包。本仓库的运行入口见下文。
+
 ## 运行
 
 需要 macOS 或 Linux、Bash、curl 和 uv。项目锁定 Python 3.12。首次运行需要联网下载依赖和输入。每次运行都在 runs 下新建独立目录，并打印绝对路径。

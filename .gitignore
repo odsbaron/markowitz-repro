@@ -13,3 +13,16 @@ comparison/
 *.zip
 *.pdf
 *.pptx
+
+# Version only the paper and the vector figures it uses.
+!/report/Report.pdf
+!/report/drawdowns.pdf
+!/report/profiles.pdf
+!/report/rolling.pdf
+/report/*.aux
+/report/*.fdb_latexmk
+/report/*.fls
+/report/*.log
+/report/*.out
+/report/*.synctex.gz
+/report/*.xdv
