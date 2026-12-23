@@ -5,7 +5,6 @@ Requires Pandoc (native Office Math) and python-pptx. No external inputs or netw
 
 import io
 import json
-import math
 import re
 import subprocess
 import zipfile
@@ -32,28 +31,28 @@ from pptx.util import Inches, Pt
 root = Path(__file__).resolve().parent
 tex = (root / "Portfolio_Risk.tex").read_text()
 notes = json.loads((root / "notes.json").read_text())
-frames = re.findall(r"\\begin\{frame\}(.*?)\\end\{frame\}", tex, re.DOTALL)
+frames = re.findall(r"\\begin\{frame\}(.*?)\\end\{frame\}", tex, re.DOTALL)[1:]
 assert (
     len(frames) == 17 and len(notes) == 17 and sum(n["seconds"] for n in notes) == 900
 )
 C = RGBColor.from_string
-ink = "18223C"
-indigo = "243B96"
-violet = "6339AD"
+ink = "101019"
+indigo = "3333B2"
+violet = "6840AB"
 pale = "DFE7FF"
 gray = "44516B"
 lt = "D4D8E9"
 white = "FFFFFF"
 palette = {"Muted": gray, "Indigo": indigo, "Blue": "295AC5", "Violet": violet}
-serif = "Times New Roman"
+serif = "Calibri"
 sans = "Arial"
 left = PP_ALIGN.LEFT
 center = PP_ALIGN.CENTER
 right = PP_ALIGN.RIGHT
 prs = Presentation()
 prs.slide_width = Inches(40 / 3)
-prs.slide_height = Inches(7.5)
-prs.core_properties.title = re.search(r"\\title\{(.+)\}", tex)[1]
+prs.slide_height = Inches(10)
+prs.core_properties.title = re.search(r"\\title\[[^]]+\]\{(.+)\}", tex)[1]
 prs.core_properties.author = "Optimization Methods in Finance | Group review draft"
 prs.core_properties.last_modified_by = "Group review"
 
@@ -174,118 +173,71 @@ def slide():
     fill(s.background.fill, white)
 
 
-def head(i, f):
-    section, title, src = commands(f, "Head")[0]
-    slide()
-    block(0, 0, 960, 96.6)
-    for j, (x, lab) in enumerate(
+def footer(i):
+    for j, (label, col) in enumerate(
         zip(
-            [48, 193, 377, 561, 745],
-            ["Theory", "Replication", "Experiment", "Discussion", "References"],
-        ),
-        1,
+            ["Group review draft", "Robust portfolio optimization", f"{i} / 18"],
+            ["191959", "262686", indigo],
+        )
     ):
-        active = j == int(section)
-        box(x, 7, 140, 24, lab, 14, white if active else pale, active, sans)
-        if active:
-            block(x, 34, 31, 1.7, white)
-    box(46, 43, 888, 43, title, 32, white, True)
-    block(48, 496, 864, 0.8, lt)
-    box(48, 501, 833, 28, src, 13.4, gray, False, sans)
-    box(859, 500, 53, 30, str(i), 15, indigo, True, sans, right)
+        block(320 * j, 697, 320, 23, col)
+        box(
+            320 * j + 4,
+            697,
+            309,
+            22,
+            label,
+            15,
+            white,
+            False,
+            serif,
+            right if j == 2 else center,
+        )
+
+
+def head(i, f):
+    _, title, src = commands(f, "Head")[0]
+    slide()
+    block(0, 0, 960, 73, indigo)
+    box(24, 1, 923, 68, title, 37, white)
+    box(30, 637, 901, 49, src, 17, gray)
+    footer(i)
     notes_for(i, plain(src))
 
 
 def opening():
     slide()
-    block(0, 0, 960, 540)
-    for j in range(16):
-        radius = 96 + j * 21
-        pts = []
-        for k in range(1025):
-            a = k * 2 * math.pi / 1024
-            u, v = radius * math.cos(a), 0.48 * radius * math.sin(a)
-            x = 954 + 0.559 * u - 0.829 * v
-            y = 312 - 0.829 * u - 0.559 * v
-            if 1 < x < 959 and 1 < y < 539:
-                pts.append((x, y))
-            elif pts:
-                if len(pts) > 3:
-                    path = s.shapes.build_freeform(*[Pt(n) for n in pts[0]])
-                    path.add_line_segments(
-                        [(Pt(x), Pt(y)) for x, y in pts[1:]], close=False
-                    )
-                    arc = path.convert_to_shape()
-                    arc.fill.background()
-                    arc.line.width = Pt(0.55)
-                    arc.line.color.rgb = C("8565B8")
-                pts = []
-    box(58, 49, 840, 29, "OPTIMIZATION METHODS IN FINANCE", 16, pale, True, sans)
-    block(58, 90, 842, 1, "B4B7E6")
+    for x, y, col in [(25, 182, "C7C7CC"), (18, 175, indigo)]:
+        panel = s.shapes.add_shape(
+            MSO_SHAPE.ROUNDED_RECTANGLE, Pt(x), Pt(y), Pt(924), Pt(165)
+        )
+        panel.adjustments[0] = 0.055
+        panel.line.fill.background()
+        fill(panel.fill, col)
     box(
-        56,
-        117,
-        848,
-        144,
+        46,
+        186,
+        868,
+        96,
         "Mean and Covariance Uncertainty\nin Robust Portfolio Optimization",
-        44,
+        39,
         white,
-        True,
+        align=center,
     )
-    box(
-        58,
-        265,
-        843,
-        55,
-        "A replication of Boyd et al. (2024) and a four-condition experiment",
-        24,
-        pale,
-    )
-    box(
-        58,
-        376,
-        815,
-        74,
-        "HSBC Business School, Peking University\nModule 2, 2026–2027",
-        19,
-        white,
-        False,
-        sans,
-    )
-    box(
-        58,
-        479,
-        820,
-        30,
-        "Group review draft    ·    AI-assisted research and writing",
-        14,
-        pale,
-        False,
-        sans,
-    )
+    box(42, 282, 876, 43, "Optimization Methods in Finance", 29, white, align=center)
+    for y, title, size in [
+        (380, "Group review draft", 28),
+        (440, "HSBC Business School, Peking University", 22),
+        (498, "Module 2, 2026–2027", 25),
+        (556, "AI-assisted research and writing", 20),
+    ]:
+        box(50, y, 860, 40, title, size, align=center)
+    footer(1)
     notes_for(1, "Boyd et al. (2024)")
 
 
-def cap(f):
-    n, t = commands(f, "IrisCap")[0]
-    p = box(48, 113, 878, 32)
-    run(p, n + "    ", 17, indigo, True, sans)
-    run(p, plain(t), 21, italic=True)
-
-
-def finding(f):
-    box(48, 424, 866, 64, commands(f, "Finding")[0][0], 21, indigo, True)
-
-
-def note(f, y):
-    p = box(48, y, 864, 44 if y < 376 else 38, anchor=MSO_ANCHOR.TOP)
-    run(p, "Note. ", 17.2, gray, italic=True)
-    run(p, plain(commands(f, "Note")[0][0]), 17.2, gray)
-
-
-def table(f):
-    i = int(commands(f, "IrisCap")[0][0].split()[-1])
-    cap(f)
+def table(f, page):
+    i = {8: 1, 9: 2, 10: 3, 16: 4}[page]
     body = f.split("\\Data{", 1)[1].split("\n}", 1)[0].split("\n", 1)[1]
     rows = [
         [plain(z.strip()) for z in v.split("&")]
@@ -298,9 +250,9 @@ def table(f):
         3: [202, 229, 244, 189],
         4: [220, 220, 235, 189],
     }[i]
-    row_height = {1: 34, 2: 39, 3: 39, 4: 32}[i]
+    row_height = {1: 40, 2: 45, 3: 45, 4: 46}[i]
     tb = s.shapes.add_table(
-        len(rows), len(widths), Pt(48), Pt(154), Pt(864), Pt(len(rows) * row_height)
+        len(rows), len(widths), Pt(48), Pt(155), Pt(864), Pt(len(rows) * row_height)
     ).table
     tb.first_row = tb.horz_banding = False
     for a, w in enumerate(widths):
@@ -340,22 +292,19 @@ def table(f):
                 else right
             )
             run(p, t, 19 if i == 3 else 20, indigo if not k else ink, not k)
-    note(f, 161 + len(rows) * row_height)
 
 
 def plot(f, i):
-    cap(f)
     line = i == 12
     d = CategoryChartData()
     if line:
         d.categories = [str(i) for i in range(2007, 2023)]
         for name, pts in zip(
-            ["Mean only", "Covariance only", "Both"], commands(f, "YearPlot")[0]
+            ["Mean only", "Covariance only", "Both"],
+            commands(f, "YearPlot")[0],
+            strict=True,
         ):
-            vals = [
-                round((float(y) - 0.57) / 0.129 + 5, 4)
-                for y in re.findall(r",([\d.]+)\)", pts)
-            ]
+            vals = [float(y) for y in re.findall(r",([\d.]+)\)", pts)]
             assert len(vals) == 16
             d.add_series(name, vals)
         d.add_series("Target", [10] * 16)
@@ -378,9 +327,9 @@ def plot(f, i):
     chart = s.shapes.add_chart(
         XL_CHART_TYPE.LINE if line else XL_CHART_TYPE.COLUMN_CLUSTERED,
         Pt(43),
-        Pt(149),
+        Pt(166 if i != 2 else 195),
         Pt(871),
-        Pt(221),
+        Pt(222),
         d,
     ).chart
     chart.has_title = False
@@ -430,11 +379,9 @@ def plot(f, i):
         dl.font.color.rgb = C(ink)
         for point, item in zip(chart.series[0].points, items):
             fill(point.format.fill, palette[item[3]])
-    note(f, 375)
 
 
-def equation(formula, key):
-    num = numbers[key]
+def equation(formula, key, w, h, cy):
     # Remove TeX alignment markers so other Office readers cannot print them.
     formula = formula.replace("&", "").replace(r"\bar r", r"\overline{r}")
     data = subprocess.check_output(
@@ -445,16 +392,6 @@ def equation(formula, key):
         xml = ET.fromstring(z.read("ppt/slides/slide1.xml"))
     m = xml.find(".//{http://schemas.microsoft.com/office/drawing/2010/main}m")
     assert m is not None
-    w, h, cy = {
-        "basic": (635, 46, 207),
-        "weights": (356, 69, 365),
-        "mean": (470, 96, 248),
-        "bound": (605, 54, 205),
-        "risk": (532, 52, 369),
-        "joint": (477, 151, 260),
-        "forecast": (485, 87, 245),
-        "soft": (475, 90, 245),
-    }[key]
     p = box(480 - w / 2, cy - h / 2, w, h, align=center)
     p._p.getparent().find(qn("a:bodyPr")).set("wrap", "none")
     p.font.size = Pt(23)
@@ -465,54 +402,89 @@ def equation(formula, key):
             el.insert(len(el) - 1, prop)
         prop.set("sz", "2300")
     p._p.append(m)
-    box(860, cy - 35, 52, 70, f"({num})", 19, ink, False, serif, right)
+    if key:
+        box(
+            854, cy - 32, 72, 64, "(" + numbers[key] + ")", 24, ink, False, serif, right
+        )
 
 
-def theory(f, i):
-    for j, (name, body) in enumerate(commands(f, "Claim")):
-        y = 112 if j == 0 else {3: 238, 4: 307, 5: 245, 6: 341, 7: 307, 14: 307}[i]
-        box(48, y, 864, 26, name, 18, violet, True, sans)
-        h = 33 if (i in (3, 5, 6) and j == 0) or (i == 6 and j == 1) else 54
-        box(48, y + 27, 864, h, body, 20.5)
-    for formula, key in commands(f, "Eq"):
-        equation(formula, key)
+# Text baselines and formula sizes in points on the 4:3 lecture layout.
+point_tops = {
+    2: [105, 434, 519],
+    3: [100, 235, 431],
+    4: [116, 253, 396, 536],
+    5: [92, 193, 311, 490],
+    6: [105, 370, 518],
+    7: [108, 238, 506],
+    8: [417, 517],
+    9: [421, 516],
+    10: [410, 519],
+    11: [410, 510],
+    12: [409, 502],
+    13: [410, 518],
+    14: [105, 250, 451, 554],
+    15: [420, 517],
+    16: [317, 411, 516],
+    17: [112, 249, 374, 500],
+}
+math_boxes = {
+    3: [(622, 46, 197), (453, 86, 362), (190, 75, 565)],
+    4: [(443, 39, 195), (438, 41, 338), (469, 63, 472)],
+    5: [(626, 43, 152), (483, 61, 257), (435, 38, 382), (448, 38, 441), (415, 54, 564)],
+    6: [(467, 167, 263), (415, 40, 467)],
+    7: [(517, 38, 198), (489, 70, 359), (688, 45, 458)],
+    14: [(756, 45, 206), (441, 91, 383), (420, 44, 516)],
+}
 
 
-def pairs(f, i):
-    for j, (name, body) in enumerate(commands(f, "Pair")):
-        y = 285 + 64 * j if i == 16 else 110 + 78 * j
-        box(48, y, 179, 66, name, 17 if i == 16 else 18, violet, True, sans)
-        box(232, y, 680, 66, body, 19.4 if i == 16 else 20.5)
+def lecture(f, i):
+    points = commands(f, "Point")
+    assert len(points) == len(point_tops[i])
+    for (body,), y in zip(points, point_tops[i]):
+        ball = s.shapes.add_shape(MSO_SHAPE.OVAL, Pt(41), Pt(y + 11), Pt(12), Pt(12))
+        ball.line.fill.background()
+        ball.fill.gradient()
+        for stop, col in zip(ball.fill.gradient_stops, ("8080D5", "191959")):
+            stop.color.rgb = C(col)
+        box(
+            68,
+            y,
+            854,
+            110,
+            body,
+            24.5 if i in (11, 12, 16) else 25,
+            anchor=MSO_ANCHOR.TOP,
+        )
+    maths = [args(l) for l in f.splitlines() if l.startswith((r"\Eq{", r"\Derive{"))]
+    for fields, rect in zip(maths, math_boxes.get(i, []), strict=True):
+        equation(fields[0], fields[1] if len(fields) > 1 else None, *rect)
+    if commands(f, "Caption"):
+        box(28, 94, 904, 48, commands(f, "Caption")[0][0], 25, indigo, align=center)
+    if r"\Data{" in f:
+        table(f, i)
+    if r"\Bars{" in f or r"\YearPlot{" in f:
+        plot(f, i)
 
 
 def refs(f):
     for j, (auth, source, url) in enumerate(commands(f, "IrisRef")):
-        p = box(48, 109 + 76 * j, 864, 74, anchor=MSO_ANCHOR.TOP)
+        p = box(48, 101 + 105 * j, 864, 103, anchor=MSO_ANCHOR.TOP)
         prop = p._p.get_or_add_pPr()
         prop.set("marL", str(Pt(24)))
         prop.set("indent", str(-Pt(24)))
-        run(p, plain(auth) + " ", 17.1)
+        run(p, plain(auth) + " ", 19.2)
         journal, other = source.split(r"\textup")
-        run(p, journal, 17.1, italic=True)
-        run(p, other[1:-1].replace("--", "–") + ". ", 17.1)
+        run(p, journal, 19.2, italic=True)
+        run(p, other[1:-1].replace("--", "–") + ". ", 19.2)
         p.add_line_break()
-        run(p, url, 16.6, indigo).hyperlink.address = url
+        run(p, url, 17.6, indigo).hyperlink.address = url
 
 
 opening()
 for i, f in enumerate(frames, 2):
     head(i, f)
-    if commands(f, "Eq"):
-        theory(f, i)
-    if commands(f, "Pair"):
-        pairs(f, i)
-    if commands(f, "IrisCap"):
-        if r"\Data{" in f:
-            table(f)
-        else:
-            plot(f, i)
     if i == 18:
         refs(f)
     else:
-        finding(f)
+        lecture(f, i)
 prs.save(root / "Portfolio_Risk.pptx")

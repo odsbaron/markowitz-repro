@@ -1,62 +1,79 @@
 % !TeX program = pdflatex
-\documentclass[10pt,aspectratio=169,t]{beamer}
+\documentclass[11pt,aspectratio=43]{beamer}
 \usetheme{Iris}
-\title{Mean and Covariance Uncertainty in Robust Portfolio Optimization}
-\subtitle{A replication of Boyd et al. (2024) and a four-condition experiment}
-\author{Group review draft}
-\institute{HSBC Business School, Peking University}
-\date{Module 2, 2026--2027}
+\title[Robust portfolio optimization]{Mean and Covariance Uncertainty in Robust Portfolio Optimization}
+\subtitle{Optimization Methods in Finance}
+\author[Group review draft]{Group review draft}
+\institute[]{HSBC Business School, Peking University}
+\date[]{Module 2, 2026--2027\\[1em]\scriptsize AI-assisted research and writing}
 \begin{document}
-\TitleFrame
-\section{Theory}
+\begin{frame}\titlepage\end{frame}
+\section{Portfolio choice}
 \begin{frame}
-\Head{1}{The Gap Between Forecast and Realized Risk}{Boyd et al. (2024, Table 1). Local replication in report Table 2.}
-\IrisCap{Figure 1}{Annualized Volatility Relative to the 10\% Risk Budget}
-\Bars{20}{5}{\%}{3.2/10.00/Forecast target/Muted,7.63/14.47/Basic portfolio/Blue,12.06/9.03/Joint protection/Violet}
-\Note{The target constrains predicted risk. The other two bars use simulated daily returns.}
-\Finding{How much of the decline in volatility comes from protecting against covariance errors, and how much from protecting expected returns?}
+\Head{1}{Research question and outline}{Boyd et al. (2024, Table 1). Local replication, report Table 2.}
+\Point{The annual risk limit is 10\%. Realized volatility in the simulation depends on the allocation rule.}
+\Bars{20}{5}{\%}{3.2/10.00/Risk target/Muted,7.63/14.47/Basic portfolio/Blue,12.06/9.03/Joint protection/Violet}
+\Point{How much of the decline comes from uncertainty in expected returns? How much comes from covariance uncertainty?}
+\Point{We derive the robust problem, replicate the published portfolios and vary the two protections independently.}
+\CiteLine
 \end{frame}
 \begin{frame}
-\Head{1}{Portfolio Choice Under Estimated Risk}{Markowitz (1952) and Boyd et al. (2024). Report, Equations 1--2.}
-\Claim{Budget and risk constraints}{Choose stock weights and cash subject to a daily volatility limit.}
-\Eq{\max_{w,c}\ \mu^\top w \quad \text{subject to}\quad \|B^\top w\|_2\leq\tau,\quad \mathbf{1}^\top w+c=1}{basic}
-\Claim{Closed-form solution}{With positive definite covariance and a nonzero forecast vector, the Cauchy--Schwarz bound holds with equality at}
-\Eq{w^*=\frac{\tau\,\Sigma^{-1}\mu}{\sqrt{\mu^\top\Sigma^{-1}\mu}},\qquad \Sigma=BB^\top.}{weights}
-\Finding{Low estimated risk amplifies positions in Equation \eqref{eq:weights}. Peak leverage was 9.33.}
+\Head{1}{Portfolio choice under a volatility constraint}{Markowitz (1952) and Boyd et al. (2024, Equation 1). Report, p. 4.}
+\Point{Let the stock weights and the cash weight satisfy the budget constraint. Cash has zero return in the objective.}
+\Eq{\max_{w,c}\ \mu^\top w \quad\text{subject to}\quad \|B^\top w\|_2\leq\tau,\quad \mathbf{1}^\top w+c=1 .}{basic}
+\Point{Assume positive definite covariance and a nonzero return forecast. By the Cauchy--Schwarz inequality,}
+\Derive{\begin{aligned}\mu^\top w&=(\Sigma^{-1/2}\mu)^\top(\Sigma^{1/2}w)\\ &\leq\sqrt{\mu^\top\Sigma^{-1}\mu}\,\|B^\top w\|_2,\quad \Sigma=BB^\top.\end{aligned}}
+\Point{At the maximum the two vectors are positively collinear and the risk limit binds. Hence}
+\Eq{w^*=\frac{\tau\Sigma^{-1}\mu}{\sqrt{\mu^\top\Sigma^{-1}\mu}} .}{weights}
+\CiteLine
 \end{frame}
 \begin{frame}
-\Head{1}{Mean Uncertainty and Gross Exposure}{Boyd et al. (2024, Equation 16). Report, Equation 3.}
-\Claim{Proposition 1. Worst-case expected return}{Each error varies independently inside its interval. The least favorable sign opposes the position.}
-\Eq{\begin{aligned}\min_{|\delta_i|\leq\rho_i}(\mu+\delta)^\top w&=\mu^\top w-\sum_i\rho_i|w_i|,\\ \delta_i^*&=-\rho_i\operatorname{sign}(w_i).\end{aligned}}{mean}
-\Claim{Implication for the experiment}{The common radius is the daily 20th percentile of absolute stock forecasts. The penalty in Equation \eqref{eq:mean} is proportional to gross exposure.}
-\Finding{For a fully invested long-only portfolio, the deduction is constant. Cash and short positions allow it to vary.}
+\Head{1}{Worst-case expected return}{Boyd et al. (2024, Equation 16). Report, p. 4.}
+\Point{Suppose the errors belong to a box. For fixed weights,}
+\Derive{|\delta_i|\leq\rho_i\quad\Longrightarrow\quad \delta_iw_i\geq-\rho_i|w_i|.}
+\Point{The same error vector attains all the lower bounds. Take}
+\Derive{\delta_i^*=-\rho_i\operatorname{sign}(w_i),\qquad i=1,\ldots,n.}
+\Point{Summing over assets gives}
+\Eq{\min_{|\delta_i|\leq\rho_i}(\mu+\delta)^\top w =\mu^\top w-\sum_i\rho_i|w_i| .}{mean}
+\Point{A common radius penalizes gross exposure. For a fully invested long-only portfolio without cash, this penalty is constant.}
+\CiteLine
 \end{frame}
 \begin{frame}
-\Head{1}{A Sharp Bound on Portfolio Variance}{Goldfarb and Iyengar (2003) and Boyd et al. (2024, Equations 17--18). Report, Equations 4--5.}
-\Claim{Proposition 2. Variance bound}{Bound each covariance error by 2\% of the product of the two forecast volatilities.}
-\Eq{w^\top\Delta w\leq\eta\sum_{i,j}s_i s_j|w_i||w_j|=\eta(s^\top|w|)^2,\qquad s_i=\sqrt{\Sigma_{ii}}.}{bound}
-\Claim{Attainment}{The scaled outer product of signed volatilities attains the bound in Equation \eqref{eq:bound} and is positive semidefinite.}
-\Eq{\sigma_{\mathrm{wc}}(w)=\sqrt{\|B^\top w\|_2^2+\eta(s^\top|w|)^2},\qquad \eta=0.02.}{risk}
-\Finding{Both legs of a long--short trade contribute to worst-case risk.}
+\Head{1}{Worst-case variance and attainment}{Boyd et al. (2024, Equations 17--18). Report, p. 5.}
+\Point{Consider symmetric covariance perturbations satisfying}
+\Derive{\Sigma+\Delta\succeq0,\quad |\Delta_{ij}|\leq\eta s_i s_j,\quad s_i=\sqrt{\Sigma_{ii}},\quad\eta\geq0.}
+\Point{Bounding each term in the quadratic form gives}
+\Eq{w^\top\Delta w\leq\eta\sum_{i,j}s_i s_j|w_i||w_j| =\eta(s^\top|w|)^2 .}{bound}
+\Point{To attain the upper bound, take}
+\Derive{v_i=s_i\operatorname{sign}(w_i),\qquad \Delta^*=\eta vv^\top\succeq0.}
+\Derive{w^\top\Delta^*w=\eta(v^\top w)^2=\eta(s^\top|w|)^2.}
+\Point{Adding nominal variance and taking the square root yields}
+\Eq{\sigma_{\mathrm{wc}}(w)=\sqrt{\|B^\top w\|_2^2+\eta(s^\top|w|)^2} .}{risk}
+\CiteLine
 \end{frame}
 \begin{frame}
-\Head{1}{Joint Robust Optimization as a Cone Program}{Boyd et al. (2024, Equations 16--18). Report, Equation 6.}
-\Claim{Second-order cone formulation}{Bound the absolute weights from above to combine Equations \eqref{eq:mean} and \eqref{eq:risk}.}
-\Eq{\begin{aligned}\max_{w,c,u}\quad &\mu^\top w-\rho^\top u\\ \text{subject to}\quad &\mathbf{1}^\top w+c=1,\quad -u\leq w\leq u,\\ &\left\|\begin{pmatrix} B^\top w\\ \sqrt{\eta}\,s^\top u\end{pmatrix}\right\|_2\leq\tau.\end{aligned}}{joint}
-\Claim{Equivalence}{Tight bounds preserve feasibility without reducing the objective.}
-\Finding{Zero uncertainty in both inputs recovers the basic model in Equation \eqref{eq:basic}.}
+\Head{1}{Equivalent second-order cone program}{Goldfarb and Iyengar (2003). Formulation from report Equations 3, 5 and 6.}
+\Point{Introduce auxiliary variables that bound absolute positions. Combining Equations \eqref{eq:mean} and \eqref{eq:risk} gives}
+\Eq{\begin{aligned} \underset{w,c,u}{\operatorname{maximize}}\quad&\mu^\top w-\rho^\top u\\ \text{subject to}\quad&\mathbf{1}^\top w+c=1,\quad -u\leq w\leq u,\\ &\left\|\begin{pmatrix}B^\top w\\ \sqrt{\eta}\,s^\top u\end{pmatrix}\right\|_2\leq\tau . \end{aligned}}{joint}
+\Point{For any feasible point, reduce the bounds to the absolute weights. Since both coefficient vectors are nonnegative,}
+\Derive{\rho^\top|w|\leq\rho^\top u,\qquad s^\top|w|\leq s^\top u.}
+\Point{This preserves feasibility and cannot reduce the objective. Conversely, every robust portfolio admits these tight bounds.}
+\CiteLine
 \end{frame}
 \section{Replication}
 \begin{frame}
-\Head{2}{Sample Construction and Synthetic Forecasts}{Boyd et al. (2024, Section 5.1) and Stanford University Convex Optimization Group (2026). Report, Equation 7.}
-\Claim{Sample and estimation}{The sample covers 74 stocks and 4,436 rebalances from September 2006 to September 2023. The covariance estimator uses a half-life of 125 observations.}
-\Eq{\begin{aligned}\mu_{it}&=a(\bar r_{i,t+1:t+5}+\varepsilon_{it}),\qquad a=0.15^2,\\ \operatorname{Var}(\varepsilon_{it})&=\operatorname{Var}(\bar r_i)(1-a)/a.\end{aligned}}{forecast}
-\Claim{Common signal}{Equation \eqref{eq:forecast} adds Gaussian noise to the next five days' average return. Every allocation rule uses the same noise draws, spreads and financing terms.}
-\Finding{Future returns and full-sample variance enter the forecasts. The simulation isolates allocation choices under a common signal.}
+\Head{2}{Data and construction of the return forecast}{Boyd et al. (2024, Section 5.1) and Stanford University Convex Optimization Group (2026).}
+\Point{We observe 74 stocks on 6,191 dates. After the exclusions and estimation window, we have}
+\Derive{6{,}191-1{,}250-500-5=4{,}436\quad\text{rebalances}.}
+\Point{The covariance estimate uses past returns with a half-life of 125 observations. The forecast uses the next five returns.}
+\Derive{\bar r_{i,t+1:t+5}=\frac{1}{5}\sum_{j=1}^5 r_{i,t+j},\qquad a=0.15^2.}
+\Eq{\mu_{it}=a(\bar r_{i,t+1:t+5}+\varepsilon_{it}),\quad \operatorname{Var}(\varepsilon_{it})=\operatorname{Var}(\bar r_i)(1-a)/a .}{forecast}
+\Point{We fix the Gaussian draws across portfolios. Future returns and full-sample variance estimates preclude a live trading interpretation.}
+\CiteLine
 \end{frame}
 \begin{frame}
-\Head{2}{Agreement With the Published Results}{Boyd et al. (2024, Table 1). Replication diagnostics in the report, pp. 8--9.}
-\IrisCap{Table 1}{Selected Comparisons at the Published Precision}
+\Head{2}{Replication at the reported precision}{Boyd et al. (2024, Table 1). Report, pp. 8--9.}
+\Caption{Published and replicated estimates}
 \Data{10.3}{llrrc}{
 \bld{Strategy} & \bld{Metric} & \bld{Published} & \bld{Local} & \bld{Match}\\\midrule
 Basic & Volatility & 14.5\% & 14.47\% & Yes\\
@@ -65,12 +82,13 @@ Joint protection & Turnover & 458.8 & 458.71 & No\\
 Turnover limit & Drawdown & 25.0\% & 24.45\% & No\\
 Annual replay & Sharpe ratio & 4.65 & 4.646 & Yes\\
 }
-\Note{The comparison includes eight portfolios and six metrics each. The table shows five of the 48 entries.}
-\Finding{Thirty-nine of 48 entries match after rounding. Tighter solver tolerances leave the turnover-limited drawdown at 24.45\%.}
+\Point{Of 48 entries across eight rules, 39 agree after rounding to the precision in the manuscript. The table shows five entries.}
+\Point{Tighter solver tolerances leave the turnover-limited drawdown at 24.45\%. Annual turnover is a multiple of net asset value.}
+\CiteLine
 \end{frame}
 \begin{frame}
-\Head{2}{Leverage Limits as a Benchmark}{Jagannathan and Ma (2003) motivate the constraint comparison. Local results from report Table 2.}
-\IrisCap{Table 2}{Risk and Performance Under Alternative Constraints}
+\Head{2}{A leverage constraint as a benchmark}{Jagannathan and Ma (2003) motivate the comparison. Results from report Table 2.}
+\Caption{Local results under alternative constraints}
 \Data{10.4}{lrrrr}{
 \bld{Allocation rule} & \bld{Volatility} & \bld{Max drawdown} & \bld{Peak leverage} & \bld{Sharpe ratio}\\\midrule
 Basic & 14.47\% & 78.90\% & 9.33 & 0.19\\
@@ -78,92 +96,98 @@ Leverage limit & 11.85\% & 14.93\% & 1.63 & 1.86\\
 Turnover limit & 11.82\% & 24.45\% & 6.53 & 1.53\\
 Joint protection & 9.03\% & 24.68\% & 3.18 & 1.64\\
 }
-\Note{The 1.60 leverage cap applies to planned weights. Paying the spread reduces posttrade net asset value and can raise measured leverage.}
-\Finding{The leverage cap produced a smaller drawdown and a higher Sharpe ratio. Joint protection brought volatility closer to 10\%.}
+\Point{The leverage cap of 1.60 applies before spread costs. The subsequent reduction in net asset value raises measured leverage.}
+\Point{The leverage limit gives a smaller drawdown. Joint protection gives volatility closer to 10\%.}
+\CiteLine
 \end{frame}
-\section{Experiment}
+\section{Factorial experiment}
 \begin{frame}
-\Head{3}{Factorial Design for Forecast Uncertainty}{Four-condition experiment. Report, Table 1 and Equation 6.}
-\IrisCap{Table 3}{Mean and Covariance Uncertainty by Condition}
+\Head{3}{A two-by-two experiment}{Report, Table 1 and Equation 6. All four models use the same CVXPY formulation.}
+\Caption{Uncertainty parameters by condition}
 \Data{10.3}{llrl}{
-\bld{Protection} & \bld{Mean radius} & \bld{Covariance coefficient} & \bld{Risk constraint}\\\midrule
+\bld{Protection} & \bld{Mean radius} & \bld{Cov. coefficient} & \bld{Risk constraint}\\\midrule
 Neither & Zero & 0 & Nominal\\
 Mean only & 20th percentile & 0 & Nominal\\
 Covariance only & Zero & 0.02 & Worst case\\
 Both & 20th percentile & 0.02 & Worst case\\
 }
-\Note{All four conditions use the same optimizer, dates, forecasts, spreads, and 10\% annual risk budget. The percentile is computed from absolute forecasts across stocks.}
-\Finding{All 17,744 daily optimizations returned optimal solutions. Both repeated conditions matched the earlier volatility estimates within 0.001 percentage points.}
+\Point{The nonzero mean radius is the 20th percentile of absolute forecasts across stocks. Each condition uses the same 10\% annual risk target.}
+\Point{All 17,744 solves returned optimal status. The two repeated conditions match the earlier volatility estimates to within 0.001 percentage points.}
+\CiteLine
 \end{frame}
 \begin{frame}
-\Head{3}{Conditional Effects on Realized Volatility}{Four-condition experiment. Report, Table 3 and Figure 1.}
-\IrisCap{Figure 2}{Annualized Volatility by Form of Protection}
+\Head{3}{Conditional effects on realized volatility}{Report, Table 3 and Figure 1. Contrasts use unrounded data.}
+\Caption{Annualized volatility by condition}
 \Bars{20}{5}{\%}{2.61/14.47/Neither/Muted,5.94/13.94/Mean only/Blue,9.27/8.77/Covariance only/Indigo,12.6/9.03/Both/Violet}
-\Note{The interaction is 0.80 percentage points. All contrasts use unrounded estimates.}
-\Finding{Covariance protection reduced volatility by 5.70 percentage points without mean protection and by 4.90 points with it.}
+\Point{Covariance protection lowers volatility by 5.70 percentage points without mean protection and 4.90 points with it.}
+\Point{Mean protection lowers volatility by 0.54 points without covariance protection and raises it by 0.26 with it. The interaction is 0.80 points.}
+\CiteLine
 \end{frame}
 \begin{frame}
-\Head{3}{Volatility and Distance From the Risk Target}{Annual observations from the four-condition experiment. Rolling estimates from report Table 4.}
-\IrisCap{Figure 3}{Annualized Volatility in the 16 Complete Calendar Years}
-\YearPlot{(1.090,1.871030)(1.946,2.793650)(2.802,1.629503)(3.658,1.154525)(4.514,1.301017)(5.370,1.458513)(6.226,1.420265)(7.082,1.311144)(7.938,1.566899)(8.794,1.675878)(9.650,1.643796)(10.506,1.811986)(11.362,1.558256)(12.218,2.604149)(13.074,1.319000)(13.930,1.639926)}{(1.090,1.233886)(1.946,1.575439)(2.802,0.961450)(3.658,0.750884)(4.514,0.887766)(5.370,0.795415)(6.226,0.993726)(7.082,0.898331)(7.938,0.982723)(8.794,0.977756)(9.650,1.134130)(10.506,1.194812)(11.362,0.960419)(12.218,1.447200)(13.074,0.783753)(13.930,0.970777)}{(1.090,1.295599)(1.946,1.647279)(2.802,1.005865)(3.658,0.773614)(4.514,0.919113)(5.370,0.816880)(6.226,1.020919)(7.082,0.931445)(7.938,1.022842)(8.794,0.999312)(9.650,1.177655)(10.506,1.219463)(11.362,0.984890)(12.218,1.478947)(13.074,0.791338)(13.930,0.981974)}
-\Note{The 4,184 rolling windows share observations. The comparison is descriptive.}
-\Finding{Volatility was lower with covariance protection alone than with both in all 16 years. Joint protection reduced the mean absolute rolling gap from 2.04 to 1.97 percentage points.}
+\Head{3}{Volatility relative to the risk target}{Annual simulation estimates, 2007--2022. Rolling statistics from report Table 4.}
+\Caption{Annualized volatility in 16 complete calendar years}
+\YearPlot{(0,15.085459060448814)(1,22.23763068527799)(2,13.213173374147347)(3,9.531220133892692)(4,10.666795687578452)(5,11.887658759547714)(6,11.591164218514146)(7,10.745257584664921)(8,12.72791325424483)(9,13.572727154261521)(10,13.323988282319407)(11,14.627845656538405)(12,12.66089078348194)(13,20.768600991871253)(14,10.806225496064721)(15,13.293993825735503)}{(0,10.146402445145524)(1,12.794059535350833)(2,8.034451065634386)(3,6.402176932479818)(4,7.4632503388635545)(5,6.747361985569874)(6,8.284696036574287)(7,7.545231968517742)(8,8.199375873825586)(9,8.160891876137546)(10,9.373100262940879)(11,9.84349417258372)(12,8.026523073790194)(13,11.800018777288019)(14,6.65696620568831)(15,8.106754545847915)}{(0,10.624754959655075)(1,13.35096974843143)(2,8.37883263232085)(3,6.578445543451168)(4,7.706263445475053)(5,6.9137929172091575)(6,8.495522676859583)(7,7.801923413152939)(8,8.510431401429683)(9,8.328002698482138)(10,9.710521207855594)(11,10.03458639296778)(12,8.21621641837147)(13,12.046095748777454)(14,6.715845274006568)(15,8.193587357513298)}
+\Point{Covariance protection alone yields lower volatility than joint protection in all 16 years.}
+\Point{For 4,184 overlapping windows of 252 returns, the mean absolute distance to the 10\% target is 2.04 percentage points with covariance protection alone and 1.97 with both.}
+\CiteLine
 \end{frame}
 \begin{frame}
-\Head{3}{Drawdown Under Joint Protection}{Four-condition experiment. Report, Table 3 and Figure 2.}
-\IrisCap{Figure 4}{Maximum Peak-to-Trough Loss by Form of Protection}
+\Head{3}{Maximum drawdown}{Report, Table 3 and Figure 2. Losses are positive magnitudes.}
+\Caption{Largest peak-to-trough loss by condition}
 \Bars{100}{20}{\%}{2.61/78.90/Neither/Muted,5.94/61.08/Mean only/Blue,9.27/26.68/Covariance only/Indigo,12.6/24.68/Both/Violet}
-\Note{Drawdown is reported as a positive loss relative to the previous peak in net asset value.}
-\Finding{Adding mean protection to the covariance-protected portfolio reduced the deepest loss by 2.00 percentage points, even as volatility rose by 0.26 points.}
+\Point{Adding mean protection to the covariance model reduces the largest loss by 2.00 percentage points, although volatility rises by 0.26 points.}
+\Point{The trough occurs on January 14, 2008 with covariance protection alone and on October 16, 2007 with both protections.}
+\CiteLine
 \end{frame}
-\section{Discussion}
+\section{Sensitivity and discussion}
 \begin{frame}
-\Head{4}{Soft Constraints in the Markowitz++ Model}{Boyd et al. (2024, Section 5.3). Report, Equation 8 and Table 5.}
-\Claim{Penalized objective}{The extended model deducts holding and trading costs from worst-case return. It also penalizes excess risk, leverage and turnover.}
-\Eq{\begin{aligned}&R_{\mathrm{wc}}-\gamma_h H-\gamma_c C-\gamma_r[\sigma_{\mathrm{wc}}-\tau]_+\\ &\quad{}-\gamma_L[L-1.6]_+-\gamma_T[T-25/252]_+.\end{aligned}}{soft}
-\Claim{Turnover penalty}{The positive part charges only the excess above each target. Turnover equals half the sum of absolute changes in stock weights.}
-\Finding{The sensitivity test varies only the turnover coefficient in Equation \eqref{eq:soft}. Both specifications retain the same threshold and units.}
+\Head{4}{Soft constraints in Markowitz++}{Boyd et al. (2024, Section 5.3). Report, Equation 8.}
+\Point{The extended model includes interest on cash. Define worst-case return, gross leverage and one-way turnover by}
+\Derive{R_{\mathrm{wc}}=\mu^\top w+r_f c-\rho^\top|w|,\quad L=\|w\|_1,\quad T=\tfrac12\|w-w_{\mathrm{pre}}\|_1.}
+\Point{Retain the budget and box constraints. With holding costs and trading costs denoted by H and C, maximize}
+\Eq{\begin{aligned} &R_{\mathrm{wc}}-\gamma_h H-\gamma_c C-\gamma_r[\sigma_{\mathrm{wc}}-\tau]_+\\ &\quad{}-\gamma_L[L-1.6]_+-\gamma_T[T-25/252]_+ . \end{aligned}}{soft}
+\Point{Here the positive part charges only excess exposure.}
+\Derive{[x]_+=\max\{x,0\},\qquad \tau=0.10/\sqrt{252}.}
+\Point{Convex penalties with nonnegative weights preserve concavity of the maximization objective.}
+\CiteLine
 \end{frame}
 \begin{frame}
-\Head{4}{Sensitivity to the Turnover Penalty}{Boyd et al. (2024, Section 5.3) and Stanford University Convex Optimization Group (2026). Report, Table 5.}
-\IrisCap{Figure 5}{Annual Turnover in the Fixed-Parameter Markowitz++ Model}
+\Head{4}{Sensitivity to the turnover penalty}{Boyd et al. (2024, Section 5.3) and Stanford University Convex Optimization Group (2026). Report, Table 5.}
+\Caption{Annual turnover as a multiple of net asset value}
 \Bars{100}{20}{\(\times\)}{4.39/28.03/Code coefficient (0.0050)/Blue,10.87/88.88/Paper coefficient (0.0025)/Violet}
-\Note{Turnover is annualized as a multiple of net asset value. All other parameters remain fixed.}
-\Finding{Halving the penalty more than tripled annual turnover. The available records do not establish why the two coefficients differ.}
+\Point{Only the coefficient on excess turnover in Equation \eqref{eq:soft} changes. The daily threshold stays fixed.}
+\Point{Halving the coefficient more than triples annual turnover. The available records do not establish the reason for the discrepancy.}
+\CiteLine
 \end{frame}
 \begin{frame}
-\Head{4}{Path Dependence in Parameter Selection}{Boyd et al. (2024, Figure 2). Independent calibration and replay in the report, p. 13.}
-\IrisCap{Table 4}{Training Scores at the Third Trial of the Parameter Search}
+\Head{4}{Path dependence in parameter selection}{Boyd et al. (2024, Figure 2). Local CVXPY search and annual calibration, report p. 13.}
+\Caption{Training Sharpe ratios at trial 3}
 \Data{10.5}{lrrl}{
 \bld{Search path} & \bld{Starting score} & \bld{Candidate score} & \bld{Decision}\\\midrule
 Saved search & 4.895 & 4.907 & Accept\\
 Local search & 4.921 & 4.852 & Reject\\
 }
-\Note{The trial reduces the holding-cost multiplier from 1.0 to 0.8.}
-\Gap
-\Pair{Test scores}{Replay yielded 5.985. The new search ended at 4.516 after 34 trials.}
-\Gap
-\Pair{Annual calibration}{Over 21 windows, Sharpe ratios were 4.646 for replay and 4.826 for independent selection.}
-\Finding{A small difference in the training score changed the next candidate.}
+\Point{Reducing the holding-cost multiplier from 1.0 to 0.8 improves the saved score but lowers the local score.}
+\Point{Test Sharpe ratios are 5.985 for replay and 4.516 for the local selection at trial 26. The search stops at trial 34.}
+\Point{In the separate 21-window calibration, the full-period Sharpe ratios are 4.646 for replay and 4.826 for independent tuning.}
+\CiteLine
 \end{frame}
 \begin{frame}
-\Head{4}{Discussion and Conclusions}{Report, Tables 3--4 and Discussion. AI-assisted group review draft.}
-\Pair{Risk control}{Covariance protection alone produced the lowest volatility (8.77\%) and the fewest rolling target exceedances (20.75\%).}
-\Gap
-\Pair{Target tracking}{Joint protection gave a smaller mean absolute gap from 10\% and the lowest drawdown among the four experimental conditions.}
-\Gap
-\Pair{Interpretation}{Forecasts use future returns. The sample retains surviving stocks, and trading costs exclude market impact.}
-\Gap
-\Pair{Further research}{Repeat the experiment with lagged forecasts, point-in-time membership, and several uncertainty radii.}
-\Finding{The preferred allocation depends on how the investor values deviations below the risk target.}
+\Head{4}{Conclusions and limitations}{Report, Tables 2--4 and Discussion. Results are conditional on one simulated signal.}
+\Point{Covariance protection alone produces the lowest realized volatility (8.77\%) and the fewest rolling target exceedances (20.75\%) among the four conditions.}
+\Point{Joint protection brings the rolling estimate closer to the target on average. It also gives the smallest drawdown among these four conditions.}
+\Point{A leverage cap yields a smaller drawdown than any of the four experimental portfolios. The ranking depends on the risk criterion.}
+\Point{The sample retains surviving stocks and excludes market impact. A further test would use lagged forecasts, historical index membership and multiple noise draws.}
+\CiteLine
 \end{frame}
 \section{References}
 \begin{frame}
-\Head{5}{References}{Supporting material for discussion. See the report appendix for the software versions and verification procedure.}
+\Head{5}{References}{Equation and table references to Boyd et al. follow the January 5, 2024 manuscript.}
 \IrisRef{Boyd, S., Johansson, K., Kahn, R., Schiele, P., \& Schmelzer, T. (2024). Markowitz portfolio construction at seventy.}{The Journal of Portfolio Management, 50\textup{(8), 117--160}}{https://doi.org/10.3905/jpm.2024.50.8.117}
 \IrisRef{Goldfarb, D., \& Iyengar, G. (2003). Robust portfolio selection problems.}{Mathematics of Operations Research, 28\textup{(1), 1--38}}{https://doi.org/10.1287/moor.28.1.1.14260}
 \IrisRef{Jagannathan, R., \& Ma, T. (2003). Risk reduction in large portfolios: Why imposing the wrong constraints helps.}{The Journal of Finance, 58\textup{(4), 1651--1683}}{https://doi.org/10.1111/1540-6261.00580}
 \IrisRef{Markowitz, H. (1952). Portfolio selection.}{The Journal of Finance, 7\textup{(1), 77--91}}{https://doi.org/10.1111/j.1540-6261.1952.tb01525.x}
 \IrisRef{Stanford University Convex Optimization Group. (2026).}{Markowitz reference implementation \textup{(Commit db09a5c9) [Computer software]. GitHub}}{https://github.com/cvxgrp/markowitz-reference/tree/db09a5c9e36c5002e616517f1884a22756c2db20}
+\CiteLine
 \end{frame}
 \end{document}

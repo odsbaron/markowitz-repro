@@ -57,7 +57,7 @@
   {
     "speaker": "C",
     "seconds": 60,
-    "text": "The chart compares the three protected portfolios in each complete calendar year. Covariance protection alone stays below the joint portfolio in all sixteen years, but both cross ten percent in stress periods. We also examine trailing windows of two hundred fifty-two returns. Covariance protection alone exceeds ten percent in about twenty-one percent of windows. The joint portfolio exceeds it in about twenty-three percent. The joint portfolio has a smaller average absolute distance from target because it also reduces undershooting. These windows overlap heavily, so the frequencies describe this path. They are not independent trials."
+    "text": "The chart compares the three protected portfolios in each complete calendar year. Covariance protection alone stays below the joint portfolio in all sixteen years, but both exceed ten percent in 2008 and 2020. We also examine trailing windows of two hundred fifty-two returns. Covariance protection alone exceeds ten percent in about twenty-one percent of windows. The joint portfolio exceeds it in about twenty-three percent. The joint portfolio has a smaller average absolute distance from target because it also reduces undershooting. These windows overlap heavily, so the frequencies describe this path. They are not independent trials."
   },
   {
     "speaker": "C",
@@ -67,7 +67,7 @@
   {
     "speaker": "C",
     "seconds": 45,
-    "text": "Equation eight describes a separate model with soft targets. R is worst-case return. H and C represent holding and trading costs. The remaining terms penalize only positive deviations above the risk, gross leverage and turnover targets. In particular, T is half the sum of absolute changes in stock weights. The daily turnover threshold is twenty-five divided by two hundred fifty-two. We hold this definition and threshold fixed and vary only the last coefficient."
+    "text": "Equation eight describes a separate model with soft targets. Worst-case return now includes interest on the cash position, unlike the basic model. H and C represent holding and trading costs. The remaining terms penalize only positive deviations above the risk, gross leverage and turnover targets. In particular, T is half the sum of absolute changes in stock weights. The daily turnover threshold is twenty-five divided by two hundred fifty-two. We hold this definition and threshold fixed and vary only the last coefficient."
   },
   {
     "speaker": "C",
@@ -77,7 +77,7 @@
   {
     "speaker": "C",
     "seconds": 50,
-    "text": "At trial three the saved training score rises after cutting the holding-cost multiplier. The local score falls, so the local algorithm rejects the same proposal. Subsequent proposals depend on that decision. In this example, the saved parameters score five point nine eight five on the test set. A fresh search stops at trial thirty-four with a lower test score. The twenty-one-window annual exercise is separate and slightly favors independent selection."
+    "text": "In trial three the holding-cost coefficient falls from one to zero point eight. The saved candidate improves the training Sharpe ratio. In the local CVXPY calculation, the proposed value scores four point eight five two, below the starting score of four point nine two one. This changes subsequent proposals. Replaying the saved parameters gives a test Sharpe ratio of five point nine eight five. The new search selects trial twenty-six and stops at trial thirty-four. The annual comparison covers twenty-one windows and uses a different evaluation period."
   },
   {
     "speaker": "C",

@@ -70,20 +70,21 @@ We first replicated the eight allocation rules in Table 1 of Boyd et al. (2024).
 
 \levelone{Theoretical Framework}{framework}
 \leveltwo{Portfolio Choice Under Estimated Risk}
-Let \(w\) denote the vector of risky asset weights, \(c\) the cash weight, \(\mu\) the expected return vector, and \(\Sigma=BB^\top\) the estimated covariance matrix. As in the basic allocation rule of Boyd et al. (2024), cash absorbs the residual budget and has zero expected return in the objective. The simulated account accrues interest on cash. For a daily risk limit \(\tau\), the investor solves
+Let \(w\) denote the vector of risky asset weights, \(c\) the cash weight, \(\mu\) the expected return vector, and \(\Sigma=BB^\top\) the estimated covariance matrix. As in the basic allocation rule of Boyd et al. (2024), cash absorbs the residual budget and has zero expected return in the objective. The simulated account accrues interest on cash. For a daily risk limit \(\tau>0\), the investor solves
 \begin{equation}
 \max_{w,c}\ \mu^\top w
 \quad\text{subject to}\quad \|B^\top w\|_2\leq\tau,\quad \mathbf{1}^\top w+c=1 .
 \label{eq:basic}
 \end{equation}
-If \(\Sigma\) is positive definite and \(\mu\ne 0\), the Cauchy--Schwarz inequality gives the upper bound \(\tau\sqrt{\mu^\top\Sigma^{-1}\mu}\) on the objective. The portfolio attaining this bound is
+For \(\Sigma\succ0\) and \(\mu\ne0\), Cauchy--Schwarz gives \(\mu^\top w=(\Sigma^{-1/2}\mu)^\top(\Sigma^{1/2}w)\leq\tau\sqrt{\mu^\top\Sigma^{-1}\mu}\). Equality requires a binding risk limit and positive collinearity of the two vectors. Thus
 \begin{equation}
  w^*=\frac{\tau\Sigma^{-1}\mu}{\sqrt{\mu^\top\Sigma^{-1}\mu}} .
+\label{eq:weights}
 \end{equation}
-The inverse covariance matrix places greater weight on directions with low estimated variance. For example, a long position in one stock and a short position in another may have little estimated risk when the two returns are highly correlated. A decline in that correlation can expose the portfolio to a large loss.
+Cash equals \(1-\mathbf{1}^\top w^*\). A near-zero eigenvalue amplifies exposure in the corresponding direction if the forecast has a nonzero projection onto it.
 
 \leveltwo{Uncertainty in Expected Returns}
-Following Boyd et al. (2024, Equation 16), suppose the error in the expected return of asset \(i\) lies in the interval \([-\rho_i,\rho_i]\). For any fixed portfolio, the least favorable error is negative for a long position and positive for a short position. Minimizing over the intervals gives
+Following Boyd et al. (2024, Equation 16), suppose the error in the expected return of asset \(i\) lies in the interval \([-\rho_i,\rho_i]\). For fixed \(w\), each term satisfies \(\delta_iw_i\geq-\rho_i|w_i|\). The errors \(\delta_i^*=-\rho_i\operatorname{sign}(w_i)\) attain all bounds simultaneously, so
 \begin{equation}
 \min_{|\delta_i|\leq\rho_i}(\mu+\delta)^\top w
 =\mu^\top w-\sum_i\rho_i|w_i| .
@@ -96,8 +97,9 @@ Let \(s_i=\sqrt{\Sigma_{ii}}\) denote the forecast volatility of asset \(i\). Co
 \begin{equation}
 w^\top\Delta w\leq\eta\sum_{i,j}s_i s_j|w_i||w_j|
 =\eta(s^\top|w|)^2 .
+\label{eq:bound}
 \end{equation}
-Define \(v_i=s_i\operatorname{sign}(w_i)\). The perturbation \(\eta vv^\top\) satisfies every entrywise bound, is positive semidefinite, and attains the upper bound. The worst-case volatility is therefore
+Define \(v_i=s_i\operatorname{sign}(w_i)\). Then \(\Delta^*=\eta vv^\top\succeq0\) satisfies every bound and \(v^\top w=s^\top|w|\), giving equality in Equation~\ref{eq:bound}. The worst-case volatility is therefore
 \begin{equation}
 \sigma_{\mathrm{wc}}(w)=\sqrt{\|B^\top w\|_2^2+\eta(s^\top|w|)^2} .
 \label{eq:risk}
@@ -124,8 +126,9 @@ The synthetic signal follows the experiment in Boyd et al. (2024). Let \(\bar r_
 \begin{equation}
  \mu_{it}=a(\bar r_{i,t+1:t+5}+\varepsilon_{it}),\quad
  \operatorname{Var}(\varepsilon_{it})=\operatorname{Var}(\bar r_i)(1-a)/a .
+\label{eq:forecast}
 \end{equation}
-The code estimates the variance of the forward average over the input sample and draws zero-mean Gaussian noise with seed 1. We kept the draws identical across conditions. The use of future returns and full-sample information limits the interpretation of the results to a controlled comparison of allocation rules.
+The code estimates each forward-average variance after excluding the first 1,250 rows and draws zero-mean Gaussian noise with seed 1. We kept the draws identical across conditions. The use of future returns and full-sample information limits the interpretation of the results to a controlled comparison of allocation rules.
 
 \leveltwo{Experimental Design}
 We reproduced the published benchmark strategies using the authors' data and public code. We used the saved annual parameters for the tuned portfolio and evaluated independent parameter selection separately. For the replication comparison, we rounded each local estimate to the precision of the corresponding entry in the original table.
@@ -146,19 +149,20 @@ Both & \(Q_{.20}(|\mu|)\) & 0.02 & Worst case\\
 \leveltwo{Trading Costs and Outcome Measures}
 Each account began with 1 million currency units. Cash accrued interest at the reference rate. Short positions incurred that rate plus 5 percentage points per year over the actual calendar interval. Each trade incurred half the quoted spread on its absolute value. The simulator omitted market impact. Realized returns include these charges even though the four objectives omit explicit costs.
 
-We annualized returns using \(A=4{,}436\times365.25/D\), where \(D\) denotes the number of elapsed calendar days. This gave approximately 260.95 observations per year. The daily risk budget was \(0.10/\sqrt{A}\). Annualized arithmetic return equaled the daily mean multiplied by \(A\). We multiplied the daily sample standard deviation by \(\sqrt{A}\) to obtain annualized volatility. The Sharpe ratio used the mean and standard deviation of daily excess returns with the same square-root scaling.
+The 4,436 posttrade portfolio values gave 4,435 daily returns. We annualized them using \(A=4{,}436\times365.25/D\), where \(D\) denotes the number of elapsed calendar days. This gave approximately 260.95 observations per year. The hard daily risk budget was \(0.10/\sqrt{A}\). Annualized arithmetic return equaled the daily mean multiplied by \(A\). We multiplied the daily sample standard deviation by \(\sqrt{A}\) to obtain annualized volatility. The Sharpe ratio used the mean and standard deviation of daily excess returns with the same square-root scaling.
 
-We defined gross leverage as the sum of absolute stock weights. Annual turnover equaled the annualized average of half the absolute traded value relative to net asset value (NAV), excluding the initial purchases from the numerator. Maximum drawdown measured the largest proportional decline in NAV from its previous peak. We report drawdown magnitudes as positive losses in tables.
+We defined gross leverage as the sum of absolute stock weights. Turnover averaged half the absolute traded value divided by posttrade net asset value (NAV) across all 4,436 dates, with zero recorded on the first date, then scaled by \(A\). Maximum drawdown measured the largest proportional decline in NAV from its previous peak. We report drawdown magnitudes as positive losses in tables.
 
 For each window of 252 daily returns, we computed annualized volatility and its absolute deviation from 10\%. We also recorded the proportion of windows above 10\%. The 4,184 windows overlap by 251 observations on successive dates. We use these frequencies descriptively and report the 16 complete calendar years separately. The Appendix describes the accounting checks and computational environment.
 
 \leveltwo{Parameter Sensitivity}
-The extended Markowitz++ model in Boyd et al. (2024) penalizes violations of risk, leverage, and turnover targets. Let \(z=w-w_{\mathrm{pre}}\), \(L=\|w\|_1\), \(T=\|z\|_1/2\), and \([x]_+=\max(x,0)\). With worst-case return \(R_{\mathrm{wc}}\), holding costs \(H\), and trading costs \(C\), the model maximizes
+In Markowitz++ (Boyd et al., 2024), let \(z=w-w_{\mathrm{pre}}\), \(L=\|w\|_1\), \(T=\|z\|_1/2\), and \([x]_+=\max(x,0)\). Here \(R_{\mathrm{wc}}=\mu^\top w+r_f c-\rho^\top |w|\) includes cash interest at rate \(r_f\), unlike Equation~\ref{eq:mean}. With estimated holding and trading costs \(H\) and \(C\), the model maximizes
 \begin{equation}
 \begin{aligned}
  &R_{\mathrm{wc}}-\gamma_h H-\gamma_c C-\gamma_r[\sigma_{\mathrm{wc}}-\tau]_+\\
  &\quad{}-\gamma_L[L-1.6]_+-\gamma_T[T-25/252]_+ .
 \end{aligned}
+\label{eq:soft}
 \end{equation}
 The nonnegative penalty coefficients preserve concavity. Hard bounds on stocks, trades, and cash remain in force. The soft risk target is \(0.10/\sqrt{252}\) per day. To examine the sensitivity of realized trading to the turnover penalty, we held the remaining parameters fixed and compared the coefficient in the manuscript with the coefficient in the public implementation.
 
@@ -225,7 +229,7 @@ Mean only &10.00\%&21.15\%&93.55\%&3.63&15/16\\
 Covariance only &6.97\%&10.00\%&20.75\%&2.04&3/16\\
 Both &7.27\%&10.00\%&22.63\%&1.97&4/16\\
 \end{values}
-\tnote{Forecasts are averages of annualized, risk forecasts before spread deductions. The gap is the absolute difference between trailing annualized volatility and 10\%, averaged across 252-observation windows. The final column covers 2007--2022. pp = percentage points.}
+\tnote{Forecasts average annualized risk before spread deductions. The gap is the absolute difference between trailing annualized volatility and 10\%, averaged across 252-observation windows. The final column covers 2007--2022. pp = percentage points.}
 \end{apafloat}\end{table}
 
 Covariance protection alone produced lower realized volatility than joint protection in all 16 complete calendar years. The covariance-only portfolio exceeded the target in 20.75\% of trailing windows, compared with 22.63\% for the joint portfolio. The joint portfolio had a smaller mean absolute deviation from the target (1.97 vs. 2.04 percentage points). The ranking thus depended on whether shortfalls relative to the target counted as errors.
@@ -238,7 +242,7 @@ Covariance protection alone produced lower realized volatility than joint protec
 Figure~\ref{fig:rolling} shows periods in which realized volatility exceeded the target despite covariance protection. Using calendar years, the jointly protected portfolio realized volatility of 13.35\% in 2008 and 12.05\% in 2020. The unprotected portfolio realized 23.38\% and 21.51\%, respectively.
 
 \leveltwo{Turnover Penalties and Parameter Selection}
-Boyd et al. (2024, Section 5.3) reported a turnover coefficient of 0.0025. The public code used 0.005 (Stanford University Convex Optimization Group, 2026). The difference matters because the coefficient determines the cost of exceeding the turnover target.
+Boyd et al. (2024, Section 5.3) reported a turnover coefficient of 0.0025. The fixed-parameter experiment used 0.005 (Stanford University Convex Optimization Group, 2026). The difference matters because the coefficient determines the cost of exceeding the turnover target.
 
 Halving the coefficient while retaining the same turnover definition and threshold increased annual turnover from 28.03 to 88.88 times NAV (Table~\ref{tab:penalty}). The records do not establish whether an earlier version used a different turnover convention.
 \begin{table}[!htbp]\begin{apafloat}
@@ -251,9 +255,9 @@ Coefficient & Turnover & Volatility & Peak leverage & Sharpe ratio\\\midrule
 \tnote{Turnover and volatility are annualized. Both simulations use half the sum of absolute trade weights to define turnover. All other coefficients are fixed.}
 \end{apafloat}\end{table}
 
-Independent parameter selection also produced a different search path. At the third trial in the example underlying Figure 2 of Boyd et al. (2024), lowering the holding-cost multiplier from 1 to 0.8 raised the saved training score from 4.895 to 4.907. The same change lowered the local training score from 4.921 to 4.852. The local algorithm consequently rejected that candidate. Replaying the saved selection gave a test score of 5.985, close to the plotted value of 5.986. The independent search stopped at trial 34 with a test score of 4.516.
+Independent parameter selection also produced a different search path. At the third trial in the example underlying Figure 2 of Boyd et al. (2024), lowering the holding-cost multiplier from 1 to 0.8 raised the saved training score from 4.895 to 4.907. In the CVXPY run, the candidate scored 4.852 against 4.921. The local algorithm consequently rejected that candidate. Replaying the saved selection gave a test score of 5.985, close to the plotted value of 5.986. The local search selected trial 26 (test Sharpe ratio 4.516) and stopped at trial 34.
 
-The annual calibration exercise covered 21 windows and evaluated 667 candidates. Independent annual selection produced a full-period Sharpe ratio of 4.826, compared with 4.646 for the replay. These full-period estimates cover a different evaluation sample from the single-window example.
+Annual calibration involved 667 trials across 21 windows. Independent annual selection produced a full-period Sharpe ratio of 4.826, compared with 4.646 for the replay. These full-period estimates cover a different evaluation sample from the single-window example.
 
 \levelone{Discussion}{discussion}
 Covariance protection changed the feasible set by charging for absolute positions weighted by individual stock volatilities. Mean protection discouraged large positions but still allowed the portfolio to exhaust its nominal risk budget. The first mechanism reduced realized volatility more at the tested parameters.
