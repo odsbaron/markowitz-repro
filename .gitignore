@@ -14,7 +14,7 @@ comparison/
 *.pdf
 *.pptx
 
-# Version only the paper and the vector figures it uses.
+# Paper and vector figures
 !/report/Report.pdf
 !/report/drawdowns.pdf
 !/report/profiles.pdf
@@ -26,3 +26,16 @@ comparison/
 /report/*.out
 /report/*.synctex.gz
 /report/*.xdv
+
+# Beamer and PowerPoint deliverables
+!/presentation/Portfolio_Risk.pdf
+!/presentation/Portfolio_Risk.pptx
+/presentation/*.aux
+/presentation/*.log
+/presentation/*.nav
+/presentation/*.out
+/presentation/*.snm
+/presentation/*.toc
+/presentation/*.fls
+/presentation/*.fdb_latexmk
+/presentation/*.synctex.gz
