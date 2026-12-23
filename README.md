@@ -22,7 +22,7 @@
 
 [Beamer 投影版](presentation/Portfolio_Risk.pdf) · [可编辑 PowerPoint](presentation/Portfolio_Risk.pptx) · [LaTeX 源文件](presentation/Portfolio_Risk.tex) · [Iris 蓝紫主题](presentation/beamerthemeIris.sty) · [讲稿与建议用时](presentation/notes.json)
 
-英文汇报沿用报告的研究问题、数据和文献。第 1–5 页介绍风险约束和稳健优化，第 6–10 页呈现复现与四组实验，第 11–15 页讨论目标偏差、回撤与参数选择。第 16 页为参考文献。PowerPoint 备注按三人各 5 分钟安排，供小组排练。
+英文汇报沿用报告的研究问题、数据和文献。第 1–6 页介绍风险约束和稳健优化，第 7–11 页呈现复现与四组实验，第 12–17 页讨论目标偏差、回撤与参数选择。第 18 页为参考文献。PowerPoint 备注按三人各 5 分钟安排，供小组排练。
 
 在仓库根目录运行以下命令。PDF 需要 TeX Live 中的 Beamer、TikZ、booktabs、newtx、Source Sans Pro 和 latexmk。PowerPoint 需要 Pandoc 转换公式，图表与表格可直接编辑。
 
@@ -31,7 +31,9 @@
 uv run --no-project --python 3.12 --with python-pptx==1.0.2 python presentation/build_pptx.py
 ```
 
-两版共用 TeX 中的图表数据。生成脚本按本稿的页序和宏读取内容。调整章节或增删页面时，请同步检查脚本、讲稿和排版。
+两版共用 TeX 中的公式与图表数据。式（1）至（8）与报告同号，依次对应基本模型、最优权重、最坏期望收益、方差上界、最坏波动率、联合锥规划、模拟预测和软约束目标。Beamer 使用 equation 环境自动编号，PowerPoint 将同一组 LaTeX 公式转为可编辑的 Office 数学对象。
+
+生成脚本按本稿的页序和宏读取内容。调整章节或增删页面时，请同步检查脚本、讲稿和排版。
 
 ## 运行
 

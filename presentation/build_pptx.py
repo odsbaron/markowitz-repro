@@ -34,7 +34,7 @@ tex = (root / "Portfolio_Risk.tex").read_text()
 notes = json.loads((root / "notes.json").read_text())
 frames = re.findall(r"\\begin\{frame\}(.*?)\\end\{frame\}", tex, re.DOTALL)
 assert (
-    len(frames) == 15 and len(notes) == 15 and sum(n["seconds"] for n in notes) == 900
+    len(frames) == 17 and len(notes) == 17 and sum(n["seconds"] for n in notes) == 900
 )
 C = RGBColor.from_string
 ink = "18223C"
@@ -78,37 +78,19 @@ def commands(frame, cmd):
     return [args(l) for l in frame.splitlines() if l.startswith("\\" + cmd + "{")]
 
 
+numbers = {label: str(i) for i, (_, label) in enumerate(commands(tex, "Eq"), 1)}
+assert len(numbers) == len(commands(tex, "Eq")) == 8
+
+
 def plain(t):
-    t = t.replace("_{ij}", "ᵢⱼ")
+    t = re.sub(r"\\eqref\{eq:(\w+)\}", lambda x: "(" + numbers[x[1]] + ")", t)
     t = re.sub(r"\\(?:textup|bld)\{([^{}]+)\}", r"\1", t)
-    for key, value in [
-        (r"\%", "%"),
-        (r"\&", "&"),
-        ("--", "–"),
-        (r"\(", ""),
-        (r"\)", ""),
-        (r"\times", "×"),
-        (r"\top", "ᵀ"),
-        (r"\Sigma", "Σ"),
-        (r"\rho", "ρ"),
-        (r"\Delta", "Δ"),
-        (r"\mu", "μ"),
-        (r"\ne ", " ≠ "),
-        (r"\eta", "η"),
-        (r"\leq", " ≤ "),
-        (r"\,", " "),
-        (r"\mathrm{sign}", "sign"),
-        ("^ᵀ", "ᵀ"),
-        ("_ij", "ᵢⱼ"),
-        ("_i", "ᵢ"),
-        ("_j", "ⱼ"),
-    ]:
-        t = t.replace(key, value)
-    return t
-
-
-def size(a):
-    return Pt(a)
+    return (
+        t.replace(r"\%", "%")
+        .replace(r"\&", "&")
+        .replace("--", "–")
+        .replace(r"\(\times\)", "×")
+    )
 
 
 def fill(f, c):
@@ -182,7 +164,7 @@ def notes_for(i, src):
         )
     else:
         s.notes_slide.notes_text_frame.text = (
-            "References for questions. The timed presentation ends on slide 15."
+            "References for questions. The timed presentation ends on slide 17."
         )
 
 
@@ -301,7 +283,8 @@ def note(f, y):
     run(p, plain(commands(f, "Note")[0][0]), 17.2, gray)
 
 
-def table(f, i):
+def table(f):
+    i = int(commands(f, "IrisCap")[0][0].split()[-1])
     cap(f)
     body = f.split("\\Data{", 1)[1].split("\n}", 1)[0].split("\n", 1)[1]
     rows = [
@@ -310,12 +293,12 @@ def table(f, i):
         if v.strip()
     ]
     widths = {
-        7: [206, 219, 164, 132, 143],
-        8: [204, 131, 193, 168, 168],
-        9: [202, 229, 244, 189],
-        14: [220, 220, 235, 189],
+        1: [206, 219, 164, 132, 143],
+        2: [204, 131, 193, 168, 168],
+        3: [202, 229, 244, 189],
+        4: [220, 220, 235, 189],
     }[i]
-    row_height = {7: 34, 8: 39, 9: 39, 14: 32}[i]
+    row_height = {1: 34, 2: 39, 3: 39, 4: 32}[i]
     tb = s.shapes.add_table(
         len(rows), len(widths), Pt(48), Pt(154), Pt(864), Pt(len(rows) * row_height)
     ).table
@@ -351,18 +334,18 @@ def table(f, i):
             p = cell.text_frame.paragraphs[0]
             p.alignment = (
                 left
-                if j == 0 or (j == 1 and i in (7, 9))
+                if j == 0 or (j == 1 and i in (1, 3))
                 else center
-                if i == 7 and j == 4
+                if i == 1 and j == 4
                 else right
             )
-            run(p, t, 19 if i == 9 else 20, indigo if not k else ink, not k)
+            run(p, t, 19 if i == 3 else 20, indigo if not k else ink, not k)
     note(f, 161 + len(rows) * row_height)
 
 
 def plot(f, i):
     cap(f)
-    line = i == 11
+    line = i == 12
     d = CategoryChartData()
     if line:
         d.categories = [str(i) for i in range(2007, 2023)]
@@ -386,9 +369,9 @@ def plot(f, i):
         d.categories = [v[2] for v in items]
         d.add_series(
             "Annual turnover"
-            if i == 13
+            if i == 15
             else "Maximum drawdown"
-            if i == 12
+            if i == 13
             else "Annualized volatility",
             [float(v[1]) for v in items],
         )
@@ -450,8 +433,10 @@ def plot(f, i):
     note(f, 375)
 
 
-def equation(formula, num, y):
-    formula = formula.replace(r"\rm wc", r"\mathrm{wc}")
+def equation(formula, key):
+    num = numbers[key]
+    # Remove TeX alignment markers so other Office readers cannot print them.
+    formula = formula.replace("&", "").replace(r"\bar r", r"\overline{r}")
     data = subprocess.check_output(
         ["pandoc", "-f", "markdown", "-t", "pptx", "-o", "-"],
         input=("$" + formula + "$").encode(),
@@ -460,8 +445,17 @@ def equation(formula, num, y):
         xml = ET.fromstring(z.read("ppt/slides/slide1.xml"))
     m = xml.find(".//{http://schemas.microsoft.com/office/drawing/2010/main}m")
     assert m is not None
-    w, h = [(642, 51), (197, 70), (435, 61), (462, 65), (397, 55)][int(num) - 1]
-    p = box(480 - w / 2, y + (70 - h) / 2, w, h, align=center)
+    w, h, cy = {
+        "basic": (635, 46, 207),
+        "weights": (356, 69, 365),
+        "mean": (470, 96, 248),
+        "bound": (605, 54, 205),
+        "risk": (532, 52, 369),
+        "joint": (477, 151, 260),
+        "forecast": (485, 87, 245),
+        "soft": (475, 90, 245),
+    }[key]
+    p = box(480 - w / 2, cy - h / 2, w, h, align=center)
     p._p.getparent().find(qn("a:bodyPr")).set("wrap", "none")
     p.font.size = Pt(23)
     for el in m.iter("{http://schemas.openxmlformats.org/officeDocument/2006/math}r"):
@@ -471,23 +465,24 @@ def equation(formula, num, y):
             el.insert(len(el) - 1, prop)
         prop.set("sz", "2300")
     p._p.append(m)
-    box(860, y, 52, 70, f"({num})", 19, ink, False, serif, right)
+    box(860, cy - 35, 52, 70, f"({num})", 19, ink, False, serif, right)
 
 
 def theory(f, i):
     for j, (name, body) in enumerate(commands(f, "Claim")):
-        y = 113 if j == 0 else 309 if i == 4 else 264
+        y = 112 if j == 0 else {3: 238, 4: 307, 5: 245, 6: 341, 7: 307, 14: 307}[i]
         box(48, y, 864, 26, name, 18, violet, True, sans)
-        box(48, y + 28, 864, 53, body, 20.5)
-    for j, (formula, num) in enumerate(commands(f, "Eq")):
-        equation(formula, num, 215 if i == 4 else 191 + j * 151)
+        h = 33 if (i in (3, 5, 6) and j == 0) or (i == 6 and j == 1) else 54
+        box(48, y + 27, 864, h, body, 20.5)
+    for formula, key in commands(f, "Eq"):
+        equation(formula, key)
 
 
 def pairs(f, i):
     for j, (name, body) in enumerate(commands(f, "Pair")):
-        y = 285 + 64 * j if i == 14 else 110 + 78 * j
-        box(48, y, 179, 66, name, 17 if i == 14 else 18, violet, True, sans)
-        box(232, y, 680, 66, body, 19.4 if i == 14 else 20.5)
+        y = 285 + 64 * j if i == 16 else 110 + 78 * j
+        box(48, y, 179, 66, name, 17 if i == 16 else 18, violet, True, sans)
+        box(232, y, 680, 66, body, 19.4 if i == 16 else 20.5)
 
 
 def refs(f):
@@ -507,16 +502,16 @@ def refs(f):
 opening()
 for i, f in enumerate(frames, 2):
     head(i, f)
-    if i in (3, 4, 5):
+    if commands(f, "Eq"):
         theory(f, i)
     if commands(f, "Pair"):
         pairs(f, i)
     if commands(f, "IrisCap"):
         if r"\Data{" in f:
-            table(f, i)
+            table(f)
         else:
             plot(f, i)
-    if i == 16:
+    if i == 18:
         refs(f)
     else:
         finding(f)

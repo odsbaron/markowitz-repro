@@ -1,33 +1,38 @@
 [
   {
     "speaker": "A",
-    "seconds": 40,
-    "text": "A portfolio manager sets a ten percent risk budget. At the end of the sample, the portfolio has realized more than fourteen percent volatility. What went wrong? We examine two possible sources of error, the expected returns of individual stocks and the way those stocks move together. We replicate the study by Boyd and colleagues, then change one protection at a time. All results use a deliberately artificial forecast. The question is how the optimizer allocates risk."
+    "seconds": 30,
+    "text": "A portfolio with a ten percent risk limit realized more than fourteen percent volatility in our simulation. We ask whether protecting expected returns or protecting the covariance matrix does more to close this gap. We replicate Boyd and colleagues and vary the two protections independently."
+  },
+  {
+    "speaker": "A",
+    "seconds": 35,
+    "text": "The first bar is the annualized forecast limit. The second is realized volatility for the basic portfolio, at fourteen point four seven percent. Joint protection brings it to nine point zero three percent. To separate the two effects, we first need to understand how a risk limit affects portfolio weights."
   },
   {
     "speaker": "A",
     "seconds": 55,
-    "text": "The three bars measure different quantities. Ten percent is the annualized forecast limit. Fourteen point four seven is what we measure from the basic portfolio’s daily returns. Nine point zero three is the realized volatility after protecting both inputs. The optimizer respected its constraint in both cases. The difference comes from what the constraint measures. The investment team has to choose between spending the whole nominal budget today and reserving room for errors tomorrow. To see why, consider how the original portfolio chooses its weights."
+    "text": "In Equation one, w denotes stock weights, c the cash weight, mu expected returns, and tau the daily volatility limit. The matrix B factors the estimated covariance. Cash absorbs the residual budget. Apply Cauchy–Schwarz to the covariance-scaled weights and the inverse-scaled return forecast. Equality fixes the portfolio direction. The risk limit fixes its scale. Equation two shows why a long and a short position with nearly offsetting estimated risks can both become large. Peak gross leverage reached nine point three three times net asset value."
+  },
+  {
+    "speaker": "A",
+    "seconds": 55,
+    "text": "Equation three minimizes expected return over a box of forecast errors. For a long position the adverse error is negative. For a short position it is positive. This gives a penalty on absolute weights. The implementation sets a common radius equal to the twentieth percentile of absolute forecasts each day. In a fully invested long-only portfolio the weights sum to one, so this penalty is constant. Here short sales and cash make gross exposure a choice variable."
   },
   {
     "speaker": "A",
     "seconds": 65,
-    "text": "The manager chooses stock weights and a cash balance. Because cash absorbs the residual, the direction of the basic solution is inverse covariance times expected returns. The risk budget fixes its scale. Imagine a long position and a short position in two stocks that usually move together. Their estimated risks largely cancel. The model can then take much larger positions while still forecasting ten percent volatility. In the replication, absolute stock positions peaked at more than nine times the portfolio value. A change in the relationship between these stocks can be expensive."
+    "text": "Let s denote the vector of forecast volatilities. Delta is the covariance error, and eta is the relative error bound. By the triangle inequality, the contribution of every pair of positions is bounded by the product of their absolute weights and their volatility scales, multiplied by eta. To attain Equation four, give each volatility the sign of its position. Multiply the resulting vector by its transpose and scale by eta. This matrix is positive semidefinite, satisfies every entrywise bound and attains equality. Equation five follows after adding nominal variance and taking the square root."
   },
   {
     "speaker": "A",
-    "seconds": 65,
-    "text": "Start with an interval around each expected return. For a long position the adverse forecast is the lower endpoint. For a short position it is the upper endpoint. Adding the losses produces a penalty proportional to absolute holdings. In the paper’s implementation each asset gets the same daily radius, the twentieth percentile of absolute forecasts. The penalty is therefore proportional to gross leverage. In a fully invested long-only portfolio this charge would be constant. Here short selling and cash make the charge relevant, but the nominal risk constraint itself stays unchanged."
-  },
-  {
-    "speaker": "A",
-    "seconds": 75,
-    "text": "Now allow each covariance to move by up to two percent of the product of the two individual volatilities. Summing absolute terms gives an upper bound. To show that it is attainable, give each asset’s volatility the sign of its weight and form an outer product. This perturbation is positive semidefinite, so adding it preserves a valid covariance matrix. The result is an extra variance term that depends on absolute positions. Long and short positions both consume the additional budget. Introducing a variable above each absolute weight gives a second-order cone constraint. We can solve it directly. The next part tests both mechanisms using exactly the same data."
+    "seconds": 60,
+    "text": "Equation six combines the two results. Each entry of u bounds the absolute value of a stock weight. The objective subtracts the worst-case expected return loss. The cone stacks the nominal exposure vector and the additional exposure induced by covariance uncertainty. Replacing u by the absolute weights can only reduce this norm and cannot reduce the objective, since volatilities and uncertainty radii are nonnegative. This proves equivalence. Setting the two protections to zero returns the basic problem. We can now compare four versions of one optimizer on the same simulated data."
   },
   {
     "speaker": "B",
     "seconds": 55,
-    "text": "We use seventy-four anonymized stocks and just over seventeen years of daily portfolio observations. Covariance is estimated from past returns with a half-life of one hundred and twenty-five observations. The forecast construction is deliberately different. It starts with the next five returns, adds seeded noise and rescales the result. Every portfolio sees the same forecast and pays the same spread and financing rules. This controls the allocation experiment. Future returns would be unavailable at the trading date, and the stocks were selected for data availability. These restrictions matter whenever we discuss performance."
+    "text": "Equation seven defines the common forecast. The bar over r denotes the next five days’ average simple return. We add Gaussian noise with seed one, then multiply the sum by zero point fifteen squared. The noise scale uses the variance of the forward average over the input sample. All rules use identical draws. The covariance estimate uses historical returns instead. Execution includes the quoted half-spread, cash interest and short financing. The signal contains future information, so this design measures differences in portfolio construction."
   },
   {
     "speaker": "B",
@@ -51,27 +56,32 @@
   },
   {
     "speaker": "C",
-    "seconds": 65,
+    "seconds": 60,
     "text": "The chart compares the three protected portfolios in each complete calendar year. Covariance protection alone stays below the joint portfolio in all sixteen years, but both cross ten percent in stress periods. We also examine trailing windows of two hundred fifty-two returns. Covariance protection alone exceeds ten percent in about twenty-one percent of windows. The joint portfolio exceeds it in about twenty-three percent. The joint portfolio has a smaller average absolute distance from target because it also reduces undershooting. These windows overlap heavily, so the frequencies describe this path. They are not independent trials."
   },
   {
     "speaker": "C",
+    "seconds": 45,
+    "text": "The deepest loss was seventy-eight point nine percent without protection. Covariance protection reduced it to twenty-six point six eight percent. Adding mean protection lowered the loss by another two percentage points even though volatility rose. A maximum drawdown measures the worst peak-to-trough decline along a path. Volatility measures dispersion across days. These criteria can rank the same two portfolios differently."
+  },
+  {
+    "speaker": "C",
+    "seconds": 45,
+    "text": "Equation eight describes a separate model with soft targets. R is worst-case return. H and C represent holding and trading costs. The remaining terms penalize only positive deviations above the risk, gross leverage and turnover targets. In particular, T is half the sum of absolute changes in stock weights. The daily turnover threshold is twenty-five divided by two hundred fifty-two. We hold this definition and threshold fixed and vary only the last coefficient."
+  },
+  {
+    "speaker": "C",
+    "seconds": 45,
+    "text": "The published turnover penalty is zero point zero zero two five. The public implementation doubles it. Moving from the code value to the paper value raises annual turnover from twenty-eight to nearly eighty-nine times net asset value. This comparison shows sensitivity to the coefficient. The available records do not establish the historical reason for the difference."
+  },
+  {
+    "speaker": "C",
+    "seconds": 50,
+    "text": "At trial three the saved training score rises after cutting the holding-cost multiplier. The local score falls, so the local algorithm rejects the same proposal. Subsequent proposals depend on that decision. In this example, the saved parameters score five point nine eight five on the test set. A fresh search stops at trial thirty-four with a lower test score. The twenty-one-window annual exercise is separate and slightly favors independent selection."
+  },
+  {
+    "speaker": "C",
     "seconds": 55,
-    "text": "Drawdown measures the fall from a previous high. It depends on the order of returns. The basic portfolio loses nearly seventy-nine percent from peak to trough. Protecting only the mean reduces the loss to sixty-one percent. Protecting covariance alone gets us below twenty-seven percent. Joint protection produces the smallest loss among these four at twenty-four point six eight. We should keep the scope clear. The leverage-limited strategy on our earlier slide has an even smaller drawdown. It operates under a different constraint and is a separate benchmark."
-  },
-  {
-    "speaker": "C",
-    "seconds": 60,
-    "text": "The extended Markowitz model adds explicit costs and penalties for exceeding targets. This creates a second replication issue. In the paper the turnover penalty is point zero zero two five. In the public fixed-parameter code it is twice as large. Keeping the same half-turnover definition and changing only this coefficient raises annual turnover from twenty-eight to almost eighty-nine times portfolio value. A change of units could explain a factor of two if the threshold changed as well. The available files do not establish what happened historically. We therefore show both configurations."
-  },
-  {
-    "speaker": "C",
-    "seconds": 60,
-    "text": "Replaying saved parameters answers a different question from searching again. In the paper’s example, trial three lowers the holding-cost multiplier. The saved training score improves slightly, so the change is accepted. Our local score falls, so it is rejected. Every subsequent proposal can depend on this decision. Replaying the saved example nearly matches the plotted test score. Searching independently stops at step thirty-four with a lower score. The full annual tuning study covers twenty-one windows and is a separate comparison. A close replay gives no guarantee that an independent search will choose the same parameters."
-  },
-  {
-    "speaker": "C",
-    "seconds": 60,
-    "text": "Our main finding is that covariance protection does most of the work in controlling realized volatility under this calibration. Adding a mean penalty improves average tracking and lowers the deepest loss among the four. A leverage cap remains a useful benchmark. The practical lesson is to state the objective before ranking portfolios. We also need to separate prediction from allocation. The simulated return levels depend on an artificial signal, survivorship and simplified trading costs. A credible next experiment would freeze the decision rules, use only lagged information and reconstruct the investable universe at each date. Thank you. We welcome your questions."
+    "text": "Covariance protection accounts for most of the reduction in realized volatility under this calibration. Adding mean protection improves average tracking and reduces drawdown among the four conditions. A leverage cap remains a useful benchmark. These rankings depend on how we value volatility below target. We used one artificial signal, surviving stocks and simplified trading costs. A useful follow-up would repeat the experiment with lagged forecasts, a point-in-time universe and several noise draws. Thank you. We welcome your questions."
   }
 ]

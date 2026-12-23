@@ -59,10 +59,15 @@
 \newcommand{\IrisCap}[2]{{\sffamily\bfseries\fs{9.5}{11}\color{Indigo}#1}\quad{\itshape\fs{10.5}{12}#2}\par\vspace{.19cm}}
 \newcommand{\Note}[1]{{\fs{9.2}{11.2}\color{Muted}\textit{Note.} #1\par}}
 \newcommand{\Finding}[1]{\vfill{\fs{10.9}{12.8}\color{Indigo}\bfseries #1\par}\vspace{.84cm}}
-\newcommand{\Claim}[2]{{\sffamily\bfseries\fs{10}{12}\color{Violet}#1\par}\vspace{.06cm}{\fs{11.4}{14}#2\par}}
+\newcommand{\Claim}[2]{{\sffamily\bfseries\fs{10}{12}\color{Violet}#1\par}\vspace{.06cm}{\fs{11.0}{13.1}#2\par}}
 \newcommand{\Pair}[2]{\noindent\begin{minipage}[t]{3.1cm}\sffamily\bfseries\color{Violet}\fs{10.4}{12}#1\end{minipage}\hfill\begin{minipage}[t]{10.96cm}\fs{11.3}{14}\raggedright #2\end{minipage}\par}
-\newcommand{\Eq}[2]{\vspace{.18cm}
-\noindent\makebox[\linewidth][c]{\color{Indigo}\fs{12.7}{16}\(\displaystyle #1\)\makebox[0pt][l]{\hspace{.35cm}\color{Muted}\fs{9.2}{11}(#2)}}\par\vspace{.23cm}}
+% Number each display in reading order, with the tag on the right margin.
+\newcommand{\Eq}[2]{\begingroup
+\vspace{-8.5pt}\color{Indigo}\fs{12.1}{14}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{5pt}\setlength{\belowdisplayshortskip}{6pt}
+\begin{equation}\label{eq:#2}#1\end{equation}
+\endgroup}
 \newcommand{\Gap}{\vspace{.24cm}}
 \newcommand{\Data}[3]{\par\begingroup\fs{#1}{12.2}\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.31}%
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#2@{}}\toprule #3\bottomrule\end{tabular*}\par\endgroup\vspace{.16cm}}
