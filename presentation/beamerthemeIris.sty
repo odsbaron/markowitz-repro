@@ -1,11 +1,26 @@
 \ProvidesPackage{beamerthemeIris}[2026/12/24 Madrid lecture layout]
 \usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\raisebox{.16ex}{\scriptsize\(\bullet\)}}
+\newcommand{\Member}[2]{\makebox[.33\linewidth]{\shortstack{\normalsize #1\\[4pt]{\small\color{Muted}#2}}}}
+\setbeamertemplate{title page}{%
+\centering
+{\small\color{Indigo}\insertsubtitle\par}
+\medskip
+{\color{Indigo}\rule{.93\linewidth}{.6pt}}\par\vspace{.33cm}
+{\color{Indigo}\Large\bfseries Mean and Covariance Uncertainty\\[2pt]in Robust Portfolio Optimization\par}
+\vspace{.60cm}
+\noindent\Roster\par
+\vspace{.65cm}
+{\small\insertinstitute\par}\smallskip
+{\small\insertdate\par}\vspace{.43cm}
+{\scriptsize\color{Muted}Research presentation \enspace\textperiodcentered\enspace AI-assisted analysis and writing\par}}
 \usepackage{lmodern,amsmath,amssymb,booktabs,tikz}
 \definecolor{Ink}{HTML}{141423}
 \definecolor{Muted}{HTML}{474960}
-\definecolor{Indigo}{HTML}{3333B2}
-\definecolor{Violet}{HTML}{6840AB}
-\definecolor{Blue}{HTML}{2964B4}
+\definecolor{Indigo}{HTML}{343589}
+\definecolor{Violet}{HTML}{784189}
+\definecolor{Blue}{HTML}{23609C}
 \definecolor{LightRule}{HTML}{DADBE6}
 \newcommand{\fs}[2]{\fontsize{#1}{#2}\selectfont}
 \newcommand{\Head}[3]{\frametitle{#2}\def\sourceitem{#3}\small}
@@ -22,17 +37,39 @@
 \newcommand{\bld}[1]{\textbf{#1}}
 \newcommand{\IrisRef}[3]{\begingroup\fs{8.25}{9.6}\hangindent=.42cm\hangafter=1 #1 \textit{#2}. \href{#3}{\textcolor{Indigo}{\nolinkurl{#3}}}\par\endgroup\medskip}
 \newcommand{\Bars}[4]{%
-\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\fs{8.8}{10}]
-\path[use as bounding box] (0,0) rectangle (14.34,3.75);
-\foreach \val in {0,#2,...,#1}{
-  \pgfmathsetmacro{\yy}{.55+2.94*\val/#1}
-  \draw[LightRule,line width=.32pt] (1.05,\yy)--(14.22,\yy);
-  \node[anchor=east,text=Muted,inner sep=1pt] at (.94,\yy) {\pgfmathprintnumber{\val}#3};}
-\foreach \xx/\val/\lab/\col in {#4}{
-  \pgfmathsetmacro{\yy}{.55+2.94*\val/#1}
-  \fill[\col] (\xx-.76,.55) rectangle (\xx+.76,\yy);
-  \node[above,inner sep=2pt,text=Ink,font=\sffamily\bfseries\fs{9.6}{10}] at (\xx,\yy){\val#3};
-  \node[anchor=north,inner sep=3pt,text=Ink] at (\xx,.55){\lab};}
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\sffamily\fs{9.6}{11}]
+\path[use as bounding box] (0,0) rectangle (14.34,4.25);
+\foreach \v in {0,#2,...,#1}{
+  \pgfmathsetmacro{\xx}{4.36+8.71*\v/#1}
+  \draw[LightRule,line width=.45pt] (\xx,.65)--(\xx,4.12);
+  \node[below,text=Muted,font=\fs{8.6}{10}] at (\xx,.55){\v#3};}
+\foreach \yy/\val/\lab/\col in {#4}{
+  \pgfmathsetmacro{\xx}{4.36+8.71*\val/#1}
+  \node[anchor=east,inner sep=0,text=Ink] at (4.16,\yy){\lab};
+  \fill[\col] (4.36,\yy-.20) rectangle (\xx,\yy+.20);
+  \node[anchor=west,text=Ink,font=\bfseries\fs{9.5}{11}] at (\xx+.035,\yy){\val#3};}
+\end{tikzpicture}}\par}
+\newcommand{\Interaction}[4]{%
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\sffamily\fs{9.2}{10}]
+\path[use as bounding box](0,0) rectangle (14.34,4.35);
+\foreach \v in {6,8,10,12,14,16}{
+  \pgfmathsetmacro{\yy}{.79+.272*(\v-6)}
+  \draw[LightRule,line width=.4pt](1.1,\yy)--(13.9,\yy);
+  \node[anchor=east,text=Muted] at (1.05,\yy){\v\%};}
+\draw[Indigo,thick] (3.45,{.79+.272*(#1-6)})--(11.7,{.79+.272*(#2-6)});
+\draw[Violet,thick,dashed] (3.45,{.79+.272*(#3-6)})--(11.7,{.79+.272*(#4-6)});
+\foreach \x/\v/\anchor in {3.45/#1/south,11.7/#2/north}{
+  \fill[Indigo] (\x,{.79+.272*(\v-6)}) circle(2.4pt);
+  \node[anchor=\anchor,text=Indigo,inner sep=3.5pt] at (\x,{.79+.272*(\v-6)}){\v\%};}
+\foreach \x/\v/\anchor in {3.45/#3/north,11.7/#4/south}{
+  \draw[Violet,fill=white,line width=.9pt](\x-.074,{.79+.272*(\v-6)-.074}) rectangle ++(.148,.148);
+  \node[anchor=\anchor,text=Violet,inner sep=3.5pt] at (\x,{.79+.272*(\v-6)}){\v\%};}
+\draw[Indigo,thick] (2,4.02)--(2.8,4.02);\fill[Indigo](2.4,4.02) circle(2.4pt);
+\node[anchor=west] at (2.85,4.02){No mean protection};
+\draw[Violet,thick,dashed](8.3,4.02)--(9.1,4.02);\draw[Violet,fill=white] (8.63,3.95) rectangle ++(.14,.14);
+\node[anchor=west] at (9.15,4.02){Mean protection};
+\node at (3.45,.14){No covariance protection};
+\node at (11.7,.14){Covariance protection};
 \end{tikzpicture}}\par}
 \newcommand{\YearPlot}[3]{%
 \resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\fs{8.6}{10}]
@@ -42,19 +79,20 @@
  \draw[LightRule,line width=.32pt] (.95,\yy)--(14.1,\yy);
  \node[anchor=east,text=Muted] at (.96,\yy){\v\%};}
 \draw[Ink,densely dotted,line width=.65pt] (.95,1.215)--(14.1,1.215);
-\foreach \xx/\lab/\col in {1/Mean only/Muted,4.35/Covariance only/Blue,8.6/Both/Violet,11.12/Target/Ink}{
+\foreach \xx/\lab/\col in {1/Mean only/Blue,4.35/Covariance only/Indigo,8.6/Both/Violet,11.12/Target/Ink}{
  \node[anchor=west,text=\col] at (\xx+.73,3.63){\lab};}
-\draw[Muted,dashed,line width=.82pt](1,3.63)--(1.66,3.63);
-\draw[Blue,line width=.8pt](4.35,3.63)--(5.01,3.63);
+\draw[Blue,dashed,line width=.82pt](1,3.63)--(1.66,3.63);
+\draw[Indigo,line width=.8pt](4.35,3.63)--(5.01,3.63);
 \draw[Violet,line width=.85pt](8.6,3.63)--(9.26,3.63);
-\fill[Violet](8.93,3.63)circle(1.45pt);
+\fill[Violet](8.93,3.63)circle(1.85pt);
 \draw[Ink,densely dotted,line width=.65pt](11.12,3.63)--(11.78,3.63);
 \foreach \i in {0,...,15}{\pgfmathtruncatemacro{\yr}{2007+\i}
  \node[anchor=north,text=Muted,font=\sffamily\fs{7.2}{9}] at (1.09+.856*\i,.52){\yr};}
 % Coordinates are (year minus 2007, annualized volatility in percent).
 \begin{scope}[shift={(1.09,-.075)},x=.856cm,y=.129cm]
-\draw[Muted,dashed,line width=.82pt] plot coordinates {#1};
-\draw[Blue,line width=.8pt] plot coordinates {#2};
-\draw[Violet,line width=.85pt] plot[mark=*,mark size=1.45pt] coordinates {#3};
+\draw[Blue,dashed,line width=.82pt] plot coordinates {#1};
+\draw[Indigo,line width=.8pt] plot coordinates {#2};
+\draw[Violet,line width=.85pt] plot[mark=*,mark size=1.85pt] coordinates {#3};
 \end{scope}
 \end{tikzpicture}}\par}
+\newcommand{\Research}[1]{\par\smallskip{\centering\includegraphics[width=.94\linewidth,height=3.38cm,keepaspectratio]{#1.pdf}\par}\smallskip}

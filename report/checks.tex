@@ -1,0 +1,14 @@
+The interaction was positive across all ten seeds (mean 0.804 points, range 0.725--0.878) and all nine radius pairs at seed 1 (Figure~\ref{fig:radii}). Raising the percentile from 10 to 30 increased it by about 0.77 points. Varying the covariance coefficient moved it by less than 0.04 points at each percentile. Joint protection improved 252-day tracking at all nine pairs.
+
+With double cost for excess risk, the joint rule won in six of ten seeds for 252 returns (Table~\ref{tab:seeds}). At seed 1 it won only for 504 returns.
+
+\begin{table}[!htbp]\begin{apafloat}
+\tbl{tab:seeds}{Tracking Gains and Loss Crossings Across Paired Noise Draws}
+\begin{values}{rrrrrr}
+Returns & Windows & Mean gain (pp) & Joint wins & Seed 1 \(\lambda^*\) & Range of \(\lambda^*\)\\\midrule
+126 & 4,310 & 0.096 & 10/10 & 1.984 & 1.780--3.095\\
+252 & 4,184 & 0.100 & 10/10 & 1.834 & 1.799--4.452\\
+504 & 3,932 & 0.143 & 10/10 & 2.499 & 2.499--5.809\\
+\end{values}
+\tnote{Gain is the reduction in mean absolute error under joint protection. Wins count positive gains. Ranges cover ten seeds at baseline radii.}
+\end{apafloat}\end{table}

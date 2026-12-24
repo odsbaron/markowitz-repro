@@ -3,9 +3,9 @@ set -euo pipefail
 cd "$(dirname "$0")"
 mode="${1:-smoke}"
 case "$mode" in
-  smoke|ablation) true ;;
+  smoke|ablation|study) true ;;
   full) command -v pdftotext >/dev/null || { echo 'Install Poppler first' >&2; exit 1; } ;;
-  *) echo 'Usage: bash run.sh [smoke|ablation|full]' >&2; exit 2 ;;
+  *) echo 'Usage: bash run.sh [smoke|ablation|study|full]' >&2; exit 2 ;;
 esac
 export PYTHONDONTWRITEBYTECODE=1
 unset PYTHONOPTIMIZE
@@ -26,6 +26,11 @@ export MARKOWITZ_INPUTS="$PWD/inputs"
 cd "$work"
 if [[ "$mode" == full ]]; then
   exec bash full.sh
+fi
+if [[ "$mode" == study ]]; then
+  uv run --frozen python src/robustness.py paths --jobs "${JOBS:-4}" | tee logs/batch.log
+  uv run --frozen python src/study_tables.py paths evidence | tee logs/study.log
+  exit 0
 fi
 for arm in none mean cov both; do
   uv run --frozen python -u src/ablation.py "$arm" "$mode" | tee "logs/$arm.log"

@@ -27,12 +27,12 @@
   {
     "speaker": "A",
     "seconds": 60,
-    "text": "Equation six combines the two results. Each entry of u bounds the absolute value of a stock weight. The objective subtracts the worst-case expected return loss. The cone stacks the nominal exposure vector and the additional exposure induced by covariance uncertainty. Replacing u by the absolute weights can only reduce this norm and cannot reduce the objective, since volatilities and uncertainty radii are nonnegative. This proves equivalence. Setting the two protections to zero returns the basic problem. We can now compare four versions of one optimizer on the same simulated data."
+    "text": "Equation six combines the two results. Each entry of u bounds the absolute value of a stock weight. The objective subtracts the worst-case expected return loss. The cone stacks the nominal exposure vector and the additional exposure induced by covariance uncertainty. Replacing u by the absolute weights can only reduce this norm and cannot reduce the objective, since volatilities and uncertainty radii are nonnegative. For a positive worst-case optimum the risk budget must bind. If it were slack, scaling up would improve return. The formal argument is in slide nineteen. WangYiming will now explain our test."
   },
   {
     "speaker": "B",
     "seconds": 55,
-    "text": "Equation seven defines the common forecast. The bar over r denotes the next five days’ average simple return. We add Gaussian noise with seed one, then multiply the sum by zero point fifteen squared. The noise scale uses the variance of the forward average over the input sample. All rules use identical draws. The covariance estimate uses historical returns instead. Execution includes the quoted half-spread, cash interest and short financing. The signal contains future information, so this design measures differences in portfolio construction."
+    "text": "Equation seven defines the common forecast. The bar over r denotes the next five days’ average simple return. We add Gaussian noise with seed one in the baseline, then multiply the sum by zero point fifteen squared. The noise scale uses the variance of the forward average over the input sample. All rules use identical draws. The covariance estimate uses historical returns instead. Execution includes the quoted half-spread, cash interest and short financing. The signal uses future information and the stock panel retains survivors, so this design measures differences in portfolio construction."
   },
   {
     "speaker": "B",
@@ -47,41 +47,41 @@
   {
     "speaker": "B",
     "seconds": 60,
-    "text": "Our extension completes a two-by-two experiment. Neither and both are the endpoints from the original comparison. We add mean only and covariance only. For fairness we run all four through the same modeling function. Dates, forecasts, prices, spreads, transaction accounting and the annual risk target remain identical. We change only the return uncertainty radius and the covariance uncertainty coefficient. Every daily solve returns optimal. Both endpoints reproduce the earlier volatility numbers to better than one thousandth of a percentage point. This gives us a direct comparison of how each term changes the solution."
+    "text": "We rerun four conditions through one optimizer. We vary the mean penalty and covariance adjustment independently. Every baseline solve returns optimal. Look at what the covariance constraint buys us. Without protection, a portfolio using its full nominal budget would average over twenty-four percent under stress. With covariance protection alone, nominal risk averages six point nine seven percent. The extra allowance for estimation error brings the stressed forecast to ten percent. Both are forecasts. The next slide measures realized volatility."
   },
   {
     "speaker": "B",
     "seconds": 70,
-    "text": "Consider the first pair of bars. Mean protection alone lowers volatility by about half a percentage point. Now compare the first and third bars. Covariance protection alone lowers volatility by five point seven percentage points. With the covariance term already active, adding the mean term actually raises volatility by about a quarter of a point. It also lowers turnover and reduces the maximum drawdown by two points. The two terms interact. We cannot add their separate effects to predict the result of using both. Whether we prefer the third or fourth bar depends on our objective. We will now test that conclusion across time."
-  },
-  {
-    "speaker": "C",
-    "seconds": 60,
-    "text": "The chart compares the three protected portfolios in each complete calendar year. Covariance protection alone stays below the joint portfolio in all sixteen years, but both exceed ten percent in 2008 and 2020. We also examine trailing windows of two hundred fifty-two returns. Covariance protection alone exceeds ten percent in about twenty-one percent of windows. The joint portfolio exceeds it in about twenty-three percent. The joint portfolio has a smaller average absolute distance from target because it also reduces undershooting. These windows overlap heavily, so the frequencies describe this path. They are not independent trials."
-  },
-  {
-    "speaker": "C",
-    "seconds": 45,
-    "text": "The deepest loss was seventy-eight point nine percent without protection. Covariance protection reduced it to twenty-six point six eight percent. Adding mean protection lowered the loss by another two percentage points even though volatility rose. A maximum drawdown measures the worst peak-to-trough decline along a path. Volatility measures dispersion across days. These criteria can rank the same two portfolios differently."
-  },
-  {
-    "speaker": "C",
-    "seconds": 45,
-    "text": "Equation eight describes a separate model with soft targets. Worst-case return now includes interest on the cash position, unlike the basic model. H and C represent holding and trading costs. The remaining terms penalize only positive deviations above the risk, gross leverage and turnover targets. In particular, T is half the sum of absolute changes in stock weights. The daily turnover threshold is twenty-five divided by two hundred fifty-two. We hold this definition and threshold fixed and vary only the last coefficient."
-  },
-  {
-    "speaker": "C",
-    "seconds": 45,
-    "text": "The published turnover penalty is zero point zero zero two five. The public implementation doubles it. Moving from the code value to the paper value raises annual turnover from twenty-eight to nearly eighty-nine times net asset value. This comparison shows sensitivity to the coefficient. The available records do not establish the historical reason for the difference."
+    "text": "Read the two lines from left to right. With no protection against mean errors, turning on covariance protection reduces annualized volatility from fourteen point four seven to eight point seven seven percent. When mean protection is present, the reduction is four point nine percentage points. The lines cross. Mean protection lowers volatility on the left and raises it slightly on the right. The difference in these two effects is zero point eight percentage points, calculated before rounding. The interaction is positive in each complete year. Guoyuhong will show why the higher-volatility portfolio can still be a better match for our target."
   },
   {
     "speaker": "C",
     "seconds": 50,
-    "text": "In trial three the holding-cost coefficient falls from one to zero point eight. The saved candidate improves the training Sharpe ratio. In the local CVXPY calculation, the proposed value scores four point eight five two, below the starting score of four point nine two one. This changes subsequent proposals. Replaying the saved parameters gives a test Sharpe ratio of five point nine eight five. The new search selects trial twenty-six and stops at trial thirty-four. The annual comparison covers twenty-one windows and uses a different evaluation period."
+    "text": "The two rows answer different questions. With covariance protection alone, volatility exceeds target in fewer windows. With both protections, the portfolio gets closer to ten percent in nearly seventy-eight percent of windows. To see why, split the gap into two parts, counting zeros. Joint protection saves about sixteen hundredths of a point below target and adds nine hundredths above. The net gain is small. Adjacent observations share two hundred and fifty-one returns."
+  },
+  {
+    "speaker": "C",
+    "seconds": 60,
+    "text": "Imagine a mandate that charges one unit for a point below target and lambda units for a point above it. Each portfolio gives a straight line. The intercept measures undershooting. The slope measures overshooting. The joint rule starts lower but rises faster. Equating the lines gives a crossing near one point eight three. At equal costs we choose joint protection. At twice the cost we prefer covariance alone. This is a retrospective comparison of two fixed portfolios. We have not estimated an investor’s preferences."
+  },
+  {
+    "speaker": "C",
+    "seconds": 45,
+    "text": "Now return to the interaction. We subtract the effect of mean protection without covariance protection from its effect with covariance protection. Each of the sixteen annual contrasts is positive. The average rises slightly between the two eight-year blocks. Pooling the daily returns gives a different number because the standard deviation of pooled returns also reflects differences in annual means."
+  },
+  {
+    "speaker": "C",
+    "seconds": 45,
+    "text": "We also move both uncertainty radii. The horizontal axis varies the covariance coefficient. Each line fixes a percentile of absolute forecasts. The wide vertical separation suggests that the mean radius matters more here. All nine comparisons use the same forecast noise, so the differences here come from changing the radii. The interaction is positive in all nine settings and ranges from 0.410 to 1.203 points. Joint protection reduces the absolute gap in all nine settings. A positive interaction alone does not settle which portfolio tracks the risk budget better."
   },
   {
     "speaker": "C",
     "seconds": 55,
-    "text": "Covariance protection accounts for most of the reduction in realized volatility under this calibration. Adding mean protection improves average tracking and reduces drawdown among the four conditions. A leverage cap remains a useful benchmark. These rankings depend on how we value volatility below target. We used one artificial signal, surviving stocks and simplified trading costs. A useful follow-up would repeat the experiment with lagged forecasts, a point-in-time universe and several noise draws. Thank you. We welcome your questions."
+    "text": "We next hold the radii fixed and change the Gaussian draws. Each seed supplies the same signal to all four portfolios. The interaction is positive for 10 of 10 seeds, ranging from 0.725 to 0.878 percentage points. At double cost with a two hundred and fifty-two day window, joint protection wins in six of ten simulations. The last column isolates seed one. At a cost ratio of two, the shorter windows favor covariance alone. The five hundred and four day window favors joint protection. These checks vary the measurement window and noise, while retaining one history of market returns."
+  },
+  {
+    "speaker": "C",
+    "seconds": 45,
+    "text": "Covariance protection explains most of the baseline volatility reduction. Adding mean protection improves average tracking by reducing undershooting. It also lowers baseline drawdown, although a simple leverage cap limits that loss even further. Choosing between the two protections requires a view on how much excess risk costs. Future information, survivorship and omitted market impact limit the interpretation to a controlled simulation. Thank you. We welcome questions."
   }
 ]

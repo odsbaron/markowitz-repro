@@ -39,3 +39,9 @@ comparison/
 /presentation/*.fls
 /presentation/*.fdb_latexmk
 /presentation/*.synctex.gz
+!/report/asymmetric.pdf
+!/report/annual.pdf
+!/report/radii.pdf
+!/presentation/asymmetric.pdf
+!/presentation/annual.pdf
+!/presentation/radii.pdf

@@ -33,17 +33,17 @@ tex = (root / "Portfolio_Risk.tex").read_text()
 notes = json.loads((root / "notes.json").read_text())
 frames = re.findall(r"\\begin\{frame\}(.*?)\\end\{frame\}", tex, re.DOTALL)[1:]
 assert (
-    len(frames) == 17 and len(notes) == 17 and sum(n["seconds"] for n in notes) == 900
+    len(frames) == 25 and len(notes) == 17 and sum(n["seconds"] for n in notes) == 900
 )
 C = RGBColor.from_string
 ink = "101019"
-indigo = "3333B2"
-violet = "6840AB"
+indigo = "343589"
+violet = "784189"
 pale = "DFE7FF"
 gray = "44516B"
 lt = "D4D8E9"
 white = "FFFFFF"
-palette = {"Muted": gray, "Indigo": indigo, "Blue": "295AC5", "Violet": violet}
+palette = {"Muted": gray, "Indigo": indigo, "Blue": "23609C", "Violet": violet}
 serif = "Calibri"
 sans = "Arial"
 left = PP_ALIGN.LEFT
@@ -53,7 +53,9 @@ prs = Presentation()
 prs.slide_width = Inches(40 / 3)
 prs.slide_height = Inches(10)
 prs.core_properties.title = re.search(r"\\title\[[^]]+\]\{(.+)\}", tex)[1]
-prs.core_properties.author = "Optimization Methods in Finance | Group review draft"
+members = re.findall(r"\\Member\{([^}]+)\}\{(\d{10}|)\}", tex)
+assert len(members) == 3
+prs.core_properties.author = ", ".join(person for person, _ in members)
 prs.core_properties.last_modified_by = "Group review"
 
 
@@ -77,15 +79,20 @@ def commands(frame, cmd):
     return [args(l) for l in frame.splitlines() if l.startswith("\\" + cmd + "{")]
 
 
-numbers = {label: str(i) for i, (_, label) in enumerate(commands(tex, "Eq"), 1)}
-assert len(numbers) == len(commands(tex, "Eq")) == 8
+order = "basic weights mean bound risk joint forecast soft loss cross interaction kkt".split()
+numbers = {key: str(i) for i, key in enumerate(order, 1)}
+assert sorted(key for _, key in commands(tex, "Eq")) == sorted(order)
 
 
 def plain(t):
     t = re.sub(r"\\eqref\{eq:(\w+)\}", lambda x: "(" + numbers[x[1]] + ")", t)
     t = re.sub(r"\\(?:textup|bld)\{([^{}]+)\}", r"\1", t)
     return (
-        t.replace(r"\%", "%")
+        t.replace(r"\(x_t\)", "xₜ")
+        .replace(r"\(\lambda\)", "λ")
+        .replace(r"\(\lambda=1\)", "λ = 1")
+        .replace(r"\(\lambda=2\)", "λ = 2")
+        .replace(r"\%", "%")
         .replace(r"\&", "&")
         .replace("--", "–")
         .replace(r"\(\times\)", "×")
@@ -101,6 +108,7 @@ def block(x, y, w, h, c=None):
     sh = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Pt(x), Pt(y), Pt(w), Pt(h))
     sh.line.fill.background()
     sh.shadow.inherit = False
+    sh._element.find(".//" + qn("a:effectRef")).set("idx", "0")
     if c:
         fill(sh.fill, c)
     else:
@@ -158,12 +166,13 @@ def box(
 def notes_for(i, src):
     if i <= len(notes):
         a = notes[i - 1]
-        s.notes_slide.notes_text_frame.text = (
-            f"Speaker {a['speaker']}  /  {a['seconds']} seconds\n\n{a['text']}\n\n{src}"
-        )
+        s.notes_slide.notes_text_frame.text = f"{members[ord(a['speaker']) - 65][0]}  /  {a['seconds']} seconds\n\n{a['text']}\n\n{src}"
     else:
         s.notes_slide.notes_text_frame.text = (
-            "References for questions. The timed presentation ends on slide 17."
+            "For discussion after slide 17.\n"
+            + "\n".join(plain(v[0]) for v in commands(frames[i - 2], "Point"))
+            + "\n"
+            + src
         )
 
 
@@ -176,7 +185,11 @@ def slide():
 def footer(i):
     for j, (label, col) in enumerate(
         zip(
-            ["Group review draft", "Robust portfolio optimization", f"{i} / 18"],
+            [
+                "Ou, Wang & Guo",
+                "Robust portfolio optimization",
+                f"{i} / {len(frames) + 1}",
+            ],
             ["191959", "262686", indigo],
         )
     ):
@@ -199,7 +212,7 @@ def head(i, f):
     _, title, src = commands(f, "Head")[0]
     slide()
     block(0, 0, 960, 73, indigo)
-    box(24, 1, 923, 68, title, 37, white)
+    box(24, 1, 923, 68, title, 33 if len(title) > 43 else 37, white)
     box(30, 637, 901, 49, src, 17, gray)
     footer(i)
     notes_for(i, plain(src))
@@ -207,37 +220,41 @@ def head(i, f):
 
 def opening():
     slide()
-    for x, y, col in [(25, 182, "C7C7CC"), (18, 175, indigo)]:
-        panel = s.shapes.add_shape(
-            MSO_SHAPE.ROUNDED_RECTANGLE, Pt(x), Pt(y), Pt(924), Pt(165)
-        )
-        panel.adjustments[0] = 0.055
-        panel.line.fill.background()
-        fill(panel.fill, col)
+    box(46, 72, 868, 42, "Optimization Methods in Finance", 25, indigo, align=center)
+    block(68, 141, 824, 1.3, indigo)
     box(
         46,
-        186,
+        163,
         868,
-        96,
+        124,
         "Mean and Covariance Uncertainty\nin Robust Portfolio Optimization",
-        39,
-        white,
+        41,
+        indigo,
+        True,
         align=center,
     )
-    box(42, 282, 876, 43, "Optimization Methods in Finance", 29, white, align=center)
-    for y, title, size in [
-        (380, "Group review draft", 28),
-        (440, "HSBC Business School, Peking University", 22),
-        (498, "Module 2, 2026–2027", 25),
-        (556, "AI-assisted research and writing", 20),
-    ]:
-        box(50, y, 860, 40, title, size, align=center)
+    for idx, (person, student_id) in enumerate(members):
+        box(36 + idx * 296, 323, 296, 44, person, 30, ink, align=center)
+        if student_id:
+            box(36 + idx * 296, 369, 296, 41, student_id, 24, gray, align=center)
+    box(42, 459, 876, 40, "HSBC Business School, Peking University", 25, align=center)
+    box(42, 501, 876, 39, "Module 2, 2026–2027", 24, align=center)
+    box(
+        42,
+        573,
+        876,
+        40,
+        "Research presentation    ·    AI-assisted analysis and writing",
+        19,
+        gray,
+        align=center,
+    )
     footer(1)
     notes_for(1, "Boyd et al. (2024)")
 
 
 def table(f, page):
-    i = {8: 1, 9: 2, 10: 3, 16: 4}[page]
+    i = {8: 1, 9: 2, 10: 3, 25: 4, 12: 5, 16: 6, 20: 7, 21: 8}[page]
     body = f.split("\\Data{", 1)[1].split("\n}", 1)[0].split("\n", 1)[1]
     rows = [
         [plain(z.strip()) for z in v.split("&")]
@@ -249,8 +266,12 @@ def table(f, page):
         2: [204, 131, 193, 168, 168],
         3: [202, 229, 244, 189],
         4: [220, 220, 235, 189],
+        5: [196, 175, 153, 160, 180],
+        6: [155, 248, 176, 285],
+        7: [207, 174, 141, 151, 191],
+        8: [255, 203, 203, 203],
     }[i]
-    row_height = {1: 40, 2: 45, 3: 45, 4: 46}[i]
+    row_height = {1: 40, 2: 45, 3: 45, 4: 46, 5: 45, 6: 39, 7: 35, 8: 46}[i]
     tb = s.shapes.add_table(
         len(rows), len(widths), Pt(48), Pt(155), Pt(864), Pt(len(rows) * row_height)
     ).table
@@ -286,7 +307,7 @@ def table(f, page):
             p = cell.text_frame.paragraphs[0]
             p.alignment = (
                 left
-                if j == 0 or (j == 1 and i in (1, 3))
+                if j == 0 or (j == 1 and i in (1, 3, 7))
                 else center
                 if i == 1 and j == 4
                 else right
@@ -295,9 +316,15 @@ def table(f, page):
 
 
 def plot(f, i):
-    line = i == 12
+    line = i in (11, 26)
     d = CategoryChartData()
-    if line:
+    if i == 11:
+        basic, cov, mean, both = map(float, commands(f, "Interaction")[0])
+        d.categories = ["No covariance protection", "Covariance protection"]
+        d.add_series("No mean protection", [basic, cov])
+        d.add_series("Mean protection", [mean, both])
+        top, step, unit = 16, 2, "%"
+    elif line:
         d.categories = [str(i) for i in range(2007, 2023)]
         for name, pts in zip(
             ["Mean only", "Covariance only", "Both"],
@@ -314,28 +341,32 @@ def plot(f, i):
     else:
         top, step, unit, bars = commands(f, "Bars")[0]
         unit = plain(unit)
-        items = [v.split("/") for v in bars.split(",")]
+        items = [v.split("/") for v in bars.split(",")][::-1]
         d.categories = [v[2] for v in items]
         d.add_series(
             "Annual turnover"
-            if i == 15
+            if i == 24
             else "Maximum drawdown"
-            if i == 13
+            if i == 22
             else "Annualized volatility",
             [float(v[1]) for v in items],
         )
-    chart = s.shapes.add_chart(
-        XL_CHART_TYPE.LINE if line else XL_CHART_TYPE.COLUMN_CLUSTERED,
+    shape = s.shapes.add_chart(
+        XL_CHART_TYPE.LINE if line else XL_CHART_TYPE.BAR_CLUSTERED,
         Pt(43),
         Pt(166 if i != 2 else 195),
         Pt(871),
         Pt(222),
         d,
-    ).chart
+    )
+    chart = shape.chart
+    title = commands(f, "Caption")[0][0] if i != 2 else "Target and realized volatility"
+    alt = title + ". " + " ".join(plain(t[0]) for t in commands(f, "Point"))
+    shape._element.find(".//" + qn("p:cNvPr")).set("descr", alt)
     chart.has_title = False
     chart.has_legend = line
     ax = chart.value_axis
-    ax.minimum_scale = 5 if line else 0
+    ax.minimum_scale = 6 if i == 11 else 5 if line else 0
     ax.maximum_scale = float(top)
     ax.major_unit = float(step)
     ax.tick_labels.number_format = '0"' + unit + '"'
@@ -344,7 +375,7 @@ def plot(f, i):
     ax.major_gridlines.format.line.width = Pt(0.7)
     for axis in [ax, chart.category_axis]:
         axis.tick_labels.font.name = sans
-        axis.tick_labels.font.size = Pt(13 if line else 15)
+        axis.tick_labels.font.size = Pt(13 if i == 26 else 16)
         axis.tick_labels.font.color.rgb = C(ink)
         axis.major_tick_mark = axis.minor_tick_mark = XL_TICK_MARK.NONE
         axis.format.line.fill.background()
@@ -352,9 +383,33 @@ def plot(f, i):
         chart.legend.position = XL_LEGEND_POSITION.TOP
         chart.legend.include_in_layout = False
         chart.legend.font.name = sans
-        chart.legend.font.size = Pt(14)
+        chart.legend.font.size = Pt(16)
         for j, ser in enumerate(chart.series):
-            ser.format.line.color.rgb = C([gray, palette["Blue"], violet, ink][j])
+            if i == 11:
+                col = violet if j else indigo
+                ser.format.line.color.rgb = C(col)
+                ser.format.line.width = Pt(2.3)
+                ser.smooth = False
+                ser.marker.style = (
+                    XL_MARKER_STYLE.SQUARE if j else XL_MARKER_STYLE.CIRCLE
+                )
+                ser.marker.size = 8
+                fill(ser.marker.format.fill, white if j else col)
+                ser.marker.format.line.color.rgb = C(col)
+                if j:
+                    ser.format.line.dash_style = MSO_LINE_DASH_STYLE.DASH
+                ser.has_data_labels = True
+                labels = ser.data_labels
+                labels.show_value = True
+                labels.number_format = '0.00"%"'
+                labels.font.size = Pt(16)
+                labels.font.color.rgb = C(col)
+                for k, point in enumerate(ser.points):
+                    point.data_label.position = (
+                        XL_LABEL_POSITION.ABOVE if k == j else XL_LABEL_POSITION.BELOW
+                    )
+                continue
+            ser.format.line.color.rgb = C([palette["Blue"], indigo, violet, ink][j])
             ser.format.line.width = Pt(1.9)
             ser.smooth = False
             if j in (0, 3):
@@ -368,7 +423,7 @@ def plot(f, i):
                 ser.marker.format.line.color.rgb = C(violet)
     else:
         pl = chart.plots[0]
-        pl.gap_width = 115 if len(items) > 2 else 185
+        pl.gap_width = 110 if len(items) > 2 else 180
         pl.has_data_labels = True
         dl = pl.data_labels
         dl.position = XL_LABEL_POSITION.OUTSIDE_END
@@ -420,12 +475,20 @@ point_tops = {
     9: [421, 516],
     10: [410, 519],
     11: [410, 510],
-    12: [409, 502],
-    13: [410, 518],
-    14: [105, 250, 451, 554],
-    15: [420, 517],
-    16: [317, 411, 516],
-    17: [112, 249, 374, 500],
+    12: [322, 430, 530],
+    13: [94, 546],
+    14: [92, 457, 548],
+    15: [425, 523],
+    16: [336, 431, 530],
+    17: [97, 226, 365, 504],
+    19: [93, 202, 375, 511],
+    20: [533],
+    21: [414, 516],
+    26: [409, 502],
+    22: [410, 518],
+    23: [105, 250, 451, 554],
+    24: [420, 517],
+    25: [317, 411, 516],
 }
 math_boxes = {
     3: [(622, 46, 197), (453, 86, 362), (190, 75, 565)],
@@ -433,36 +496,92 @@ math_boxes = {
     5: [(626, 43, 152), (483, 61, 257), (435, 38, 382), (448, 38, 441), (415, 54, 564)],
     6: [(467, 167, 263), (415, 40, 467)],
     7: [(517, 38, 198), (489, 70, 359), (688, 45, 458)],
-    14: [(756, 45, 206), (441, 91, 383), (420, 44, 516)],
+    13: [(800, 76, 201), (265, 74, 494)],
+    14: [(428, 42, 186)],
+    19: [(800, 50, 161), (540, 96, 303), (386, 44, 467), (370, 44, 585)],
+    23: [(756, 45, 206), (441, 91, 383), (420, 44, 516)],
 }
+
+
+def research(f, i):
+    key = commands(f, "Research")[0][0]
+    data = json.loads((root / "series.json").read_text())[key]
+    d = CategoryChartData()
+    d.categories = data["categories"]
+    for label, values in data["series"].items():
+        d.add_series(label + (" · loss (pp)" if i == 13 else ""), values)
+    shape = s.shapes.add_chart(
+        XL_CHART_TYPE.LINE,
+        Pt(53),
+        Pt({13: 250, 14: 219, 15: 152}[i]),
+        Pt(850),
+        Pt({13: 194, 14: 221, 15: 252}[i]),
+        d,
+    )
+    chart = shape.chart
+    chart.has_title = False
+    chart.has_legend = True
+    chart.legend.position = XL_LEGEND_POSITION.TOP
+    chart.legend.font.size = Pt(15)
+    ax = chart.value_axis
+    ax.minimum_scale = 1.4 if i == 13 else 0
+    if i == 13:
+        ax.maximum_scale = 3.4
+        ax.major_unit = 0.5
+    ax.tick_labels.number_format = "0.0"
+    ax.has_major_gridlines = True
+    ax.major_gridlines.format.line.color.rgb = C(lt)
+    for axis in (ax, chart.category_axis):
+        axis.tick_labels.font.size = Pt(14)
+        axis.tick_labels.font.color.rgb = C(ink)
+        axis.major_tick_mark = axis.minor_tick_mark = XL_TICK_MARK.NONE
+        axis.format.line.fill.background()
+    for j, ser in enumerate(chart.series):
+        color = [palette["Blue"], indigo, violet][j] if i == 15 else [indigo, violet][j]
+        ser.format.line.color.rgb = C(color)
+        ser.format.line.width = Pt(2.3)
+        ser.smooth = False
+        if j == 1:
+            ser.format.line.dash_style = MSO_LINE_DASH_STYLE.DASH
+        ser.marker.style = [
+            XL_MARKER_STYLE.CIRCLE,
+            XL_MARKER_STYLE.SQUARE,
+            XL_MARKER_STYLE.TRIANGLE,
+        ][j]
+        ser.marker.size = 6
+        fill(ser.marker.format.fill, color)
+        ser.marker.format.line.color.rgb = C(color)
+    shape._element.find(".//" + qn("p:cNvPr")).set("descr", commands(f, "Head")[0][1])
 
 
 def lecture(f, i):
     points = commands(f, "Point")
     assert len(points) == len(point_tops[i])
     for (body,), y in zip(points, point_tops[i]):
-        ball = s.shapes.add_shape(MSO_SHAPE.OVAL, Pt(41), Pt(y + 11), Pt(12), Pt(12))
-        ball.line.fill.background()
-        ball.fill.gradient()
-        for stop, col in zip(ball.fill.gradient_stops, ("8080D5", "191959")):
-            stop.color.rgb = C(col)
+        bullet = s.shapes.add_shape(MSO_SHAPE.OVAL, Pt(41), Pt(y + 13), Pt(9), Pt(9))
+        bullet.shadow.inherit = False
+        bullet._element.find(".//" + qn("a:effectRef")).set("idx", "0")
+        bullet.line.fill.background()
+        fill(bullet.fill, indigo)
         box(
             68,
             y,
             854,
             110,
             body,
-            24.5 if i in (11, 12, 16) else 25,
+            23.5 if i in (11, 12, 13, 14, 16, 17, 19) else 25,
             anchor=MSO_ANCHOR.TOP,
         )
     maths = [args(l) for l in f.splitlines() if l.startswith((r"\Eq{", r"\Derive{"))]
     for fields, rect in zip(maths, math_boxes.get(i, []), strict=True):
         equation(fields[0], fields[1] if len(fields) > 1 else None, *rect)
+    if commands(f, "Research"):
+        research(f, i)
     if commands(f, "Caption"):
         box(28, 94, 904, 48, commands(f, "Caption")[0][0], 25, indigo, align=center)
     if r"\Data{" in f:
         table(f, i)
-    if r"\Bars{" in f or r"\YearPlot{" in f:
+    if r"\Bars{" in f or r"\YearPlot{" in f or r"\Interaction{" in f:
         plot(f, i)
 
 
