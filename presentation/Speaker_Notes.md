@@ -1,112 +1,112 @@
 # 三人排练与逐页英文讲稿
 
-建议总长 15 分钟。每人 5 分钟，A 为 OuDaisong，B 为 WangYiming，C 为 Guoyuhong。以上分工供排练，讲者可调整。可先按每分钟 100 个英文单词试读，再按图表解说和交接情况调速。
+建议试排 15 分钟，每人 5 分钟，含停顿和交接。A 为 OuDaisong（第 1–7 页），B 为 WangYiming（第 8–12 页），C 为 Guoyuhong（第 13–17 页）。时间为排练预算，正式时长以课程通知为准。
 
-## 1 · A · 30 秒 · Mean and Covariance Uncertainty in Robust Portfolio Optimization
+## 1 · A · 25 秒 · Mean and Covariance Uncertainty in Robust Portfolio Optimization
 
-开场先说清研究对象和模拟信号。
+直接提问，点明同一压力风险上限下的两种做法。
 
-A portfolio with a ten percent risk limit realized more than fourteen percent volatility in our simulation. We ask whether protecting expected returns or protecting the covariance matrix does more to close this gap. We replicate Boyd and colleagues and vary the two protections independently.
+Suppose a portfolio exceeds its risk limit. We could reduce every position by the same fraction, or we could solve the allocation problem again. Would those choices lead to similar outcomes? We test that question in a controlled simulation.
 
-## 2 · A · 35 秒 · How closely does realized risk track the target?
+## 2 · A · 30 秒 · How closely does realized risk track the target?
 
-区分模型预测风险与事后波动率。
+指向 10%、14.47% 和 9.03%，区分预测与实现。
 
-The first bar is the annualized forecast limit. The second is realized volatility for the basic portfolio, at fourteen point four seven percent. Joint protection brings it to nine point zero three percent. To separate the two effects, we first need to understand how a risk limit affects portfolio weights.
+The first bar, at ten percent, is a limit on forecast volatility. The basic portfolio realized fourteen point four seven percent. Protecting both expected returns and covariances brought that down to nine point zero three. We first separate these two adjustments, then compare reoptimization with a proportional cut.
 
-## 3 · A · 55 秒 · Portfolio choice under a volatility constraint
+## 3 · A · 45 秒 · Portfolio choice under a volatility constraint
 
-从式（1）出发，用柯西–施瓦茨不等式，说明正向共线与风险约束取等如何确定式（2）。
+式（1）到（2）。先说明方向由正向共线确定，风险上限再确定规模。
 
-In Equation one, w denotes stock weights, c the cash weight, mu expected returns, and tau the daily volatility limit. The matrix B factors the estimated covariance. Cash absorbs the residual budget. Apply Cauchy–Schwarz to the covariance-scaled weights and the inverse-scaled return forecast. Equality fixes the portfolio direction. The risk limit fixes its scale. Equation two shows why a long and a short position with nearly offsetting estimated risks can both become large. Peak gross leverage reached nine point three three times net asset value.
+In Equation one, stock weights are w and cash absorbs the remaining budget. The factor B describes covariance. Apply Cauchy–Schwarz after weighting the forecast by the inverse square root of covariance and the portfolio by its square root. Equality fixes the direction of the optimal portfolio. The binding risk constraint sets its size. Small estimated risks can therefore support very large offsetting positions.
 
-## 4 · A · 55 秒 · Worst-case expected return
+## 4 · A · 40 秒 · Worst-case expected return
 
-逐项取下界，再说明同一个误差向量可以同时达到所有下界。
+式（3）。解释多头、空头对应的最坏误差，以及等半径如何惩罚总杠杆。
 
-Equation three minimizes expected return over a box of forecast errors. For a long position the adverse error is negative. For a short position it is positive. This gives a penalty on absolute weights. The implementation sets a common radius equal to the twentieth percentile of absolute forecasts each day. In a fully invested long-only portfolio the weights sum to one, so this penalty is constant. Here short sales and cash make gross exposure a choice variable.
+For a long position, the most damaging forecast error is negative. For a short position, it is positive. A box allows both errors at once. Summing them gives Equation three. When every asset has the same error radius, the penalty is proportional to gross exposure. Here short selling and residual cash let that exposure change.
 
-## 5 · A · 65 秒 · Worst-case variance and attainment
+## 5 · A · 55 秒 · Worst-case variance and attainment
 
-从式（4）的逐项上界推到式（5），说明秩一扰动为何能取等号。
+式（4）和（5）。上界与可达性都要讲，说明秩一扰动满足半正定要求。
 
-Let s denote the vector of forecast volatilities. Delta is the covariance error, and eta is the relative error bound. By the triangle inequality, the contribution of every pair of positions is bounded by the product of their absolute weights and their volatility scales, multiplied by eta. To attain Equation four, give each volatility the sign of its position. Multiply the resulting vector by its transpose and scale by eta. This matrix is positive semidefinite, satisfies every entrywise bound and attains equality. Equation five follows after adding nominal variance and taking the square root.
+For covariance uncertainty, first bound each contribution to variance by the absolute positions and the two individual volatilities. That gives Equation four. To reach this bound, give each volatility the sign of its stock position. Multiply that vector by its transpose and scale it by eta. The resulting matrix is positive semidefinite and respects every entrywise bound. Adding its contribution to nominal variance gives the worst-case risk in Equation five. We will use both parts of this formula.
 
-## 6 · A · 60 秒 · Equivalent second-order cone program
+## 6 · A · 45 秒 · Equivalent second-order cone program
 
-解释式（6）的辅助变量和锥约束，说明两个不确定性参数同时归零时得到式（1），再交给 B。
+式（6）。解释辅助变量收紧为什么可行，风险取等的条件见第 19 页。
 
-Equation six combines the two results. Each entry of u bounds the absolute value of a stock weight. The objective subtracts the worst-case expected return loss. The cone stacks the nominal exposure vector and the additional exposure induced by covariance uncertainty. Replacing u by the absolute weights can only reduce this norm and cannot reduce the objective, since volatilities and uncertainty radii are nonnegative. For a positive worst-case optimum the risk budget must bind. If it were slack, scaling up would improve return. The formal argument is in slide nineteen. WangYiming will now explain our test.
+In Equation six, each entry of u bounds the absolute value of a stock weight. The cone combines nominal exposure and the extra term for covariance uncertainty. Tightening u to the absolute weights keeps the solution feasible and can only improve or preserve the objective. With unrestricted residual cash and a positive optimum, the risk limit binds. Otherwise we could scale up and improve the objective. Slide nineteen gives the formal proof.
 
-## 7 · B · 55 秒 · Data and construction of the return forecast
+## 7 · A · 60 秒 · Can we just scale down the basic portfolio?
 
-强调未来五日收益和幸存者偏差。
+式（7）。先说同一天所有股票乘同一系数，再说现金补足。强调每天重新计算，交给 B。
 
-Equation seven defines the common forecast. The bar over r denotes the next five days’ average simple return. We add Gaussian noise with seed one in the baseline, then multiply the sum by zero point fifteen squared. The noise scale uses the variance of the forward average over the input sample. All rules use identical draws. The covariance estimate uses historical returns instead. Execution includes the quoted half-spread, cash interest and short financing. The signal uses future information and the stock panel retains survivors, so this design measures differences in portfolio construction.
+Here is our control. Start with the basic stock weights b. Multiply every stock weight by the same nonnegative number k and leave the rest in cash. Both terms inside the square root scale by k squared, so risk scales by k. Equation seven keeps the largest feasible fraction, capped at one. If stressed risk is twenty percent and the budget is ten, we keep half of every position. We repeat this calculation each day. Reoptimization can also change relative positions. WangYiming will compare the two choices.
 
-## 8 · B · 60 秒 · Replication at the reported precision
+## 8 · B · 55 秒 · Data and construction of the return forecast
 
-说明一致率是逐格舍入比较。
+式（8）。明确未来五日信号、幸存者偏差、相同噪声和成本。
 
-The original paper reports eight strategies and six metrics per strategy. We compare the local results at the precision used in print. Thirty-nine entries match. For the basic strategy, all six match. For joint protection, the only difference is annual turnover, four hundred fifty-eight point seven here versus four hundred fifty-eight point eight in print. The largest drawdown difference is in the turnover-limited strategy. It persists with tighter solver tolerances. We also rebuilt the cash accounts from positions. That check supports accounting consistency while leaving the published discrepancies visible.
+We have seventy-four stocks and four thousand four hundred and thirty-six rebalance dates. Covariance uses past observations. The forecast in Equation eight uses the next five returns, adds Gaussian noise and uses a full-sample variance estimate. Within each seed all rules share the same forecast. We account for spreads, cash interest and short financing. The signal looks ahead and the stock panel contains survivors, so these simulations compare allocation rules under artificial inputs.
 
-## 9 · B · 55 秒 · A leverage constraint as a benchmark
+## 9 · B · 45 秒 · Replication at the reported precision
 
-提醒杠杆上限约束的是成交前权重。
+原论文表 1 有 48 项，39 项按原精度一致。第 20 页备查，避免声称全部复现。
 
-Before adding a more complex model, we should ask whether a simple limit does the job. A leverage cap delivers a smaller drawdown and a higher Sharpe ratio than joint protection in this sample. Its volatility is eleven point eight five percent. If we care about closeness to ten percent, joint protection performs better. The small difference between the planned limit of one point six and measured peak leverage comes from using post-execution net asset value. A spread payment changes the denominator. This comparison helps define what we want from the extension.
+We replicated eight published strategies with six metrics each. Thirty-nine of the forty-eight entries match at the printed precision. All six basic portfolio entries match. For joint protection, turnover is the only discrepancy. The largest drawdown difference occurs under the turnover limit and persists with tighter solver tolerances. Slide twenty lists all nine discrepancies. We now turn to our own comparisons.
 
-## 10 · B · 60 秒 · A two-by-two experiment
+## 10 · B · 55 秒 · A two-by-two experiment
 
-只改变两项半径。用 6.97% 与 10% 解释名义和压力风险，详见第 21 页。
+原四组独立于缩仓对照。指出第一行和第三行配对，第二行和第四行配对。
 
-We rerun four conditions through one optimizer. We vary the mean penalty and covariance adjustment independently. Every baseline solve returns optimal. Look at what the covariance constraint buys us. Without protection, a portfolio using its full nominal budget would average over twenty-four percent under stress. With covariance protection alone, nominal risk averages six point nine seven percent. The extra allowance for estimation error brings the stressed forecast to ten percent. Both are forecasts. The next slide measures realized volatility.
+We independently switch mean protection and covariance protection on or off. The mean radius is the twentieth percentile of absolute forecasts. Covariance protection uses a coefficient of zero point zero two. All four optimized rules have a ten percent annual risk budget. We then create two separate controls. We scale the basic portfolio to compare it with covariance protection alone. We scale the mean-only portfolio to compare it with joint protection. Each pair keeps the same mean penalty.
 
-## 11 · B · 70 秒 · How covariance protection changes volatility
+## 11 · B · 60 秒 · How covariance protection changes volatility
 
-讲清平均下降与条件效应，交给 C。
+从左向右读第 11 页。解释 5.70、4.90、0.80 个百分点，给下一页缩仓对照提出问题。
 
-Read the two lines from left to right. With no protection against mean errors, turning on covariance protection reduces annualized volatility from fourteen point four seven to eight point seven seven percent. When mean protection is present, the reduction is four point nine percentage points. The lines cross. Mean protection lowers volatility on the left and raises it slightly on the right. The difference in these two effects is zero point eight percentage points, calculated before rounding. The interaction is positive in each complete year. Guoyuhong will show why the higher-volatility portfolio can still be a better match for our target.
+Read the solid line from left to right. With no mean protection, covariance protection lowers volatility from fourteen point four seven to eight point seven seven percent. That is a decline of five point seven percentage points. On the dashed line the decline is four point nine points. The difference is zero point eight, using unrounded data. The lines cross because adding mean protection slightly raises volatility on the right. First, though, could we achieve the same result by simply shrinking the original portfolio?
 
-## 12 · C · 50 秒 · Why does joint protection track risk more closely?
+## 12 · B · 85 秒 · Scaling and reoptimization at the same limit
 
-先读比例，再读偏差。U、O 的分母都包含所有窗口。
+第 12 页按上下两对读。先固定 10% 压力约束，再对比波动、回撤和超标率。十个种子的差值见第 30 页。
 
-The two rows answer different questions. With covariance protection alone, volatility exceeds target in fewer windows. With both protections, the portfolio gets closer to ten percent in nearly seventy-eight percent of windows. To see why, split the gap into two parts, counting zeros. Joint protection saves about sixteen hundredths of a point below target and adds nine hundredths above. The net gain is small. Adjacent observations share two hundred and fifty-one returns.
+All four rows now use the same stressed risk budget. Focus on the top pair. On average we kept about forty-two percent of each basic stock position. It realized just five point nine five percent volatility and never exceeded ten percent in a rolling window. But its largest peak-to-trough loss was almost fifty percent. Reoptimization brought volatility closer to target and reduced that drawdown to about twenty-seven percent. It also exceeded the target more often. The lower pair repeats the comparison with a mean penalty. Both pairs showed smaller gaps and smaller drawdowns after reoptimization in all ten seeds. We recalculated trades and financing for each path. Guoyuhong will explain how the optimizer uses the risk budget.
 
-## 13 · C · 60 秒 · How costly is excess risk?
+## 13 · C · 80 秒 · Can lower leverage allow more nominal risk?
 
-指向交点。先说明横轴是相对成本，再给出等权和双倍超额成本下的选择。
+式（9）从两个最优性不等式推出，式（10）由两个取等的风险预算相减。第 21 页有反例。
 
-Imagine a mandate that charges one unit for a point below target and lambda units for a point above it. Each portfolio gives a straight line. The intercept measures undershooting. The slope measures overshooting. The joint rule starts lower but rises faster. Equating the lines gives a crossing near one point eight three. At equal costs we choose joint protection. At twice the cost we prefer covariance alone. This is a retrospective comparison of two fixed portfolios. We have not estimated an investor’s preferences.
+Now compare covariance protection alone, C, with joint protection, J. The two portfolios can choose each other's weights. C maximizes forecast return, so its return advantage is nonnegative. J maximizes return after a common penalty on gross exposure. Rearranging its optimality inequality gives the upper bound in Equation nine. Gross exposure therefore cannot increase. But Equation ten involves exposure weighted by individual stock volatilities. When that weighted exposure falls, the same stressed budget leaves room for more nominal variance. We saw nominal risk rise in all but one of forty-four thousand three hundred and sixty paired comparisons. Slide twenty-one shows the exception. Realized volatility is still an empirical outcome.
 
-## 14 · C · 45 秒 · Does the interaction persist across years?
+## 14 · C · 55 秒 · Why does joint protection track risk more closely?
 
-区分 0.735 和 0.80，解释年度平均与全期计算。
+第 14 页只比较 C 和 J。平均偏差分母包含全部窗口，避免把比例和百分点混淆。
 
-Now return to the interaction. We subtract the effect of mean protection without covariance protection from its effect with covariance protection. Each of the sixteen annual contrasts is positive. The average rises slightly between the two eight-year blocks. Pooling the daily returns gives a different number because the standard deviation of pooled returns also reflects differences in annual means.
+From here on we compare the two reoptimized portfolios. With covariance protection alone, fewer windows exceed ten percent. Joint protection gets closer to target in nearly seventy-eight percent of windows. To reconcile those findings, count the shortfalls and the excesses separately, including zeros. Joint protection reduces the average shortfall by about sixteen hundredths of a point and adds about nine hundredths above target. The net improvement is small. Adjacent windows share two hundred and fifty-one returns.
 
-## 15 · C · 45 秒 · How sensitive is the interaction to the radii?
+## 15 · C · 60 秒 · How costly is excess risk?
 
-每个点都匹配三个对照组。参数网格只使用种子 1。
+式（12）和（13）。指图中交点，说明这是两条已实现路径的事后选择。
 
-We also move both uncertainty radii. The horizontal axis varies the covariance coefficient. Each line fixes a percentile of absolute forecasts. The wide vertical separation suggests that the mean radius matters more here. All nine comparisons use the same forecast noise, so the differences here come from changing the radii. The interaction is positive in all nine settings and ranges from 0.410 to 1.203 points. Joint protection reduces the absolute gap in all nine settings. A positive interaction alone does not settle which portfolio tracks the risk budget better.
+Suppose that a point below target costs one unit, and a point above costs lambda units. Each portfolio gives a line. Its intercept is average undershooting and its slope is average overshooting. The joint portfolio starts lower but rises faster. Equating the lines gives a crossing near one point eight three. With equal costs, joint protection wins. If excess risk costs twice as much, covariance protection alone wins for this seed and window. We are evaluating two fixed paths. We have not estimated investor preferences.
 
 ## 16 · C · 55 秒 · Forecast noise and window length
 
-十个种子配对比较。重点说明 252 和 504 日窗口下，双倍超额成本会给出相反选择。
+解释表头等权与正文双倍成本的区别。交点范围 1.799–4.452，不外推为普遍阈值。
 
-We next hold the radii fixed and change the Gaussian draws. Each seed supplies the same signal to all four portfolios. The interaction is positive for 10 of 10 seeds, ranging from 0.725 to 0.878 percentage points. At double cost with a two hundred and fifty-two day window, joint protection wins in six of ten simulations. The last column isolates seed one. At a cost ratio of two, the shorter windows favor covariance alone. The five hundred and four day window favors joint protection. These checks vary the measurement window and noise, while retaining one history of market returns.
+The crossing changes with the forecast noise. With a two hundred and fifty-two day window it ranges from one point eight to about four point five. Under equal costs, joint protection gives a smaller gap in all ten seeds. At double cost it wins in six. Even for seed one, lengthening the window to five hundred and four days changes the choice. These ten simulations all use the same history of market returns.
 
-## 17 · C · 45 秒 · When does joint protection improve risk control?
+## 17 · C · 50 秒 · Is 10\% a ceiling or a target?
 
-总结后邀请提问。第 18 页是文献，第 19–26 页按需调用。
+用上限和目标收尾，主动交代模拟边界。第 18 页是文献，后面为答辩。
 
-Covariance protection explains most of the baseline volatility reduction. Adding mean protection improves average tracking by reducing undershooting. It also lowers baseline drawdown, although a simple leverage cap limits that loss even further. Choosing between the two protections requires a view on how much excess risk costs. Future information, survivorship and omitted market impact limit the interpretation to a controlled simulation. Thank you. We welcome questions.
+Our answer depends on the mandate. If the only concern is exceeding ten percent, proportional scaling kept the basic portfolio below that ceiling in every rolling window. If the aim is to track ten percent closely, reoptimization helped in both comparisons and also reduced drawdown. Adding mean protection improved tracking further, at the cost of more exceedances. Future information, survivorship and omitted market impact limit these conclusions to our simulation. Thank you. We welcome questions.
 
 # 附页索引
 
-第 18 页文献，第 19 页 KKT，第 20 页九项复现差异，第 21 页名义风险与压力风险，第 22 页回撤，第 23 页软约束，第 24 页换手惩罚，第 25 页调参路径，第 26 页年度波动率。
+第 18 页文献，第 19 页 KKT，第 20 页九项复现差异，第 21 页风险预算与例外，第 22 页原四组回撤，第 23 页软约束，第 24 页换手惩罚，第 25 页调参，第 26 页年度波动率，第 27 页杠杆基准，第 28 页年度交互，第 29 页参数敏感性，第 30 页十个种子的缩仓对照。
 
 # 答辩准备
 
@@ -138,13 +138,13 @@ With equal radii, no cash and a fully invested long-only mandate, gross exposure
 
 It produces the lowest volatility among the four, at 8.77%. Both protections give 9.03%, a smaller average rolling distance to target and a lower maximum drawdown. The preferred rule depends on the loss function.
 
-报告表 3 至表 5。最低波动和追踪目标是不同问题。
+第 11、12、14 页及报告表 3–5。只在四个优化组内，协方差保护的波动率最低。
 
 ## 6　有没有必要直接限制杠杆？
 
 It is a credible alternative. The leverage cap gives a 14.93% drawdown and a Sharpe of 1.86, but volatility reaches 11.85%. We retain it as a separate benchmark.
 
-报告表 2。不能说双重鲁棒在八个策略中回撤最低。
+第 27 页及报告表 2。杠杆上限是原论文基准之一，和当天按比例缩仓的控制组定义不同。
 
 ## 7　39/48 能否算完整复现？
 
@@ -156,13 +156,13 @@ It is a count of rounded cells. Nine still differ, including turnover-limited dr
 
 The paper and fixed-parameter script give different coefficients. Keeping the same turnover units, halving the penalty lifts annual turnover from 28.03 to 88.88. A unit conversion is possible, but the historical reason is unverified.
 
-报告表 6。区分推测和实测。
+报告表 7、第 24 页。区分解释假说和测试结果。
 
 ## 9　为何独立调参和回放不同？
 
 Trial three changes the sign of the training improvement. The CVXPY run selects trial 26 and stops at trial 34. The selected test Sharpe ratio is 4.516, compared with 5.985 for the replay.
 
-报告参数选择小节。示例测试分数与全期 Sharpe 要分开。
+第 25 页与报告表 7 后的调参分析。单窗口分数和全期夏普比率分开讲。
 
 ## 10　这些收益能用来实盘吗？
 
@@ -180,13 +180,13 @@ The four hard-budget runs and the reported performance use observed rows per ela
 
 Adjacent windows share 251 returns. We use the frequencies descriptively. Ten noise draws share the same historical returns. Statistical inference would also need to account for dependence.
 
-报告表 4 与表 5。未做独立样本显著性检验。
+第 14–16 页及报告表 4–6。滚动统计和配对种子均不提供独立市场样本。
 
 ## 13　为什么 1.834 不是通用阈值？
 
 Subtract the two losses and set the difference to zero. The intercept advantage divided by the extra slope is 1.834 at seed one with 252 returns. The same calculation gives 2.499 with 504 returns.
 
-式（9）和（10），第 13、16 页。
+式（12）和（13），第 15、16 页。交点只回答 C 和 J 在固定路径上的比较。
 
 ## 14　风险预算一定用满吗？
 
@@ -198,13 +198,13 @@ Positive homogeneity gives f equal to the multiplier times risk at an optimum. I
 
 Adding mean protection reduces volatility less, or raises it more, with covariance protection active. This statement concerns a difference of effects and does not determine which rule has lower tracking loss.
 
-式（11），第 14 页。
+第 11、28 页及报告式（14）。交互项衡量条件效应之差。
 
-## 16　为什么是 52 条路径？
+## 16　新增实验后究竟有多少条路径？
 
-Ten paired seeds give forty paths. At seed one we add eight joint settings, two new mean-only settings and two new covariance-only settings. Identical controls are reused.
+Ten seeds times four optimized rules give forty baseline paths. Twelve additional radius settings bring the count to fifty-two. Two daily scaling controls per seed add twenty paths without new optimizer solves. The scaling table reuses the forty baseline paths, so the combined study has seventy-two distinct paths.
 
-第 15、16 页。没有把九组参数和十个种子做全交叉。
+第 10、12、29、30 页，报告附录 A。52 + 20 = 72，缩仓明细的 60 行中有 40 行与原表重复。
 
 ## 17　为什么十个种子仍不能证明统计显著？
 
@@ -217,3 +217,39 @@ They resample artificial forecast noise while all policies face the same market 
 The first averages daily worst-case risk forecasts for the basic holdings under a specified uncertainty set. The second is the annualized standard deviation of realized daily portfolio returns.
 
 第 21 页，压力情景不是对实际波动的点预测。
+
+## 19　为什么每天乘一个系数就能满足压力风险约束？
+
+For nonnegative k both variance terms scale by k squared, so volatility scales by k. We keep the largest feasible fraction up to one. If the original portfolio is already within budget, including at zero risk, the rule leaves the weights unchanged. Cash takes the residual.
+
+第 7 页，式（7）。同一天所有股票共用一个系数，第二天重新计算。
+
+## 20　怎样保证缩仓对照与重新优化之间的比较公平？
+
+We pair the scaled basic rule with covariance-only optimization, and the scaled mean-only rule with joint optimization. Each pair shares forecasts, the mean penalty, a stressed risk limit and execution assumptions. Leverage, trading costs and nominal risk can differ. The results compare complete allocation policies.
+
+第 12、30 页与报告表 5。没有固定杠杆，无法把全部差异归因于持仓方向。
+
+## 21　能不能直接把原有收益乘以缩仓系数？
+
+Changing the target weights changes trades, cash balances and financing. We recover pre-spread weights and replay each account from its own previous positions, charging the half-spread, cash interest and short fees. Replaying the forty original accounts also lets us check the calculation.
+
+报告方法及附录 A。重放原账户的净值最大相对误差小于 2 × 10⁻¹³。
+
+## 22　更低的波动率为什么伴随更大的最大回撤？
+
+Volatility measures dispersion. Maximum drawdown measures the largest cumulative fall from a running peak. A long sequence of small losses can have low dispersion and still produce a large drawdown. The comparison establishes the difference in this sample. It does not identify a single cause for the losses.
+
+第 12 页。基准种子下，缩仓组和协方差保护组的最大回撤分别为 49.70% 和 26.68%。
+
+## 23　均值保护降低总杠杆需要哪些条件？
+
+Both portfolios must be feasible alternatives for each other, with the same forecast and a common positive scalar penalty on absolute weights. C maximizes forecast return. J can give up some return only if the penalty saving covers it. That gives Equation nine. Binding trade limits tied to different starting positions may invalidate this comparison.
+
+第 13 页，式（9）。若各资产半径不同，比较的是加权惩罚。
+
+## 24　为什么总杠杆下降不能推出名义风险必然上升？
+
+The covariance adjustment uses stock volatilities as weights. Gross exposure can fall even if the portfolio shifts toward more volatile stocks. With both risk budgets binding, Equation ten relates nominal variance to that weighted exposure. At seed two on December twenty-seventh, 2010, nominal volatility fell slightly despite lower gross exposure.
+
+第 13、21 页。44,360 次总杠杆下降，44,359 次名义风险上升。后一个数字是样本观察。

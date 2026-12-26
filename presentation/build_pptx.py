@@ -33,7 +33,11 @@ tex = (root / "Portfolio_Risk.tex").read_text()
 notes = json.loads((root / "notes.json").read_text())
 frames = re.findall(r"\\begin\{frame\}(.*?)\\end\{frame\}", tex, re.DOTALL)[1:]
 assert (
-    len(frames) == 25 and len(notes) == 17 and sum(n["seconds"] for n in notes) == 900
+    len(frames) == 29
+    and len(notes) == 17
+    and all(
+        sum(n["seconds"] for n in notes if n["speaker"] == who) == 300 for who in "ABC"
+    )
 )
 C = RGBColor.from_string
 ink = "101019"
@@ -79,7 +83,7 @@ def commands(frame, cmd):
     return [args(l) for l in frame.splitlines() if l.startswith("\\" + cmd + "{")]
 
 
-order = "basic weights mean bound risk joint forecast soft loss cross interaction kkt".split()
+order = "basic weights mean bound risk joint scale forecast gross balance soft loss cross interaction kkt".split()
 numbers = {key: str(i) for i, key in enumerate(order, 1)}
 assert sorted(key for _, key in commands(tex, "Eq")) == sorted(order)
 
@@ -166,7 +170,7 @@ def box(
 def notes_for(i, src):
     if i <= len(notes):
         a = notes[i - 1]
-        s.notes_slide.notes_text_frame.text = f"{members[ord(a['speaker']) - 65][0]}  /  {a['seconds']} seconds\n\n{a['text']}\n\n{src}"
+        s.notes_slide.notes_text_frame.text = f"{members[ord(a['speaker']) - 65][0]}  /  {a['seconds']} seconds\n\n{a['cue']}\n\n{a['text']}\n\n{src}"
     else:
         s.notes_slide.notes_text_frame.text = (
             "For discussion after slide 17.\n"
@@ -174,6 +178,12 @@ def notes_for(i, src):
             + "\n"
             + src
         )
+    for p in s.notes_slide.notes_text_frame.paragraphs:
+        for r in p.runs:
+            prop = r._r.get_or_add_rPr()
+            east = OxmlElement("a:ea")
+            east.set("typeface", "Kaiti SC")
+            prop.append(east)
 
 
 def slide():
@@ -254,7 +264,7 @@ def opening():
 
 
 def table(f, page):
-    i = {8: 1, 9: 2, 10: 3, 25: 4, 12: 5, 16: 6, 20: 7, 21: 8}[page]
+    i = {9: 1, 27: 2, 10: 3, 25: 4, 14: 5, 16: 6, 20: 7, 21: 8, 12: 9, 30: 10}[page]
     body = f.split("\\Data{", 1)[1].split("\n}", 1)[0].split("\n", 1)[1]
     rows = [
         [plain(z.strip()) for z in v.split("&")]
@@ -267,11 +277,24 @@ def table(f, page):
         3: [202, 229, 244, 189],
         4: [220, 220, 235, 189],
         5: [196, 175, 153, 160, 180],
-        6: [155, 248, 176, 285],
+        6: [129, 237, 255, 243],
         7: [207, 174, 141, 151, 191],
         8: [255, 203, 203, 203],
+        9: [212, 121, 202, 136, 193],
+        10: [205, 224, 145, 145, 145],
     }[i]
-    row_height = {1: 40, 2: 45, 3: 45, 4: 46, 5: 45, 6: 39, 7: 35, 8: 46}[i]
+    row_height = {
+        1: 40,
+        2: 45,
+        3: 45,
+        4: 46,
+        5: 45,
+        6: 39,
+        7: 35,
+        8: 46,
+        9: 43,
+        10: 43,
+    }[i]
     tb = s.shapes.add_table(
         len(rows), len(widths), Pt(48), Pt(155), Pt(864), Pt(len(rows) * row_height)
     ).table
@@ -285,13 +308,13 @@ def table(f, page):
             cell.margin_left = cell.margin_right = Pt(2)
             cell.margin_top = cell.margin_bottom = 0
             cell.vertical_anchor = MSO_ANCHOR.MIDDLE
-            fill(cell.fill, white)
+            fill(cell.fill, "F0F1FA" if i in (9, 10) and k in (1, 2) else white)
             tc = cell._tc.get_or_add_tcPr()
             for side, show in [
                 ("L", False),
                 ("R", False),
                 ("T", k == 0),
-                ("B", k in (0, len(rows) - 1)),
+                ("B", k in (0, len(rows) - 1) or (i in (9, 10) and k == 2)),
             ]:
                 line = OxmlElement("a:ln" + side)
                 line.set("w", str(int(Pt(1.6 if (k > 0 or side == "T") else 1))))
@@ -307,7 +330,7 @@ def table(f, page):
             p = cell.text_frame.paragraphs[0]
             p.alignment = (
                 left
-                if j == 0 or (j == 1 and i in (1, 3, 7))
+                if j == 0 or (j == 1 and i in (1, 3, 7, 10))
                 else center
                 if i == 1 and j == 4
                 else right
@@ -470,52 +493,58 @@ point_tops = {
     4: [116, 253, 396, 536],
     5: [92, 193, 311, 490],
     6: [105, 370, 518],
-    7: [108, 238, 506],
-    8: [417, 517],
-    9: [421, 516],
+    7: [96, 246, 448, 548],
+    8: [108, 238, 506],
+    9: [417, 517],
     10: [410, 519],
     11: [410, 510],
-    12: [322, 430, 530],
-    13: [94, 546],
-    14: [92, 457, 548],
-    15: [425, 523],
+    12: [402, 506],
+    13: [90, 302, 515],
+    14: [322, 430, 530],
+    15: [94, 546],
     16: [336, 431, 530],
     17: [97, 226, 365, 504],
     19: [93, 202, 375, 511],
     20: [533],
     21: [414, 516],
-    26: [409, 502],
     22: [410, 518],
     23: [105, 250, 451, 554],
     24: [420, 517],
     25: [317, 411, 516],
+    26: [409, 502],
+    27: [421, 516],
+    28: [92, 457, 548],
+    29: [425, 523],
+    30: [401, 514],
 }
 math_boxes = {
     3: [(622, 46, 197), (453, 86, 362), (190, 75, 565)],
     4: [(443, 39, 195), (438, 41, 338), (469, 63, 472)],
     5: [(626, 43, 152), (483, 61, 257), (435, 38, 382), (448, 38, 441), (415, 54, 564)],
     6: [(467, 167, 263), (415, 40, 467)],
-    7: [(517, 38, 198), (489, 70, 359), (688, 45, 458)],
-    13: [(800, 76, 201), (265, 74, 494)],
-    14: [(428, 42, 186)],
+    7: [(760, 55, 201), (435, 48, 313), (617, 88, 389)],
+    8: [(517, 38, 198), (489, 70, 359), (688, 45, 458)],
+    13: [(800, 47, 195), (614, 44, 255), (458, 42, 400), (606, 45, 461)],
+    15: [(800, 76, 201), (265, 74, 494)],
     19: [(800, 50, 161), (540, 96, 303), (386, 44, 467), (370, 44, 585)],
     23: [(756, 45, 206), (441, 91, 383), (420, 44, 516)],
+    28: [(428, 42, 186)],
 }
 
 
-def research(f, i):
+def research(f):
     key = commands(f, "Research")[0][0]
     data = json.loads((root / "series.json").read_text())[key]
     d = CategoryChartData()
     d.categories = data["categories"]
     for label, values in data["series"].items():
-        d.add_series(label + (" · loss (pp)" if i == 13 else ""), values)
+        d.add_series(label + (" · loss (pp)" if key == "asymmetric" else ""), values)
     shape = s.shapes.add_chart(
         XL_CHART_TYPE.LINE,
         Pt(53),
-        Pt({13: 250, 14: 219, 15: 152}[i]),
+        Pt({"asymmetric": 250, "annual": 219, "radii": 152}[key]),
         Pt(850),
-        Pt({13: 194, 14: 221, 15: 252}[i]),
+        Pt({"asymmetric": 194, "annual": 221, "radii": 252}[key]),
         d,
     )
     chart = shape.chart
@@ -524,8 +553,8 @@ def research(f, i):
     chart.legend.position = XL_LEGEND_POSITION.TOP
     chart.legend.font.size = Pt(15)
     ax = chart.value_axis
-    ax.minimum_scale = 1.4 if i == 13 else 0
-    if i == 13:
+    ax.minimum_scale = 1.4 if key == "asymmetric" else 0
+    if key == "asymmetric":
         ax.maximum_scale = 3.4
         ax.major_unit = 0.5
     ax.tick_labels.number_format = "0.0"
@@ -537,7 +566,11 @@ def research(f, i):
         axis.major_tick_mark = axis.minor_tick_mark = XL_TICK_MARK.NONE
         axis.format.line.fill.background()
     for j, ser in enumerate(chart.series):
-        color = [palette["Blue"], indigo, violet][j] if i == 15 else [indigo, violet][j]
+        color = (
+            [palette["Blue"], indigo, violet][j]
+            if key == "radii"
+            else [indigo, violet][j]
+        )
         ser.format.line.color.rgb = C(color)
         ser.format.line.width = Pt(2.3)
         ser.smooth = False
@@ -569,14 +602,14 @@ def lecture(f, i):
             854,
             110,
             body,
-            23.5 if i in (11, 12, 13, 14, 16, 17, 19) else 25,
+            23.5 if i in (7, 11, 12, 13, 14, 15, 16, 17, 19, 21, 28, 30) else 25,
             anchor=MSO_ANCHOR.TOP,
         )
     maths = [args(l) for l in f.splitlines() if l.startswith((r"\Eq{", r"\Derive{"))]
     for fields, rect in zip(maths, math_boxes.get(i, []), strict=True):
         equation(fields[0], fields[1] if len(fields) > 1 else None, *rect)
     if commands(f, "Research"):
-        research(f, i)
+        research(f)
     if commands(f, "Caption"):
         box(28, 94, 904, 48, commands(f, "Caption")[0][0], 25, indigo, align=center)
     if r"\Data{" in f:
@@ -602,7 +635,7 @@ def refs(f):
 opening()
 for i, f in enumerate(frames, 2):
     head(i, f)
-    if i == 18:
+    if commands(f, "IrisRef"):
         refs(f)
     else:
         lecture(f, i)

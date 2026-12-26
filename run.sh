@@ -30,6 +30,7 @@ fi
 if [[ "$mode" == study ]]; then
   uv run --frozen python src/robustness.py paths --jobs "${JOBS:-4}" | tee logs/batch.log
   uv run --frozen python src/study_tables.py paths evidence | tee logs/study.log
+  uv run --frozen python src/scaling.py paths evidence | tee logs/scaling.log
   exit 0
 fi
 for arm in none mean cov both; do

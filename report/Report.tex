@@ -54,7 +54,7 @@ Professor Xianhua Peng\par
 \ifx\duedate\empty\else\duedate\par\fi}
 \clearpage
 \levelone{Abstract}{abs}
-\noindent Robust portfolio optimization can address errors in expected returns and covariances simultaneously, which makes their individual contributions difficult to identify. We replicated eight portfolio rules and varied the two forms of protection independently in a four-condition experiment. All conditions used the same synthetic forecasts, execution assumptions, and 10\% annualized volatility target for 74 stocks over 4,436 rebalance dates from 2006 to 2023. Realized volatility was 14.47\% without protection, 13.94\% with mean protection alone, 8.77\% with covariance protection alone, and 9.03\% with both. Adding mean protection to the covariance-protected portfolio reduced maximum drawdown from 26.68\% to 24.68\% and reduced the average absolute gap between trailing volatility and the target from 2.04 to 1.97 percentage points. The smaller absolute gap reflected less undershooting, even as the fraction of windows exceeding the target rose from 20.75\% to 22.63\%. At the baseline calibration the volatility interaction was positive in all ten paired simulations. We also varied the uncertainty radii and the window length. The ranking depended on the cost assigned to exceeding the risk budget. Because the forecasts incorporate future returns, these comparisons isolate allocation decisions under a simulated signal and do not establish attainable investment returns.
+\noindent Can an investor obtain the benefits of robust optimization by shrinking every stock position in the same proportion? We replicated eight portfolio rules and separated the effects of mean and covariance uncertainty in a four-condition experiment. We then compared proportional scaling with reoptimization under the same 10\% annualized worst-case volatility limit. All rules used synthetic forecasts for 74 stocks on 4,436 rebalance dates. In the baseline simulation, scaling the basic portfolio produced 5.95\% realized volatility and a 49.70\% maximum drawdown. Reoptimizing under covariance uncertainty raised volatility to 8.77\% and reduced drawdown to 26.68\%. The mean absolute distance of trailing volatility from 10\% fell from 4.205 to 2.041 percentage points, although the fraction of windows above target rose from zero to 20.75\%. Reoptimization reduced both the mean absolute gap and drawdown in all ten paired noise draws. Adding mean protection reduced gross exposure while allowing more nominal risk on nearly every date. The appeal of each rule depends on the cost of exceeding the target. The forecasts use future returns, and all simulations share one market history. These results describe allocation choices under controlled inputs.
 
 \textit{Keywords:} portfolio selection, robust optimization, covariance estimation, volatility targeting, replication
 \clearpage
@@ -66,7 +66,7 @@ Goldfarb and Iyengar (2003) showed that several portfolio problems with uncertai
 
 Boyd et al. (2024) incorporated uncertainty in both expected returns and covariances into a common portfolio construction model. Their principal comparison of the basic and robust portfolios changes both inputs at once. Consequently, the difference in realized volatility between these portfolios does not identify the contribution of either adjustment on its own.
 
-We first replicated the eight allocation rules in Table 1 of Boyd et al. (2024). We then varied the two uncertainty terms independently while holding the simulated forecasts and trading environment fixed. We examined three outcomes separately. The first was realized volatility over the full sample. The second was the absolute distance between trailing volatility and the target. The third was the largest cumulative loss from a previous peak. We ask when joint protection improves risk control by assigning different costs to overshooting and undershooting the target.
+We first replicated the eight rules in Table 1 of Boyd et al. (2024). We then varied the two uncertainty terms independently. Our additional comparison asks how much an investor gains by changing relative positions when a proportional cut already satisfies the same risk limit. We measure full-period volatility, distance from the target and maximum drawdown. We also distinguish a mandate that caps risk from one that penalizes deviations on either side of a target.
 
 \levelone{Theoretical Framework}{framework}
 \leveltwo{Portfolio Choice Under Estimated Risk}
@@ -118,6 +118,19 @@ Introducing a vector \(u\) that bounds the absolute positions yields the followi
 \end{equation}
 The objective is linear, and the norm acts on an affine function of the decision variables. Because \(s\) and \(\rho\) are nonnegative, replacing any feasible \(u\) by \(|w|\) preserves feasibility and weakly increases the objective. This establishes equivalence to the robust problem. Setting both uncertainty parameters to zero recovers Equation~\ref{eq:basic}. With unrestricted residual cash, the robust risk limit binds whenever the optimal worst-case return is positive (Appendix B).
 
+\leveltwo{Proportional Scaling Under the Same Risk Limit}
+Let \(b\) be the stock weights chosen under nominal risk and set \(g(w)=\sigma_{\mathrm{wc}}(w)\). For \(k\geq 0\), Equation~\ref{eq:risk} gives
+\[
+g(kb)^2=k^2\left[\|B^\top b\|_2^2+\eta(s^\top|b|)^2\right]=k^2g(b)^2 .
+\]
+The largest fraction of the original positions that fits the stressed budget solves \(\max\{k:0\leq k\leq1,\ k g(b)\leq\tau\}\). The solution, including the case \(g(b)=0\), is
+\begin{equation}
+ k^*=\frac{\tau}{\max\{\tau,g(b)\}},\qquad
+ w_S=k^*b,\qquad c_S=1-\mathbf{1}^\top w_S .
+\label{eq:scale}
+\end{equation}
+Thus \(g(w_S)=\min\{\tau,g(b)\}\). Scaling preserves every relative stock position. Reoptimization can change the direction of the weight vector. Whenever \(w_S\) is feasible for Equation~\ref{eq:joint}, optimality guarantees a weakly higher value of its forecast objective. This comparison gives no such guarantee for subsequent volatility or drawdown.
+
 \levelone{Method}{method}
 \leveltwo{Data and Forecasts}
 The reference implementation (Stanford University Convex Optimization Group, 2026) contains 6,191 observations for 74 anonymized stocks. We set aside the first 1,250 observations, used the next 500 to initialize the estimates, and reserved the last five for forward returns. This procedure yielded 4,436 rebalance dates from September 19, 2006, through September 19, 2023. We estimated the covariance matrix using exponentially weighted daily returns with a half-life of 125 observations.
@@ -146,6 +159,19 @@ Both & \(Q_{.20}(|\mu|)\) & 0.02 & Worst case\\
 \tnote{\(Q_{.20}(|\mu|)\) denotes the 20th percentile of absolute forecasts across stocks on each date. All conditions use a 10\% annualized volatility budget.}
 \end{apafloat}\end{table}
 
+\leveltwo{Gross Exposure and Nominal Risk}
+Fix the forecast and a common feasible set under the stressed limit. Let \(w_C\) maximize \(\mu^\top w\) and \(w_J\) maximize \(\mu^\top w-rL(w)\), where \(L(w)=\|w\|_1\) and \(r>0\) is the common mean radius for that date. Each optimizer can choose the other portfolio. Optimality of \(w_C\) gives the lower bound below. Comparing the penalized objectives at \(w_J\) and \(w_C\) gives the upper bound.
+\begin{equation}
+ 0\leq\mu^\top(w_C-w_J)\leq r\left[L(w_C)-L(w_J)\right].
+\label{eq:gross}
+\end{equation}
+Hence \(L(w_J)\leq L(w_C)\). This comparison requires mutual feasibility, which can fail under binding trading limits tied to different prior holdings. Define \(V(w)=w^\top\Sigma w\) and \(H_s(w)=s^\top|w|\). When both risk limits bind, subtracting the two squared versions of Equation~\ref{eq:risk} gives
+\begin{equation}
+ V(w_J)-V(w_C)=\eta\left[H_s(w_C)^2-H_s(w_J)^2\right].
+\label{eq:balance}
+\end{equation}
+For \(\eta>0\), a fall in volatility-weighted exposure \(H_s\) raises nominal variance. Stocks have different volatilities, so a reduction in \(L\) alone leaves the sign of this change undetermined.
+
 \leveltwo{Trading Costs and Outcome Measures}
 Each account began with 1 million currency units. Cash accrued interest at the reference rate. Short positions incurred that rate plus 5 percentage points per year over the actual calendar interval. Each trade incurred half the quoted spread on its absolute value. The simulator omitted market impact. Realized returns include these charges even though the four objectives omit explicit costs.
 
@@ -167,7 +193,9 @@ In Markowitz++ (Boyd et al., 2024), let \(z=w-w_{\mathrm{pre}}\), \(L=\|w\|_1\),
 The nonnegative penalty coefficients preserve concavity. Hard bounds on stocks, trades, and cash remain in force. The soft risk target is \(0.10/\sqrt{252}\) per day. To examine the sensitivity of realized trading to the turnover penalty, we held the remaining parameters fixed and compared the coefficient in the manuscript with the coefficient in the public implementation.
 
 \leveltwo{Paired Simulations and Alternative Risk Criteria}
-We repeated the four hard-budget rules with seeds 1 through 10. Within each seed, the four rules shared the same forecast matrix. At seed 1 we also crossed the 10th, 20th, and 30th percentiles of absolute forecasts with \(\eta\in\{0.01,0.02,0.04\}\). Reusing identical controls required 12 additional paths, for 52 distinct simulations. We evaluated rolling windows of 126, 252, and 504 observations. All comparisons use the same market history.
+We repeated the four hard-budget rules with seeds 1 through 10, sharing forecasts within each seed. At seed 1 we also crossed the 10th, 20th, and 30th percentiles of absolute forecasts with \(\eta\in\{0.01,0.02,0.04\}\). Reusing common controls required 12 additional optimized paths, for 52 in all. We evaluated 126-, 252-, and 504-return windows.
+
+For each seed we applied Equation~\ref{eq:scale} daily to the basic and mean-only weights using \(\eta=0.02\). We compared the first control with covariance protection alone and the second with joint protection. Each pair uses the same mean penalty and stressed limit. We reconstructed the target weights before spread costs and traded each scaled account from its own previous holdings. We recomputed cash interest, short charges and spreads on each path. These 20 extra paths bring the total to 72. We use 252 returns for the scaling comparison. All paths share one market history.
 
 Let \(x_t=\hat\sigma_t-10\%\) be the annualized volatility gap in percentage points for window \(t\). For \(N\) windows, let \(U\) and \(O\) denote average undershooting and overshooting. Both averages include zeros. We evaluate the fixed portfolios using
 \begin{equation}
@@ -263,6 +291,29 @@ Covariance protection alone produced lower realized volatility than joint protec
 
 Figure~\ref{fig:rolling} shows periods in which realized volatility exceeded the target despite covariance protection. Using calendar years, the jointly protected portfolio realized volatility of 13.35\% in 2008 and 12.05\% in 2020. The unprotected portfolio realized 23.38\% and 21.51\%, respectively.
 
+\leveltwo{Does Proportional Scaling Suffice?}
+At seed 1 the mean daily scaling factor for the basic portfolio was 0.4234. Both the scaled and reoptimized portfolios used the full stressed budget. Their average nominal forecasts differed substantially (Table~\ref{tab:scaling}).
+\begin{table}[H]\begin{apafloat}
+\tbl{tab:scaling}{Scaling and Reoptimization at a Common Worst-Case Risk Limit}
+\begin{values}{lrrrrr}
+Portfolio & Nominal & Realized & Max DD & Gap (pp) & Above\\\midrule
+Scaled basic & 4.23\% & 5.95\% & 49.70\% & 4.205 & 0.00\%\\
+Covariance only & 6.97\% & 8.77\% & 26.68\% & 2.041 & 20.75\%\\\midrule
+Scaled mean only & 4.83\% & 6.57\% & 38.89\% & 3.588 & 0.26\%\\
+Joint protection & 7.27\% & 9.03\% & 24.68\% & 1.967 & 22.63\%\\
+\end{values}
+\tnote{Seed 1. Nominal is the mean annualized risk forecast. Realized is full-period volatility. Max DD is the largest peak-to-trough loss. Gap and Above measure mean absolute distance from 10\% and the share above 10\% in 4,184 overlapping 252-return windows.}
+\end{apafloat}\end{table}
+
+In the first pair, scaling kept every rolling estimate below the target. Reoptimization moved realized volatility 2.82 percentage points closer to 10\% and reduced maximum drawdown by 23.02 points. Volatility measures dispersion, whereas drawdown depends on the sequence of cumulative losses. The ranking therefore depends on the mandate.
+
+Across ten matched seeds, reoptimization reduced the mean absolute gap and maximum drawdown in both pairs every time. Without a mean penalty, the reductions averaged 2.167 and 21.90 percentage points, respectively. With the penalty, they averaged 1.697 and 14.30 points. Each reoptimized rule also exceeded the target more often than its scaled control.
+
+\leveltwo{How the Risk Budget Was Used}
+At seed 1, adding mean protection to the covariance constraint lowered average gross exposure before spreads from 2.125 to 1.980 times NAV. The mean daily share of stressed variance attributable to \(\eta H_s(w)^2\) fell from 51.19\% to 46.99\%. As Equation~\ref{eq:balance} suggests, average nominal volatility rose from 6.97\% to 7.27\%.
+
+Across 44,360 matched seed and date pairs, gross exposure fell every time. Volatility-weighted exposure fell and nominal risk rose in 44,359 pairs. On December 27, 2010, at seed 2, nominal risk instead fell by 0.0044 percentage points. This exception illustrates the distinction between the two exposure measures in Equations~\ref{eq:gross} and~\ref{eq:balance}.
+
 \leveltwo{When Does Joint Protection Improve Tracking?}
 In the baseline 252-return windows, adding mean protection cut average undershooting from 1.717 to 1.554 points. Average overshooting rose from 0.324 to 0.413 points. The net improvement under equal costs was 0.074 points. The joint portfolio came closer in 3,257 of 4,184 windows (77.84\%). At twice the cost for excess risk, the covariance-only portfolio had a small advantage (2.365 vs. 2.380 points). Figure~\ref{fig:asym} shows the switch at \(\lambda^*=1.834\) using unrounded inputs.
 \begin{figure}[!htbp]\begin{apafloat}
@@ -306,6 +357,8 @@ Annual calibration involved 667 trials across 21 windows. Independent annual sel
 \levelone{Discussion}{discussion}
 Covariance protection changed the feasible set by charging for absolute positions weighted by individual stock volatilities. Mean protection discouraged large positions but still allowed the portfolio to exhaust its nominal risk budget. The first mechanism reduced realized volatility more at the tested parameters.
 
+A proportional cut is a viable alternative for an investor concerned only with exceeding the limit. Scaling and reoptimization match the stressed budget while allowing different gross exposures, nominal risks and trading costs. The comparison measures the overall effect of the two policies. It cannot isolate the contribution of changing direction at fixed leverage.
+
 The leverage cap also limited losses. Jagannathan and Ma (2003) restricted short positions in minimum-variance portfolios. Our results show that a gross leverage limit merits consideration even when the investor maximizes expected return.
 
 Relative to the unprotected portfolio, joint protection reduced annualized spread charges from 46.27\% to 18.40\% of NAV and short charges from 19.70\% to 6.31\%. These costs enter realized returns. At nearly 459 times NAV in annual turnover, the portfolio remains sensitive to market impact.
@@ -316,7 +369,7 @@ The sample contains only stocks with complete histories, which introduces surviv
 The ten seeds vary forecast noise on one historical path. The radius grid uses only the first seed. Overlapping windows share most observations, and the subperiods cover only two blocks of eight years. These checks describe sensitivity. They do not establish statistical significance or a universal preference threshold.
 
 \leveltwo{Conclusion}
-Among the four hard-budget conditions at the baseline calibration and seed, covariance protection alone produced the lowest realized volatility and the fewest rolling target exceedances. Adding mean protection reduced the average absolute gap from 10\% and the maximum drawdown. The tracking advantage came from putting more of the risk budget to use. The choice between these rules depends on whether the investor seeks to limit excess risk or to keep risk close to a specified target.
+An investor seeking to avoid rolling exceedances would have favored scaling the basic portfolio in this sample. Reoptimizing at the same stressed limit brought risk closer to 10\% and reduced drawdown in both paired comparisons. Among the four optimized rules, covariance protection alone gave the lowest volatility at seed 1. Joint protection used more of the nominal risk budget and reduced average undershooting. How investors value that improvement depends on the cost of exceeding their target.
 
 \clearpage
 \levelone{References}{references}
@@ -329,14 +382,16 @@ Among the four hard-budget conditions at the baseline calibration and seed, cova
 \levelone{Appendix A}{appendix}
 \centerlineapa{Computational Procedures and Reproducibility}
 \leveltwo{Source Versions}
-The replication used the \href{https://web.stanford.edu/~boyd/papers/pdf/markowitz.pdf}{January 5, 2024, author manuscript} of Boyd et al. (2024) for equation, table, and figure numbering. The analysis used Python 3.12, CVXPY Base 1.7.1, Clarabel 0.11.1, NumPy 2.3.2, and pandas 2.3.1. The replication archive includes file hashes for the manuscript and 19 inputs from the reference repository.
+We follow the \href{https://web.stanford.edu/~boyd/papers/pdf/markowitz.pdf}{January 5, 2024 manuscript} for Boyd et al. (2024) numbering. We used Python 3.12, CVXPY Base 1.7.1, Clarabel 0.11.1, NumPy 2.3.2 and pandas 2.3.1. The archive includes hashes of the paper and 19 source files.
 
 \leveltwo{Verification and Computation}
-The \href{https://github.com/odsbaron/markowitz-repro}{project repository} contains the replication code and aggregate results. Use \texttt{bash run.sh full} for the published comparisons, \texttt{bash run.sh ablation} for the baseline audit, and \texttt{bash run.sh study} for the 52 paths. The scripts require \texttt{uv}. The paper replication also requires Poppler.
+The \href{https://github.com/odsbaron/markowitz-repro}{repository} includes code and results. Run \texttt{bash run.sh} with \texttt{full} for the paper, \texttt{ablation} for the four rules or \texttt{study} for all 72 paths. Each requires \texttt{uv}, and \texttt{full} also requires Poppler.
 
-We verified that forecast hashes matched within each seed and differed across seeds. All 230,672 optimizations returned optimal status. We reconstructed each account from positions, prices, spreads, interest, and short fees. Across all 52 paths the maximum relative NAV error was below \(3.2\times10^{-15}\), and the maximum absolute error across the six metrics was below \(4.6\times10^{-13}\).
+Forecast hashes matched within each seed and differed across seeds. All 230,672 daily solves returned optimal status. Rebuilding 52 accounts from holdings, prices, spreads, interest and short fees gave maximum relative NAV error below \(3.2\times10^{-15}\) and maximum absolute error across six metrics below \(4.6\times10^{-13}\).
 
-The timing exercise comprised 212 solves at nine problem sizes. The seven smaller cases each ran 30 times, and the two largest ran once each. The 50,000-asset, 500-factor case took 1,179 seconds. Hardware and solver differences limit comparisons with the original timing results. The separate 55-size grid was outside the replication scope.
+The 60 rows of \texttt{scaling.csv} cover 40 replayed baseline accounts (maximum relative NAV error below \(2\times10^{-13}\)) and 20 controls requiring no new solves. The 12 extra radius settings appear only in the original study.
+
+The timing test ran 212 solves at nine sizes, 30 repetitions at each of the seven smaller sizes and one at each of the two largest. The 50,000-asset, 500-factor case took 1,179 seconds. Timings depend on hardware and solver. We excluded the separate 55-size grid.
 
 \leveltwo{Disclosure}
 We used AI assistance for code, data checks, mathematical exposition, writing, graphics, and the presentation. Instructor authorization for coursework use and group review have yet to be confirmed.
