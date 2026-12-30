@@ -16,6 +16,8 @@ comparison/
 
 # Paper and vector figures
 !/report/Report.pdf
+!/report/Guide-zh.pdf
+!/report/Markowitz-Collection.pdf
 !/report/drawdowns.pdf
 !/report/profiles.pdf
 !/report/rolling.pdf

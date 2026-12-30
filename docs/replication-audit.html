@@ -1,0 +1,225 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>估计方法与执行复核</title><style>body{max-width:1040px;margin:0 auto;padding:30px clamp(14px,4vw,52px);font:19px/1.75 Arial,"Kaiti SC","STKaiti",KaiTi,serif;color:#182340;background:#fff}a{color:#353589;text-underline-offset:4px}h1,h2,h3{color:#303479;line-height:1.35}h1{font-size:1.68em;margin:1em 0 .6em}h2{margin-top:2em;font-size:1.32em}nav{font-size:16px;border-bottom:1px solid #d3d8e9;padding:12px 0}table{border-collapse:collapse;font-size:.91em;width:100%;line-height:1.5}td,th{padding:.45em .72em;min-width:6em;border-bottom:1px solid #d7dcec}th{background:#eff1fa;color:#323979}img{width:100%;height:auto}figure{margin:20px 0}figcaption{font-size:.88em;color:#545d72}section{overflow-x:auto}code{font-size:.8em;overflow-wrap:anywhere}math[display=block]{font-size:.98em;overflow:auto}a:focus{outline:2px solid #91428e}@media print{body{font-size:11pt}nav{display:none}h2,h3{break-after:avoid}table,figure{break-inside:avoid}}</style><body><nav><a href="index.html">返回报告目录</a>　 /　估计方法与执行复核</nav><h1 id="换一种风险估计结论会变吗">换一种风险估计，结论会变吗？</h1>
+<p><strong>种子 1 下，协方差保护对波动率的影响基本稳定。换手限制组合的回撤却对估计方法很敏感。</strong> 固定预测和成本，改用论文中的二阶矩后，四组波动率的交互效应只变了 −0.006 个百分点，换手受限组合的最大回撤却变了 −1.045 个百分点，与论文的差距扩大。</p>
+<p><a href="../presentation/Portfolio_Risk.pdf#page=8">汇报第 8–11 页</a>交代数据和复现差异，<a href="../presentation/Portfolio_Risk.pdf#page=15">第 15–17 页</a>展示损失交点及其敏感性。<a href="../report/Report.pdf#page=24">报告附录 D</a>给出对应的英文表格。主实验沿用作者代码，三张补充表单列估计方法和交易时点的影响。</p>
+<h2 id="1-原论文的-48-个数复现了多少">1　原论文的 48 个数复现了多少？</h2>
+<p>使用 <a href="https://web.stanford.edu/~boyd/papers/pdf/markowitz.pdf#page=33">2024 年 1 月 5 日稿</a>第 33 页表 1。逐个比较八种策略的六项指标，夏普比率保留两位，其余保留一位。39 项一致，9 项不一致。基础和等权组合各 6 项全中。原文没有公布未舍入数值，以下差值按本地值减印刷值计算。</p>
+<p><img src="replication.svg" alt="逐一比较论文表 1 的八个策略与六个指标，39 项匹配、9 项不匹配" /></p>
+<p>蓝色勾表示按论文精度匹配，紫色叉表示有差异。换手受限与 Markowitz++ 各有三处差异。下面选取四项，比较替换风险矩阵前后的变化。</p>
+<section><table>
+<thead>
+<tr>
+<th>策略</th>
+<th>指标</th>
+<th style="text-align: right;">原文</th>
+<th style="text-align: right;">作者代码口径</th>
+<th style="text-align: right;">仅替换风险矩阵</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>换手受限</td>
+<td>年化收益率</td>
+<td style="text-align: right;">19.0%</td>
+<td style="text-align: right;">18.9321%</td>
+<td style="text-align: right;">18.9866%</td>
+<td>替换后按印刷精度匹配</td>
+</tr>
+<tr>
+<td>换手受限</td>
+<td>夏普比率</td>
+<td style="text-align: right;">1.54</td>
+<td style="text-align: right;">1.52755</td>
+<td style="text-align: right;">1.53686</td>
+<td>替换后按印刷精度匹配</td>
+</tr>
+<tr>
+<td>换手受限</td>
+<td>最大回撤</td>
+<td style="text-align: right;">25.0%</td>
+<td style="text-align: right;">24.4531%</td>
+<td style="text-align: right;">23.4082%</td>
+<td>差距从 −0.547 扩大至 −1.592 个百分点</td>
+</tr>
+<tr>
+<td>联合保护</td>
+<td>年化换手倍数</td>
+<td style="text-align: right;">458.8</td>
+<td style="text-align: right;">458.7117</td>
+<td style="text-align: right;">458.6481</td>
+<td>两种口径均未匹配</td>
+</tr>
+</tbody>
+</table></section>
+<p>收紧求解器容差后，换手受限组合的最大回撤仍为 24.4543%。这些对照说明，仅替换矩阵或收紧容差都无法解释回撤差距。原始执行环境和未舍入输出仍未知。表 1 保持事先选定的公开代码口径，不逐格挑选更接近原文的配置。独立年度调参也与回放作者已存参数分开计分。详见<a href="../evidence/replication.csv">逐格对照</a>和<a href="../src/table1_audit.py">表 1 检查器</a>。</p>
+<h2 id="2-只换风险估计">2　只换风险估计</h2>
+<p><a href="https://web.stanford.edu/~boyd/papers/pdf/markowitz.pdf#page=31">论文 §5.1</a>写的是按几何权重归一化的未中心化二阶矩。<a href="https://github.com/cvxgrp/markowitz-reference/blob/db09a5c9e36c5002e616517f1884a22756c2db20/experiments/backtest.py">作者回测代码</a>使用去均值且经有限样本校正的指数加权协方差。两者同时涉及中心化和校正，不能把全部差异归于均值。</p>
+<p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>t</mi></msub><annotation encoding="application/x-tex">r_t</annotation></semantics></math> 为本行简单收益，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><msup><mn>2</mn><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>125</mn></mrow></msup></mrow><annotation encoding="application/x-tex">b=2^{-1/125}</annotation></semantics></math>。论文口径从第一条可用收益开始递推，初始分子和分母都为零。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>t</mi></msub><mo>=</mo><mi>b</mi><msub><mi>Q</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>r</mi><mi>t</mi></msub><msubsup><mi>r</mi><mi>t</mi><mi>⊤</mi></msubsup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>m</mi><mi>t</mi></msub><mo>=</mo><mi>b</mi><msub><mi>m</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>M</mi><mi>t</mi></msub><mo>=</mo><msub><mi>Q</mi><mi>t</mi></msub><mi>/</mi><msub><mi>m</mi><mi>t</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Q_t=b Q_{t-1}+r_t r_t^\top,\qquad m_t=b m_{t-1}+1,\qquad M_t=Q_t/m_t .
+</annotation></semantics></math></p>
+<p><a href="../src/moments.py">求解代码</a>使用上式。<a href="../src/estimator_tables.py">独立复核</a>使用未经有限样本校正的加权协方差加上加权均值的外积。两组使用相同的半衰期、观测行、现金计息、卖空费用、半价差与合成预测。矩阵和个股波动率一起更新。四组消融加换手受限策略，共 2 × 5 × 4,436 = 44,360 次新求解，均为 optimal。重复运行的原配置不计作新的独立证据。</p>
+<section><table>
+<thead>
+<tr>
+<th>种子 1</th>
+<th style="text-align: right;">作者代码 centered</th>
+<th style="text-align: right;">论文二阶矩 second</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无保护波动率</td>
+<td style="text-align: right;">14.473%</td>
+<td style="text-align: right;">14.449%</td>
+</tr>
+<tr>
+<td>均值保护波动率</td>
+<td style="text-align: right;">13.935%</td>
+<td style="text-align: right;">13.917%</td>
+</tr>
+<tr>
+<td>协方差保护波动率</td>
+<td style="text-align: right;">8.771%</td>
+<td style="text-align: right;">8.758%</td>
+</tr>
+<tr>
+<td>联合保护波动率</td>
+<td style="text-align: right;">9.032%</td>
+<td style="text-align: right;">9.019%</td>
+</tr>
+<tr>
+<td>交互效应（百分点）</td>
+<td style="text-align: right;">0.799</td>
+<td style="text-align: right;">0.793</td>
+</tr>
+</tbody>
+</table></section>
+<p>交互效应等于「联合 − 协方差」减「均值 − 无保护」。四组均用未舍入数值计算。另一个问题是固定原持仓，用不同矩阵重估当日风险。原联合保护路径改用二阶矩打分，有 1,638 行的年化压力预测超过 10.0001%，峰值 10.1223%。这里给 10% 上限留出 0.0001 个百分点的数值容差。它衡量模型分歧，与未来实现波动率超标、原求解器违反约束是三个不同的问题。<a href="../evidence/estimators.csv">十条估计量路径</a>中，other 指替换后的评分矩阵，nav_error 为从初始本金累计重建的最大净值相对误差。</p>
+<h2 id="3-保留重复报价但当天不下单">3　保留重复报价，但当天不下单</h2>
+<p>原文的样本截止日为 2023-09-22，固定版价格表截至 2023-09-26。6,191 行剔除开头 1,250 行、预热 500 行和末尾 5 行后，调仓区间为 2006-09-19 至 2023-09-19。4,436 行中，157 行的 74 只股票价格和成交量均与上一行相同。仅凭这个特征无法断定交易所休市。</p>
+<p>主实验保留所有行。执行对照保留同一组目标权重、信号、风险矩阵、日历和收益窗口，只在这 157 行保持股数不变，照常计息和扣融券费用。下一次下单时按各自账户的新净值和持仓重算交易。换手受限策略的可行域依赖上次持仓，因此没有对它套用固定目标的重放。</p>
+<section><table>
+<thead>
+<tr>
+<th>联合保护，作者代码口径</th>
+<th style="text-align: right;">原执行</th>
+<th style="text-align: right;">重复行不交易</th>
+<th style="text-align: right;">后者减前者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>年化换手（倍 NAV）</td>
+<td style="text-align: right;">458.712</td>
+<td style="text-align: right;">442.505</td>
+<td style="text-align: right;">−16.207</td>
+</tr>
+<tr>
+<td>年化价差支出 / NAV</td>
+<td style="text-align: right;">18.395%</td>
+<td style="text-align: right;">17.716%</td>
+<td style="text-align: right;">−0.680 个百分点</td>
+</tr>
+<tr>
+<td>实现年化波动率</td>
+<td style="text-align: right;">9.032%</td>
+<td style="text-align: right;">9.023%</td>
+<td style="text-align: right;">−0.009 个百分点</td>
+</tr>
+<tr>
+<td>最大回撤</td>
+<td style="text-align: right;">24.680%</td>
+<td style="text-align: right;">24.027%</td>
+<td style="text-align: right;">−0.653 个百分点</td>
+</tr>
+<tr>
+<td>252 行波动率超标率</td>
+<td style="text-align: right;">22.634%</td>
+<td style="text-align: right;">23.542%</td>
+<td style="text-align: right;">+0.908 个百分点</td>
+</tr>
+</tbody>
+</table></section>
+<p>原账户在重复行本身产生的年化价差支出是 0.689 个百分点。跳过交易后只节省 0.680 个百分点，因为后续调仓也变了。不能把省掉的单日费用直接加到原收益上。对应<a href="../evidence/execution.csv">执行重放表</a>的 all 和 hold，价差支出为每天价差除以当日费后净值再取年化平均。</p>
+<h3 id="如果超标比不足更贵">如果超标比不足更贵</h3>
+<p>按 4,184 个重叠窗口计算低于和高于目标的平均偏差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>,</mo><mi>O</mi></mrow><annotation encoding="application/x-tex">U,O</annotation></semantics></math>，两项都把另一侧记零。比较已有路径的损失 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>U</mi><mo>+</mo><mi>λ</mi><mi>O</mi></mrow><annotation encoding="application/x-tex">L=U+\lambda O</annotation></semantics></math>，下表为协方差保护损失减联合保护损失，正数表示联合保护更好。</p>
+<section><table>
+<thead>
+<tr>
+<th>风险估计</th>
+<th>执行</th>
+<th style="text-align: right;">交点 λ*</th>
+<th style="text-align: right;">λ=1 差额（百分点）</th>
+<th style="text-align: right;">λ=2 差额（百分点）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作者代码</td>
+<td>逐行下单</td>
+<td style="text-align: right;">1.834</td>
+<td style="text-align: right;">+0.07414</td>
+<td style="text-align: right;">−0.01478</td>
+</tr>
+<tr>
+<td>作者代码</td>
+<td>重复行不下单</td>
+<td style="text-align: right;">1.928</td>
+<td style="text-align: right;">+0.07904</td>
+<td style="text-align: right;">−0.00612</td>
+</tr>
+<tr>
+<td>论文二阶矩</td>
+<td>逐行下单</td>
+<td style="text-align: right;">1.870</td>
+<td style="text-align: right;">+0.07653</td>
+<td style="text-align: right;">−0.01142</td>
+</tr>
+<tr>
+<td>论文二阶矩</td>
+<td>重复行不下单</td>
+<td style="text-align: right;">1.971</td>
+<td style="text-align: right;">+0.08160</td>
+<td style="text-align: right;">−0.00247</td>
+</tr>
+</tbody>
+</table></section>
+<p>四种设定在种子 1 上给出相同排序，但最后一行的优势只有 0.00247 个百分点。回到原来十个种子，λ=2 时联合保护仍赢六次。不能把 1.834 当作普遍决策阈值。</p>
+<h2 id="4-为什么换手限制为-25年化换手却有-2615">4　为什么换手限制为 25，年化换手却有 26.15？</h2>
+<p><a href="https://github.com/cvxgrp/markowitz-reference/blob/db09a5c9e36c5002e616517f1884a22756c2db20/experiments/taming.py">作者策略</a>对单次换手施加 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mi>/</mi><mn>252</mn></mrow><annotation encoding="application/x-tex">25/252</annotation></semantics></math> 上限。按上一期股数和本期价格重算持仓后，优化器先使用上期现金，模拟器计入隔夜现金利息和融券费用后才下单。最终报表又用支付价差后的净值作为分母。计算保留 4,436 行，首行在报表中记零，年化系数为 260.95168。</p>
+<section><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th style="text-align: right;">作者代码口径，倍 NAV / 年</th>
+<th style="text-align: right;">相对上一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>求解时的计划换手，按实际观测频率年化</td>
+<td style="text-align: right;">25.882197</td>
+<td style="text-align: right;">比 25 高 0.882197</td>
+</tr>
+<tr>
+<td>计息和融券扣费后按实际成交额计算，分母用价差前净值</td>
+<td style="text-align: right;">26.148087</td>
+<td style="text-align: right;">+0.265890</td>
+</tr>
+<tr>
+<td>分母改为价差后净值</td>
+<td style="text-align: right;">26.149787</td>
+<td style="text-align: right;">+0.001700</td>
+</tr>
+</tbody>
+</table></section>
+<p>计划换手日峰值为 0.0992063485，低于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mi>/</mi><mn>252</mn></mrow><annotation encoding="application/x-tex">25/252</annotation></semantics></math>。首行以外有 4,432 行的实际换手按价差前净值计算已超过日上限加 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math>。报表值高于目标不等于求解器违反模型约束。见<a href="../evidence/turnover.csv">两种估计下的换手分解</a>。</p>
+<h2 id="5-复核范围">5　复核范围</h2>
+<ul>
+<li>在仓库根目录运行 <code>bash run.sh check</code> 核对发布表的主键、单位、恒等式、配对结果和图表数据。它不读取逐日持仓。</li>
+<li>运行 <code>JOBS=4 bash run.sh estimators</code> 重新求解上述十条路径，自动复核账户、重放执行并生成三张补充表。输出在本次独立运行目录的 <code>evidence/</code>。已有该实验的 <code>paths/</code> 时，可用 <code>uv run --frozen python src/estimator_tables.py "$work/paths" "$work/rechecked"</code> 重算汇总，先将 <code>work</code> 设为估计量实验目录。</li>
+<li>验证原有研究时，使用 <code>bash run.sh replay "$work/paths"</code>，这里的 <code>work</code> 必须是含 52 条优化路径的 study 目录。此次核对七张表逐字节相同，累计重建净值的最大相对误差为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.52</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>13</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.52\times 10^{-13}</annotation></semantics></math>。论文表 1 使用冻结的 PDF 和存档逐日持仓复核。年度调参和 5 万资产计时沿用原存档。</li>
+<li><a href="../reference/sources.json">输入清单</a>锁定论文和作者仓库中的 19 个输入。代码在当日收盘价上估计协方差并以该价为成交基准。预测使用后五行收益及全样本方差，股票池只含全期有数据的股票，模拟未计市场冲击。这些结果只描述同一历史上的模拟，不能证明实际可交易性。</li>
+</ul>
+</body></html>

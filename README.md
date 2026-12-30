@@ -1,5 +1,7 @@
 # Markowitz 复现与鲁棒投资组合实验
 
+[**50 页报告合订本**](report/Markowitz-Collection.pdf) · [4 页中文导读](report/Guide-zh.pdf) · [下载仓库 ZIP，离线阅读与排练](https://github.com/odsbaron/markowitz-repro/archive/refs/heads/main.zip)
+
 [20 页课堂汇报](presentation/Portfolio_Risk.pdf) · [可编辑 PowerPoint](presentation/Portfolio_Risk.pptx) · [三人讲稿与 26 道答辩题](presentation/Speaker_Notes.md) · [26 页研究报告](report/Report.pdf) · [中文复核说明](docs/replication-audit.md)
 
 **如果风险预算是 10%，把每只股票等比例减仓，能否替代重新优化？** 我们用 CVXPY 和 Clarabel 复现 Boyd 等人的 [*Markowitz Portfolio Construction at Seventy*](https://web.stanford.edu/~boyd/papers/pdf/markowitz.pdf)，分别考察均值与协方差估计误差，再让缩仓组合和重新优化的组合遵守相同的压力风险上限。
@@ -32,6 +34,12 @@
 三张补充表使用种子 1，与主研究的 72 条路径分开统计。估计、执行与成本交点的关系见[汇报第 17 页](presentation/Portfolio_Risk.pdf#page=17)与[报告附录 D](report/Report.pdf#page=24)，推导和复跑方式见[中文复核说明](docs/replication-audit.md)。
 
 ## 研究报告
+
+合订本第 1–4 页为中文导读，第 5–30 页为英文报告，第 31–50 页为课堂汇报。下载 PDF 后，可从第 4 页的索引跳到对应的公式、图表和附录。导读的 [A4 排版稿](docs/guide-zh.html)引用仓库中的三张矢量图。
+
+解压仓库后，用浏览器打开 [`docs/index.html`](docs/index.html)，即可按研究问题查找报告、汇报和 12 张结果表。[排练页](presentation/Rehearsal.html)也可单独下载，内含 20 页投影片、三人计时、逐页讲稿和 26 道答辩题。
+
+[论文精读](docs/history/reading.html)、[逐项对照](docs/history/compare.html)和[缩仓与超标成本](docs/history/scaling.html)保留了早期实验记录。其 [20 张附表](docs/history/tables/)单列在历史资料中，未计入 `bash run.sh check` 的 12 张结果表。原论文和上游代码通过外链查阅。[报告资料清单](docs/collection.csv)列出文件来源、大小及 SHA-256。
 
 [Mean and Covariance Uncertainty in Robust Portfolio Optimization](report/Report.pdf) · [LaTeX 源文件](report/Report.tex) · [绘图脚本](report/figures.py)
 
