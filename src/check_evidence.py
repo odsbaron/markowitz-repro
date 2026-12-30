@@ -29,6 +29,7 @@ TEXT = {
     "exception_dates",
     "estimator",
     "policy",
+    "month",
 }
 
 
@@ -238,6 +239,24 @@ def check_scaling(directory, paths, windows, contrasts):
             comparison_lower_count=sum(d > 0 for d in delta),
         )
 
+    return scaled
+
+
+def check_drawdown(directory, scaled):
+    # Both paths start after the first rebalance. A new month does not reset the peak.
+    months = [
+        (f"{year}-{month + 1:02}",)
+        for year, month in (divmod(i, 12) for i in range(2006 * 12 + 8, 2023 * 12 + 9))
+    ]
+    monthly = load(directory, "drawdown", "month", months)
+    if list(monthly) != months:
+        raise ValueError("Expected chronological drawdown observations")
+    for arm in ("scaled_none", "cov"):
+        losses = [row[arm] for row in monthly.values()]
+        if not 0 <= min(losses) <= max(losses) < 100:
+            raise ValueError(f"{arm}: drawdown must be in [0, 100)")
+        check({"maximum": max(losses)}, arm, maximum=round(scaled[1, arm]["dd_pct"], 4))
+
 
 def check_charts(file, windows, contrasts, years):
     plots = json.loads(file.read_text())
@@ -406,8 +425,10 @@ def main():
     args = parser.parse_args()
     directory = args.study or ROOT / "evidence"
     paths, windows, contrasts, years = check_study(directory)
-    check_scaling(directory, paths, windows, contrasts)
+    scaled = check_scaling(directory, paths, windows, contrasts)
     if not args.study:
+        check_drawdown(directory, scaled)
+        print("Checked 205 months of drawdown dates, ranges and peaks.")
         matches = check_replication(directory / "replication.csv")
         check_estimators(directory, paths, windows)
         print(

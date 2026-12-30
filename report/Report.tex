@@ -36,6 +36,7 @@
 \newenvironment{values}[1]{\par\begingroup\fontsize{11.5}{15}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule}{\bottomrule\end{tabular*}\par\endgroup}
 \newenvironment{apafloat}{\bodyfont\setlength{\rightskip}{0pt plus 1fil}\setlength{\parindent}{.5in}}{}
 \newcommand{\pic}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\input{illustrations.tex}
 \begin{document}
 \bodyfont
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
@@ -57,6 +58,11 @@ Professor Xianhua Peng\par
 \noindent Can a proportional cut in every stock position substitute for reoptimization under the same 10\% annualized risk limit? We replicated eight portfolio rules and matched 39 of 48 published estimates at their reported precision. We then varied protection against mean and covariance errors separately, holding synthetic forecasts fixed for 74 stocks on 4,436 dates. Scaling the basic portfolio yielded 5.95\% realized volatility and a 49.70\% maximum drawdown. Reoptimization under covariance uncertainty raised volatility to 8.77\% and reduced drawdown to 26.68\%. The mean absolute deviation of trailing volatility from the target fell from 4.205 to 2.041 percentage points. The share of windows above target rose from 0\% to 20.75\%. Reoptimization reduced both drawdown and mean absolute deviation in all ten paired noise draws. Adding mean protection lowered gross exposure on every date and raised nominal risk in 44,359 of 44,360 paired observations. The choice between covariance protection alone and joint protection depended on the cost of excess risk. All simulations use future returns to construct forecasts and share one market history. These results describe how allocation rules respond to controlled inputs.
 
 \textit{Keywords:} portfolio selection, robust optimization, covariance estimation, volatility targeting, replication
+
+\vspace{1.2\baselineskip}
+\noindent\textit{Scaling and Reoptimization at a Common 10\% Stressed Risk Limit}\par
+\summaryplot
+\tnote{Seed 1. The gap averages absolute deviations from 10\% in percentage points (pp). Above target is the share of 4,184 overlapping 252-return windows exceeding 10\% (Table~\ref{tab:scaling}).}
 \clearpage
 \pdfbookmark[1]{\papername}{intro}
 \centerlineapa{\papername}
@@ -408,7 +414,13 @@ g(w)&\leq\tau,\qquad \nu\geq0,\qquad \nu(g(w)-\tau)=0 .
 \end{equation}
 The subdifferential of the mean penalty has component \(\rho_i\operatorname{sign}(w_i)\) off zero and interval \([-\rho_i,\rho_i]\) at zero. Both the penalty and \(g\) are positively homogeneous of degree one. For either function \(h\), the subgradient inequality at \(0\) and \(2w\) implies \(a^\top w=h(w)\) for every \(a\in\partial h(w)\).
 
-Taking the inner product of stationarity with \(w\) thus gives \(f(w)=\nu g(w)\). If \(f(w)>0\), then \(\nu>0\) and complementary slackness forces \(g(w)=\tau\). The multiplier equals \(f(w)/\tau\), the marginal gain in worst-case expected return per unit of daily risk budget. If \(|\mu_i|\leq\rho_i\) for all assets, zero stock exposure is optimal and the constraint can be slack. This argument assumes unrestricted residual cash and no binding auxiliary trading limits.
+Taking the inner product of stationarity with \(w\) thus gives \(f(w)=\nu g(w)\). If \(f(w)>0\), then \(\nu>0\) and complementary slackness forces \(g(w)=\tau\). The multiplier equals \(f(w)/\tau\), the marginal gain in worst-case expected return per unit of daily risk budget. If \(|\mu_i|\leq\rho_i\) for all assets, zero stock exposure is optimal and the constraint can be slack. This assumes unrestricted cash and slack trading limits. Figure~\ref{fig:geometry} gives an example.
+
+\renewcommand{\thefigure}{B\arabic{figure}}\setcounter{figure}{0}
+\renewcommand{\theHfigure}{B.\arabic{figure}}
+\figtitle{fig:geometry}{Two Ways to Meet the Same Stressed Risk Limit}
+\riskgeometry
+\tnote{Illustration with \(\mu=(3,1)^\top\), \(\Sigma=I\), \(\rho=0\), \(\eta=0.5\) and \(\tau=1\). Scaling preserves the direction. Reoptimization selects only the first asset and gives \(\nu=\sqrt{6}\).}
 
 \clearpage
 \levelone{Appendix C}{mismatches}
@@ -432,7 +444,13 @@ Annual replay & Drawdown & 6.4 & 6.469 & +0.069 & 6.473\\
 \tnote{Difference equals local minus published, using percentage points for returns and drawdowns and native units otherwise. Tighter gives the estimate under tighter solver tolerances. A dash indicates an unavailable rerun. Annual replay uses saved annual coefficients.}
 \end{apafloat}
 
-The tighter run brought the Markowitz++ drawdown to 7.010\%, which rounds to the published 7.0\%. For the turnover limit, drawdown remained near 24.45\%, about 0.55 percentage points below the printed figure. Testing the manuscript's risk estimator widened that gap (Table~\ref{tab:estimators}). Without the original execution environment and unrounded outputs, we cannot assign a unique cause to the remaining differences.
+Figure~\ref{fig:matches} locates the discrepancies. Tighter tolerances moved the Markowitz++ drawdown to 7.010\%, matching 7.0\% at published precision. Turnover-limited drawdown stayed near 24.45\%, 0.55 points below the manuscript. Using the paper's risk estimator widened the gap (Table~\ref{tab:estimators}). Without the original environment and unrounded results, we cannot isolate the causes.
+
+\renewcommand{\thefigure}{C\arabic{figure}}\setcounter{figure}{0}
+\renewcommand{\theHfigure}{C.\arabic{figure}}
+\figtitle{fig:matches}{Replication of All 48 Entries at Published Precision}
+\replicationgrid
+\tnote{Circles mark the 39 matches. Diamonds flag the nine exceptions in Table~\ref{tab:gaps}.}
 \clearpage
 \levelone{Appendix D}{sensitivity}
 \centerlineapa{Sensitivity to Risk Estimation and Trade Execution}

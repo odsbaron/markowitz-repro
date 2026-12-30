@@ -1,0 +1,130 @@
+% Vector illustrations for XeLaTeX. All dimensions are in points except for
+% the normalized weight coordinates in the two-asset example.
+\usepackage{tikz}
+\newfontfamily\plotfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\definecolor{figink}{HTML}{25283F}
+\definecolor{figblue}{HTML}{343589}
+\definecolor{figviolet}{HTML}{784189}
+\definecolor{figgray}{HTML}{556171}
+\definecolor{figlight}{HTML}{CFD4E1}
+\tikzset{
+  study plot/.style={x=1pt,y=1pt,inner sep=0pt,outer sep=0pt,text=figink,
+    font=\plotfont\fontsize{9.5}{11}\selectfont},
+  study row/.style={draw=figlight,line width=.55pt},
+  study mark/.style={draw=figgray,line width=1.1pt,fill=white},
+}
+
+% Pairs from evidence/scaling.csv (seed 1), displayed at Table 5 precision.
+% Each panel has a common zero and its own labeled maximum.
+\newcommand{\pairplot}[6]{%
+  \begin{scope}[shift={(#1,0)}]
+    \node[font=\plotfont\fontsize{10}{12}\selectfont\bfseries] at (48,93) {#2};
+    \foreach \y/\scaled/\optimum in {60/#3,22/#4}{
+      \draw[study row] (0,\y)--(96,\y);
+      \draw[figblue,line width=1.3pt] ({96*\scaled/#5},\y)--({96*\optimum/#5},\y);
+      \draw[study mark] ({96*\scaled/#5},\y) circle[radius=3pt];
+      \fill[figblue] ({96*\optimum/#5},\y) ++(-3,-3) rectangle ++(6,6);
+      % Center each label over its mark unless the labels would collide.
+      \pgfmathsetmacro{\nudge}{max(0,(40-abs(96*(\scaled-\optimum)/#5))/2)}
+      \node[text=figgray] at ({96*\scaled/#5+\nudge},\y+11) {\scaled#6};
+      \node[text=figblue] at ({96*\optimum/#5-\nudge},\y+11) {\optimum#6};
+    }
+    \foreach \x/\tick in {0/0,96/#5}{
+      \draw[figgray,line width=.55pt] (\x,19)--(\x,12);
+      \node[text=figgray] at (\x,3) {\tick#6};
+    }
+  \end{scope}%
+}
+\newcommand{\summaryplot}{%
+  \par\vspace{8pt}\noindent
+  \begin{tikzpicture}[study plot]
+    \node[anchor=west] at (0,60) {No mean penalty};
+    \node[anchor=west] at (0,22) {Mean penalty};
+    \pairplot{103}{Absolute gap (pp)}{4.205/2.041}{3.588/1.967}{5}{}
+    \pairplot{229}{Max. drawdown}{49.70/26.68}{38.89/24.68}{55}{\%}
+    \pairplot{355}{Above target}{0.00/20.75}{0.26/22.63}{25}{\%}
+    \draw[study mark] (119,119) circle[radius=3pt];
+    \node[anchor=west] at (127,119) {Proportional scaling};
+    \fill[figblue] (258,116) rectangle ++(6,6);
+    \node[anchor=west] at (269,119) {Reoptimization};
+  \end{tikzpicture}\par
+}
+
+% With nonnegative expected returns and identity covariance, taking absolute
+% weights preserves both risk measures and weakly improves the objective.
+% In this quadrant the stressed boundary solves 1.5(x^2+y^2)+xy = 1.
+\newcommand{\riskgeometry}{%
+  \par\vspace{8pt}\noindent
+  \begin{tikzpicture}[study plot]
+    \begin{scope}[shift={(19,16)},x=108pt,y=108pt]
+      \coordinate (B) at ({3/sqrt(10)},{1/sqrt(10)});
+      \coordinate (S) at ({3/sqrt(18)},{1/sqrt(18)});
+      \coordinate (C) at ({sqrt(2/3)},0);
+      \draw[figgray,dashed,line width=.9pt] (1,0) arc (0:90:108pt);
+      \fill[figblue!8] (0,0) -- plot[domain=0:90,samples=70]
+        ({cos(\x)/sqrt(1.5+cos(\x)*sin(\x))},{sin(\x)/sqrt(1.5+cos(\x)*sin(\x))}) -- cycle;
+      \draw[figblue,line width=1.3pt] plot[domain=0:90,samples=70]
+        ({cos(\x)/sqrt(1.5+cos(\x)*sin(\x))},{sin(\x)/sqrt(1.5+cos(\x)*sin(\x))});
+      \draw[figink,->] (0,0)--(1.13,0) node[right=4pt] {\(w_1\)};
+      \draw[figink,->] (0,0)--(0,1.12) node[above=2pt] {\(w_2\)};
+      \node[below left=3pt] at (0,0) {0};
+      \node[below=4pt] at (1,0) {1};
+      \node[left=4pt] at (0,1) {1};
+      \draw[figgray,line width=.9pt] (0,0)--(B);
+      \draw[figviolet,densely dotted,line width=1.3pt] (C)--({sqrt(2/3)-1/3},1);
+      \draw[study mark] (B) circle[radius=3pt] node[above right=3pt] {\(b\)};
+      \fill[figblue] (S) circle[radius=3pt] node[left=10pt,yshift=5pt] {\(S\)};
+      \fill[figviolet] (C) ++(-3pt,-3pt) rectangle ++(6pt,6pt);
+      \node[below=6pt] at (C) {\(C\)};
+    \end{scope}
+    \node[anchor=west] at (189,132) {\textbf{Portfolio}};
+    \node at (345,132) {\textbf{Weights}};
+    \node[anchor=east] at (465,132) {\textbf{Forecast}};
+    \draw[study row] (180,121)--(465,121);
+    \foreach \y/\rulelabel/\weights/\value in {
+        107/{\(b\) \enspace Nominal}/{\((3,1)/\sqrt{10}\)}/3.162,
+        83/{\(S\) \enspace Scaled}/{\((3,1)/\sqrt{18}\)}/2.357,
+        59/{\(C\) \enspace Reoptimized}/{\((\sqrt{2/3},0)\)}/2.449}{
+      \node[anchor=west] at (189,\y) {\rulelabel};
+      \node at (345,\y) {\weights};
+      \node[anchor=east] at (465,\y) {\value};
+    }
+    \draw[study row] (180,45)--(465,45);
+    \draw[figgray,dashed,line width=.9pt] (189,31)--(210,31);
+    \node[anchor=west] at (216,31) {Nominal limit};
+    \draw[figblue,line width=1.3pt] (318,31)--(339,31);
+    \node[anchor=west] at (345,31) {Stressed limit};
+    \draw[figviolet,densely dotted,line width=1.3pt] (189,12)--(210,12);
+    \node[anchor=west] at (216,12) {Equal forecast return through \(C\)};
+  \end{tikzpicture}\par
+}
+
+% evidence/replication.csv by strategy and metric, using display_match.
+% The six bits follow the column order below. One means printed agreement.
+\newcommand{\replicationgrid}{%
+  \par\vspace{8pt}\noindent
+  \begin{tikzpicture}[study plot]
+    \foreach \x/\metric in {0/Return,1/Volatility,2/Sharpe,3/Turnover,4/Leverage,5/Drawdown}{
+      \node at (113+55*\x,111) {\metric};
+    }
+    \node[anchor=west] at (0,111) {Strategy};
+    \node at (444,111) {Matched};
+    \draw[study row] (0,103)--(464,103);
+    \foreach \name/\bits/\total [count=\r from 0] in {
+      Equal weight/{1,1,1,1,1,1}/6, Basic/{1,1,1,1,1,1}/6, Weight limit/{1,1,1,1,1,1}/6,
+      Leverage limit/{1,1,1,0,1,1}/5, Turnover limit/{0,1,0,1,1,0}/3, Joint protection/{1,1,1,0,1,1}/5,
+      Markowitz++/{1,1,0,1,0,0}/3, Annual replay/{1,1,1,1,1,0}/5}{
+      \begin{scope}[shift={(0,94-13*\r)}]
+        \node[anchor=west] at (0,0) {\name};
+        \foreach \hit [count=\c] in \bits{
+          \ifnum\hit=1
+            \draw[figgray,line width=.8pt] (58+55*\c,0) circle[radius=2.25pt];
+          \else
+            \fill[figviolet] (58+55*\c,3.8) -- ++(3.8,-3.8) -- ++(-3.8,-3.8) -- ++(-3.8,3.8) -- cycle;
+          \fi
+        }
+        \node at (444,0) {\total/6};
+      \end{scope}
+    }
+  \end{tikzpicture}\par
+}

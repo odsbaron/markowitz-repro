@@ -8,6 +8,10 @@
 
 种子 1 的两条路径都用足 10% 的事前压力风险预算。等比例缩仓的实际波动率更低，最大回撤却接近一半。重新优化让波动率更接近目标，也带来更多超标窗口。
 
+![种子 1 的两条回撤曲线，紫线为等比例缩仓，蓝线为协方差保护](docs/drawdown.svg)
+
+图中每个点代表该月最深的日回撤，基准是截至当天的历史最高净值。紫线的低点在 2012 年 5 月，蓝线的低点在 2008 年 1 月。查看[全部 205 个月的数据](evidence/drawdown.csv)。
+
 | 配置方法 | 实现年化波动率 | 最大回撤 | 距目标平均绝对偏差 | 超标窗口占比 |
 | --- | ---: | ---: | ---: | ---: |
 | 基础组合等比例缩仓 | 5.95% | 49.70% | 4.205 个百分点 | 0.00% |
@@ -17,7 +21,7 @@
 
 **论文表 1 的 48 项中有 39 项按印刷精度匹配。** 换手受限组合最大回撤为 24.45%，原文为 25.0%。收紧求解器容差后仍为 24.45%。[逐项对照](evidence/replication.csv)和[九处差异](report/Report.pdf#page=23)保留了所有未匹配项。
 
-在仓库根目录执行 `bash run.sh check` 即可核对 11 张发布表和三组图表数据。此命令只用 uv 与 Python 3.12 标准库，无须下载行情、论文或求解器。本机若没有 Python 3.12，uv 会获取解释器。要实际运行优化器，执行 `bash run.sh smoke`。
+在仓库根目录执行 `bash run.sh check` 即可核对 12 张发布表和三组图表数据。此命令只用 uv 与 Python 3.12 标准库，无须下载行情、论文或求解器。本机若没有 Python 3.12，uv 会获取解释器。要实际运行优化器，执行 `bash run.sh smoke`。
 
 ### 在同一份数据上改变估计和执行方式
 
@@ -35,6 +39,10 @@
 
 ## 如何选择风险规则
 
+![把 10% 作为上限或追踪目标，以及不同超标成本下十个种子的逐一比较](docs/risk-choice.svg)
+
+上方两条分支回答如何使用风险预算。下方圆点的编号对应预测噪声种子，紫色表示联合保护的损失较小，蓝色表示协方差单独保护的损失较小。
+
 - 在基准配置和种子 1 下，协方差保护的实际年化波动率为 8.77%，联合保护为 9.03%。联合保护降低了低于目标的平均偏差，但增加了高于目标的平均偏差。
 - 以 252 日为窗口，种子 1 的超额风险成本交点为 1.834。十个种子的交点范围为 1.799–4.452。等权时联合保护在十次中均更接近目标，将超额风险成本加倍后仅在六次中胜出。
 - 波动率交互效应在 16 个完整年份均为正，基准半径下的十个种子也均为正。所有路径使用同一段历史，滚动窗口重叠，未进行独立样本显著性推断。
@@ -43,7 +51,7 @@
 
 表中波动率以百分数列示，偏差和交互效应以百分点列示。under、over 分别对负偏差的绝对值和正偏差取全窗口均值。mae_saved 为协方差单独保护相对联合保护的绝对偏差之差。lambda_star 是两条样本损失线的非负交点，空值表示没有唯一非负交点。
 
-报告附有六幅矢量图。前三图使用消融结果，后三图和 `series.json` 使用公开汇总表。图形数据变化后，还需同步检查正文数值、重建汇报和报告并运行测试。
+正文图 1–3 使用消融结果，图 4–6 和 `series.json` 使用公开汇总表。[新增三图](report/illustrations.tex)分别位于摘要、第 22 页和第 23 页，展示缩仓对照、风险边界及论文复现矩阵。报告编译需要 XeLaTeX、TikZ 和 TeX Gyre Heros。图形数据变化后，还需同步检查正文数值、重建汇报和报告并运行测试。
 
 ```bash
 (cd report && latexmk -xelatex Report.tex)
@@ -68,7 +76,10 @@ cp report/asymmetric.pdf presentation/
 ```bash
 work=runs/study-XXXXXXXX
 uv run --frozen python src/scaling.py "$work/paths" "$work/evidence"
+uv run --frozen python src/drawdown_series.py "$work/paths" "$work/evidence/drawdown.csv" --scaling "$work/evidence/scaling.csv"
 ```
+
+[回撤图导出脚本](src/drawdown_series.py)读取种子 1 的基础与协方差保护持仓并复核账本，独立重放缩仓交易。图中损失采用正数，纵轴向下增加。导出之前，脚本会核对两条路径未经舍入的最大回撤、年化波动率和换手。
 
 ## 课堂汇报
 
@@ -83,14 +94,17 @@ uv run --frozen python src/scaling.py "$work/paths" "$work/evidence"
 | 13–18 | C | 解释名义风险为何上升，比较十个种子和四种执行设定，回答上限与目标的区别 |
 | 19–20 | 答辩 | KKT 证明与参考文献，不计入 15 分钟 |
 
+[第 3–5 页](presentation/concepts.tex)用二资产示例解释切点、盒约束和秩一扰动。第 7 页演示 60% 和 40% 的持仓分别减半后怎样留出现金。第 9 页列出全部 48 项对照，第 12 页绘制回撤，第 13–14 页分别拆开压力方差和实际波动率偏差。第 18 页给出选择规则。
+
 在仓库根目录运行以下命令。PDF 需要 TeX Live 中的 Beamer、TikZ、booktabs、Latin Modern 和 latexmk。PowerPoint 需要 Pandoc 转换公式，图表与表格可直接编辑。
 
 ```bash
+uv run --frozen python presentation/visuals.py
 (cd presentation && latexmk -pdf Portfolio_Risk.tex)
 uv run --no-project --python 3.12 --with python-pptx==1.0.2 python presentation/build_pptx.py
 ```
 
-PDF 与 PowerPoint 共用 TeX 中的公式、表格和图表参数。13 个编号公式沿用报告式（1）至（10）、（12）、（13）和（15）。式（11）的软约束模型与式（14）的交互项定义见报告。第 15 页的损失曲线由[绘图程序](report/study_figures.py)同步导出为矢量图和 [PowerPoint 数据](presentation/series.json)。[发布测试](tests/test_presentation.py)核对页码、讲稿、可编辑对象及第 16–17 页与证据表的一致性。
+两版共用 TeX 中的公式和表格。[配图脚本](presentation/visuals.py)读取仓库内的 CSV，生成投影用的矢量图与文档插图。PowerPoint 包含 5 张原生图表、2 张表格和可编辑的组合图形。13 个编号公式沿用报告式（1）至（10）、（12）、（13）和（15）。式（11）的软约束模型与式（14）的交互项定义见报告。第 15 页的损失曲线由[绘图程序](report/study_figures.py)同步导出为矢量图和 [PowerPoint 数据](presentation/series.json)。[发布测试](tests/test_presentation.py)核对页码、讲稿、可编辑对象及复现矩阵、205 个月回撤、十个交点和四组执行对照与证据表的一致性。
 
 ## 运行
 
@@ -106,7 +120,7 @@ uv run --frozen python -m unittest discover -s tests
 
 | 命令 | 计算范围 | 主要输出 |
 | --- | --- | --- |
-| `bash run.sh check` | 已发布的 11 张 CSV 和图表输入 | 核对论文逐格匹配、实验设计、跨表关系和图表数值 |
+| `bash run.sh check` | 已发布的 12 张 CSV 和图表输入 | 核对论文逐格匹配、实验设计、跨表关系和图表数值 |
 | `bash run.sh smoke` | 最后 1,800 行预热及回测，四组各 45 个调仓日期 | 验证 180 次求解、信号、持仓与每日账本 |
 | `bash run.sh ablation` | 四组各 4,436 日，独立复核资金账与风险上界 | `extension/summary.csv`、滚动波动、分年波动、回撤 |
 | `JOBS=4 bash run.sh study` | 52 条优化路径逐日核账，并重放 20 条缩仓路径 | `evidence/` 下七份汇总表与 `paths/` 下优化路径持仓、日志 |

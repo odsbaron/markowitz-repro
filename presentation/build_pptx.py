@@ -4,12 +4,14 @@ Requires Pandoc (native Office Math) and python-pptx. No external inputs or netw
 """
 
 import io
+import itertools
 import json
 import re
 import subprocess
 import zipfile
 from pathlib import Path
 
+from concepts import draw_concept
 from lxml import etree as ET
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
@@ -19,14 +21,16 @@ from pptx.enum.chart import (
     XL_LABEL_POSITION,
     XL_LEGEND_POSITION,
     XL_MARKER_STYLE,
+    XL_TICK_LABEL_POSITION,
     XL_TICK_MARK,
 )
 from pptx.enum.dml import MSO_LINE_DASH_STYLE
-from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
 from pptx.oxml.ns import qn
 from pptx.oxml.xmlchemy import OxmlElement
 from pptx.util import Inches, Pt
+from visuals import PANELS, data
 
 root = Path(__file__).resolve().parent
 tex = (root / "Portfolio_Risk.tex").read_text()
@@ -252,28 +256,22 @@ def head(i, f):
 
 def opening():
     slide()
-    box(46, 72, 868, 42, "Optimization Methods in Finance", 25, indigo, align=center)
-    block(68, 141, 824, 1.3, indigo)
-    box(
-        46,
-        163,
-        868,
-        124,
-        "Mean and Covariance Uncertainty\nin Robust Portfolio Optimization",
-        41,
-        indigo,
-        True,
-        align=center,
-    )
+    box(46, 37, 868, 42, "Optimization Methods in Finance", 25, indigo, align=center)
+    block(68, 98, 824, 1.3, indigo)
+    title = prs.core_properties.title
+    first, second = title.split(" in ", 1)
+    for y, line in [(120, first), (173, "in " + second)]:
+        box(28, y, 904, 54, line, 41, indigo, True, align=center)
+    panel(1, 1, 248)
     for idx, (person, student_id) in enumerate(members):
-        box(36 + idx * 296, 323, 296, 44, person, 30, ink, align=center)
+        box(36 + idx * 296, 390, 296, 44, person, 30, ink, align=center)
         if student_id:
-            box(36 + idx * 296, 369, 296, 41, student_id, 24, gray, align=center)
-    box(42, 459, 876, 40, "HSBC Business School, Peking University", 25, align=center)
-    box(42, 501, 876, 39, "Module 2, 2026–2027", 24, align=center)
+            box(36 + idx * 296, 435, 296, 41, student_id, 24, gray, align=center)
+    box(42, 506, 876, 40, "HSBC Business School, Peking University", 25, align=center)
+    box(42, 548, 876, 39, "Module 2, 2026–2027", 24, align=center)
     box(
         42,
-        573,
+        606,
         876,
         40,
         "Research presentation    ·    AI-assisted analysis and writing",
@@ -292,18 +290,14 @@ def table(f, page):
         for v in body.replace("\\midrule", "").split("\\\\")
         if v.strip()
     ]
-    widths, row_height = {
-        9: ([206, 219, 164, 132, 143], 40),
-        10: ([202, 229, 244, 189], 45),
-        12: ([212, 121, 202, 136, 193], 43),
-        14: ([196, 175, 153, 160, 180], 45),
-        17: ([193, 185, 155, 160, 171], 43),
-        18: ([251, 244, 369], 43),
+    widths, row_height, top = {
+        12: ([212, 121, 202, 136, 193], 35, 351),
+        17: ([193, 185, 155, 160, 171], 40, 212),
     }[page]
     alignments = re.search(r"\\Data\{[^}]+\}\{([lcr]+)\}", f)[1]
     assert len(alignments) == len(widths) and sum(widths) == 864
     tb = s.shapes.add_table(
-        len(rows), len(widths), Pt(48), Pt(155), Pt(864), Pt(len(rows) * row_height)
+        len(rows), len(widths), Pt(48), Pt(top), Pt(864), Pt(len(rows) * row_height)
     ).table
     tb.first_row = tb.horz_banding = False
     for a, w in enumerate(widths):
@@ -315,13 +309,13 @@ def table(f, page):
             cell.margin_left = cell.margin_right = Pt(2)
             cell.margin_top = cell.margin_bottom = 0
             cell.vertical_anchor = MSO_ANCHOR.MIDDLE
-            fill(cell.fill, "F0F1FA" if page in (12, 17) and k in (1, 2) else white)
+            fill(cell.fill, "F0F1FA" if k in (1, 2) else white)
             tc = cell._tc.get_or_add_tcPr()
             for side, show in [
                 ("L", False),
                 ("R", False),
                 ("T", k == 0),
-                ("B", k in (0, len(rows) - 1) or (page in (12, 17) and k == 2)),
+                ("B", k in (0, len(rows) - 1) or k == 2),
             ]:
                 line = OxmlElement("a:ln" + side)
                 line.set("w", str(int(Pt(1.6 if (k > 0 or side == "T") else 1))))
@@ -336,7 +330,7 @@ def table(f, page):
                 tc.insert(0, line)
             p = cell.text_frame.paragraphs[0]
             p.alignment = {"l": left, "c": center, "r": right}[alignments[j]]
-            run(p, t, 19 if page == 10 else 20, indigo if not k else ink, not k)
+            run(p, t, 19 if page == 12 else 20, indigo if not k else ink, not k)
 
 
 def plot(f, i):
@@ -465,32 +459,46 @@ def equation(formula, key, w, h, cy):
 # Text baselines and formula sizes in points on the 4:3 lecture layout.
 point_tops = {
     2: [105, 434, 519],
-    3: [100, 235, 431],
-    4: [116, 253, 396, 536],
-    5: [92, 193, 311, 490],
-    6: [105, 370, 518],
-    7: [96, 246, 448, 548],
-    8: [108, 238, 506],
-    9: [417, 517],
-    10: [410, 519],
+    3: [98, 358],
+    4: [94, 287, 540],
+    5: [88, 260],
+    6: [88, 472, 577],
+    7: [88, 285, 386, 573],
+    8: [94, 546],
+    9: [438, 530],
+    10: [464, 549],
     11: [410, 510],
-    12: [402, 506],
-    13: [90, 302, 515],
-    14: [322, 430, 530],
+    12: [542],
+    13: [88, 270, 576],
+    14: [334, 439, 543],
     15: [94, 546],
     16: [414, 514],
-    17: [394, 513],
-    18: [406, 514],
+    17: [425, 525],
+    18: [490, 557],
     19: [93, 202, 375, 511],
 }
+
+panel_tops = {
+    6: 304,
+    7: 145,
+    8: 231,
+    9: 86,
+    10: 143,
+    12: 142,
+    13: 418,
+    14: 157,
+    17: 95,
+    18: 86,
+}
+concept_tops = {3: 218, 4: 146, 5: 344}
 math_boxes = {
-    3: [(622, 46, 197), (453, 86, 362), (190, 75, 565)],
-    4: [(443, 39, 195), (438, 41, 338), (469, 63, 472)],
-    5: [(626, 43, 152), (483, 61, 257), (435, 38, 382), (448, 38, 441), (415, 54, 564)],
-    6: [(467, 167, 263), (415, 40, 467)],
-    7: [(760, 55, 201), (435, 48, 313), (617, 88, 389)],
-    8: [(517, 38, 198), (489, 70, 359), (688, 45, 458)],
-    13: [(800, 47, 195), (614, 44, 255), (458, 42, 400), (606, 45, 461)],
+    3: [(622, 46, 168), (453, 86, 452), (190, 75, 568)],
+    4: [(443, 39, 356), (438, 41, 414), (469, 63, 490)],
+    5: [(626, 43, 153), (483, 61, 216), (435, 38, 320), (448, 38, 504), (415, 54, 581)],
+    6: [(467, 167, 215), (415, 40, 537)],
+    7: [(760, 55, 356), (435, 48, 453), (617, 88, 524)],
+    8: [(517, 38, 186), (489, 70, 418), (688, 45, 501)],
+    13: [(800, 47, 176), (614, 44, 232), (458, 42, 341), (606, 45, 391)],
     15: [(800, 76, 201), (265, 74, 494)],
     19: [(800, 50, 161), (540, 96, 303), (386, 44, 467), (370, 44, 585)],
 }
@@ -549,7 +557,153 @@ def research(f):
     shape._element.find(".//" + qn("p:cNvPr")).set("descr", commands(f, "Head")[0][1])
 
 
+class OfficeCanvas:
+    """Use the same point coordinates as the vector figures in the PDF."""
+
+    def __init__(self, top):
+        self.top = top
+
+    def rect(self, x, y, w, h, color):
+        block(30 + x, self.top + y, w, h, color)
+
+    def label(self, x, y, text, size, color=ink, bold=False, align="center"):
+        x += 30
+        if align == "left":
+            start, width = x, 960 - x
+        elif align == "right":
+            start, width = 0, x
+        else:
+            width = 2 * min(x, 960 - x, len(text) * size * 0.45 + 12)
+            start = x - width / 2
+        p = box(
+            start,
+            self.top + y - size * 0.75,
+            width,
+            size * 1.5,
+            text,
+            size,
+            color,
+            bold,
+            sans,
+            {"left": left, "right": right, "center": center}[align],
+        )
+        p._p.getparent().find(qn("a:bodyPr")).set("wrap", "none")
+
+    def line(self, points, color, width):
+        if len(points) > 3:
+            # One freeform per curve on the cover keeps the paths editable.
+            nodes = [
+                (round((30 + x) * 100), round((self.top + y) * 100)) for x, y in points
+            ]
+            path = s.shapes.build_freeform(*nodes[0], scale=Pt(0.01))
+            path.add_line_segments(nodes[1:], close=False)
+            sh = path.convert_to_shape()
+            sh.fill.background()
+            self.stroke(sh, color, width)
+        else:
+            for (x, y), (x2, y2) in itertools.pairwise(points):
+                sh = s.shapes.add_connector(
+                    MSO_CONNECTOR.STRAIGHT,
+                    Pt(30 + x),
+                    Pt(self.top + y),
+                    Pt(30 + x2),
+                    Pt(self.top + y2),
+                )
+                self.stroke(sh, color, width)
+
+    @staticmethod
+    def stroke(sh, color, width):
+        sh.line.color.rgb = C(color)
+        sh.line.width = Pt(width)
+        sh.shadow.inherit = False
+        effect = sh._element.find(".//" + qn("a:effectRef"))
+        if effect is not None:
+            effect.set("idx", "0")
+
+    def dot(self, x, y, r, color):
+        sh = s.shapes.add_shape(
+            MSO_SHAPE.OVAL, Pt(30 + x - r), Pt(self.top + y - r), Pt(2 * r), Pt(2 * r)
+        )
+        sh.line.fill.background()
+        sh.shadow.inherit = False
+        sh._element.find(".//" + qn("a:effectRef")).set("idx", "0")
+        fill(sh.fill, color)
+
+
+def drawdown_chart(y):
+    rows = data("drawdown")
+    chart_data = CategoryChartData()
+    chart_data.categories = [row["month"] for row in rows]
+    for field, name in [("scaled_none", "Scaled basic"), ("cov", "Covariance only")]:
+        values = [float(r[field]) for r in rows]
+        peak = max(values)
+        chart_data.add_series(
+            f"{name}    {peak:.2f}%  ({rows[values.index(peak)]['month']})",
+            [-v for v in values],
+        )
+    shape = s.shapes.add_chart(
+        XL_CHART_TYPE.LINE, Pt(46), Pt(y - 4), Pt(868), Pt(181), chart_data
+    )
+    shape._element.find(".//" + qn("p:cNvPr")).set(
+        "descr",
+        "Monthly worst drawdown from the running peak. Lower values mean deeper losses.",
+    )
+    chart = shape.chart
+    chart.has_title = False
+    chart.has_legend = True
+    chart.legend.position = XL_LEGEND_POSITION.TOP
+    chart.legend.include_in_layout = False
+    chart.legend.font.size = Pt(16)
+    chart.legend.font.bold = True
+    axis = chart.value_axis
+    axis.minimum_scale = -50
+    axis.maximum_scale = 0
+    axis.major_unit = 25
+    axis.tick_labels.number_format = '0"%";0"%";0"%"'
+    axis.has_major_gridlines = True
+    axis.major_gridlines.format.line.color.rgb = C(lt)
+    cat = chart.category_axis
+    # Keep every observation in the embedded workbook and label every third year.
+    cat.tick_label_position = XL_TICK_LABEL_POSITION.NONE
+    for idx in range(0, len(rows), 36):
+        x = 92 + 801 * idx / (len(rows) - 1)
+        box(x - 34, y + 172, 68, 22, rows[idx]["month"][:4], 16, gray, align=center)
+    for ax in (cat, axis):
+        ax.tick_labels.font.size = Pt(14)
+        ax.tick_labels.font.color.rgb = C(ink)
+        ax.major_tick_mark = ax.minor_tick_mark = XL_TICK_MARK.NONE
+        ax.format.line.fill.background()
+    for ser, col in zip(chart.series, [violet, indigo], strict=True):
+        ser.format.line.color.rgb = C(col)
+        ser.format.line.width = Pt(2.3)
+        ser.smooth = False
+        ser.marker.style = XL_MARKER_STYLE.NONE
+        values = list(ser.values)
+        point = ser.points[values.index(min(values))]
+        point.marker.style = XL_MARKER_STYLE.CIRCLE
+        point.marker.size = 6
+        fill(point.marker.format.fill, col)
+        point.marker.format.line.color.rgb = C(col)
+
+
+def panel(i, number, y):
+    page, _, render = PANELS[number - 1]
+    assert i == page
+    if i == 12:
+        drawdown_chart(y)
+    else:
+        start = len(s.shapes)
+        render(OfficeCanvas(y))
+        group = s.shapes.add_group_shape(list(s.shapes)[start:])
+        group.name = f"Illustration – slide {i}"
+
+
 def lecture(f, i):
+    if i in concept_tops:
+        draw_concept(s, i, 30, concept_tops[i], 900, 120)
+    if commands(f, "Visual"):
+        panel(i, int(commands(f, "Visual")[0][0]), panel_tops[i])
+
     points = commands(f, "Point")
     assert len(points) == len(point_tops[i])
     for (body,), y in zip(points, point_tops[i]):
@@ -564,7 +718,7 @@ def lecture(f, i):
             854,
             110,
             body,
-            23.5 if i in (7, 11, 12, 13, 14, 15, 16, 17, 18, 19) else 25,
+            22 if i in (10, 12, 13, 18) else 23.5,
             anchor=MSO_ANCHOR.TOP,
         )
     maths = [args(l) for l in f.splitlines() if l.startswith((r"\Eq{", r"\Derive{"))]

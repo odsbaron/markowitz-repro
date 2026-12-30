@@ -14,49 +14,49 @@
   {
     "speaker": "A",
     "seconds": 45,
-    "cue": "论文原式要求股票满仓，代码允许剩余现金。沿式（1）到（2）指出共线确定方向、风险上限确定规模。",
-    "text": "The paper starts with a fully invested stock portfolio. We follow the code and allow cash. Cash earns interest in the account but contributes zero to this objective. In the middle line, Cauchy–Schwarz gives an upper bound. Equality fixes the direction of the portfolio. The risk limit sets its size."
+    "cue": "指椭圆内的可行权重和紫色切点。论文原式要求股票满仓，代码允许现金。沿式（1）到（2）解释方向与规模。",
+    "text": "The ellipse contains feasible stock weights. As we move the purple line outward, its last point of contact gives the highest feasible forecast return. The paper starts with a fully invested portfolio. We allow cash, as in the code. Cauchy–Schwarz fixes the optimal direction. The risk limit fixes the scale."
   },
   {
     "speaker": "A",
     "seconds": 40,
-    "cue": "式（3）先讲一多一空的最坏误差，再解释相同半径如何惩罚总杠杆。",
+    "cue": "先指盒子左上角。第一只股票做多，第二只做空，最坏误差恰好反向。再解释式（3）的杠杆惩罚。",
     "text": "For a long position, the worst error is negative. For a short, it is positive. The box lets both happen at once. Add up the losses and we get Equation three. With the same radius for every stock, the penalty is proportional to gross exposure."
   },
   {
     "speaker": "A",
     "seconds": 55,
-    "cue": "式（4）是逐项上界。停一下，再用带符号波动率向量的外积说明上界可达，落到式（5）。",
+    "cue": "从一多一空看外积矩阵的正负号。说明式（4）各项上界可同时达到，最后代入式（5）。",
     "text": "Equation four bounds the extra variance one term at a time. Can all those terms reach their bounds together? Give each stock’s volatility the sign of its weight. Take the outer product of that vector and multiply by eta. This matrix is positive semidefinite and meets every entrywise limit. It attains the bound. Adding nominal variance and taking the square root gives Equation five."
   },
   {
     "speaker": "A",
     "seconds": 45,
-    "cue": "式（6）把两个风险项堆成一个向量。解释收紧辅助变量和风险预算取等的条件。KKT 推导见第 19 页。",
-    "text": "Each entry of u bounds the size of a position. The cone combines nominal risk and the extra exposure. Reducing u to the absolute weights keeps the portfolio feasible and never hurts the objective. With unrestricted cash and a positive optimum, the risk limit binds. Otherwise, scaling up would improve the objective."
+    "cue": "指图中 8%、6%、10% 直角三角形。两个分量按平方和开方合成。说明辅助变量收紧条件，第 19 页有 KKT 证明。",
+    "text": "Think of a right triangle. Eight percent nominal risk and a six percent uncertainty component give ten percent stressed risk by the Pythagorean theorem. Equation six stacks the components in one cone. Reducing the auxiliary variables to the absolute weights preserves feasibility. With unrestricted cash and a positive optimum, the risk budget binds."
   },
   {
     "speaker": "A",
     "seconds": 60,
-    "cue": "式（7）先算 20% 降至 10% 的例子，再提醒所有股票在同一天乘同一系数。交给 B。",
+    "cue": "先指 60% 和 40% 两段，等比例缩仓后各减半，剩下 50% 进入现金。说明这是两只股票的示例。交给 B。",
     "text": "Suppose stressed volatility is twenty percent and our limit is ten. Halving each position puts us right on budget. Why? Both variance terms scale with the square of k, so volatility scales with k. Each day, Equation seven keeps as much as possible of the original portfolio, up to one hundred percent. Cash takes the balance. Reoptimization can also change relative weights. Let’s compare the two."
   },
   {
     "speaker": "B",
     "seconds": 55,
-    "cue": "4,436 是再平衡行数。其中 157 行所有股票的价格与成交量均重复。交代同日收盘、未来五期和全样本信息。",
+    "cue": "沿时间轴指出同一收盘时点 t，协方差使用左侧历史，预测使用右侧未来五期。4,436 个调仓日中有 157 行行情重复。",
     "text": "We have seventy-four stocks and four thousand four hundred and thirty-six rebalances. On one hundred and fifty-seven dates, all prices and volumes repeat. The code estimates centered covariance through the same close used for trading. The signal uses five future returns and a full-sample variance estimate. Within each seed, every rule sees the same noise. We include spreads, interest and short financing. Look-ahead and survivorship limit this to a simulation."
   },
   {
     "speaker": "B",
     "seconds": 45,
-    "cue": "指表中一项一致和一项差异。48 项按印刷精度匹配 39 项，余下 9 项见报告附录 C。",
+    "cue": "指矩阵中的勾和叉。联合保护只在换手上有差异。然后指换手受限行最右端的回撤差异，九项明细见报告附录 C。",
     "text": "Thirty-nine of forty-eight entries match at the paper’s printed precision. For joint protection, only turnover differs. The biggest drawdown gap is under the turnover limit. We get twenty-four point four five percent against twenty-five in the paper. Tighter tolerances barely change it. Using second moments widens the gap. Appendix C lists all nine differences."
   },
   {
     "speaker": "B",
     "seconds": 55,
-    "cue": "先讲两个参数开关，再指两组配对。等比例缩仓对照单列，每对保持相同均值惩罚。",
+    "cue": "从上向下打开均值保护，从左向右打开协方差保护。左列两个策略分别缩仓，与右侧同一行组合比较。",
     "text": "Here we switch each protection on or off. For mean protection, we use the twentieth percentile of absolute forecasts. For covariance protection, we set eta to zero point zero two. All four rules have the same ten percent annual risk budget. We then add two controls. We scale the basic portfolio and the mean-only portfolio separately, so each comparison keeps the same mean penalty."
   },
   {
@@ -68,19 +68,19 @@
   {
     "speaker": "B",
     "seconds": 85,
-    "cue": "先读上面一对的波动率、回撤和超标率，再看下面一对和十个种子的方向。各账户分别计算交易费用与融资。交给 C。",
-    "text": "All four rows now use the same stressed risk limit. In the top pair, scaling kept about forty-two percent of each basic position on average. Realized volatility was just five point nine five percent. No rolling window exceeded ten percent. Yet the portfolio lost almost half its value from peak to trough. Reoptimization cut that drawdown to about twenty-seven percent and tracked the target more closely. It also exceeded the target more often. We see the same trade-off in both pairs across all ten seeds. How did the optimizer use its risk budget?"
+    "cue": "先看紫线与蓝线的最大回撤，再看表中上面一对的波动率、回撤和超标率。回撤按全程历史高点计算，每月取最深一天。交给 C。",
+    "text": "Both portfolios face the same stressed risk limit. The purple line shows the scaled portfolio, which kept about forty-two percent of each basic position on average. Its volatility was only five point nine five percent. No rolling window exceeded ten percent. Yet by May twenty twelve it had lost almost half its peak value. The blue line reached its worst drawdown earlier, in January two thousand eight, at about twenty-seven percent. In both pairs and across ten seeds, reoptimization reduced drawdowns and tracked the target more closely. It also exceeded the target more often. How did it use its risk budget?"
   },
   {
     "speaker": "C",
     "seconds": 65,
-    "cue": "两组必须相互可行。式（9）比较两个目标，式（10）相减两个取等的风险预算。指明唯一例外为种子 2 的 2010 年 12 月 27 日。",
+    "cue": "指紫色部分，种子 1 压力方差中不确定性占比从 51.19% 降至 46.99%。式（9）要求相互可行，式（10）要求风险预算都取等。",
     "text": "Compare covariance protection alone, C, with joint protection, J. Each can choose the other’s weights. C maximizes forecast return, so J can sacrifice return only if the penalty savings cover the difference. Gross exposure cannot rise. Equation ten weights positions by stock volatility. When that exposure falls, a binding risk budget leaves room for more nominal risk. Gross exposure fell in every comparison. Nominal risk rose in all but one, in December twenty ten."
   },
   {
     "speaker": "C",
     "seconds": 45,
-    "cue": "先读超标频率，再读不足与超额的平均幅度。两项分母均为 4,184 个窗口，相邻窗口共享 251 期。",
+    "cue": "读蓝色的风险不足与紫色的超标幅度，分母均为 4,184 个窗口。再对照超标频率，注意相邻窗口共享 251 期。",
     "text": "With joint protection, more windows exceed ten percent. Yet it gets closer to target in nearly seventy-eight percent of windows. Here’s why. Across all windows, including zeros, average undershooting falls by about sixteen hundredths of a percentage point. Overshooting rises by about nine hundredths. The net gain is small."
   },
   {
@@ -98,13 +98,13 @@
   {
     "speaker": "C",
     "seconds": 55,
-    "cue": "固定种子 1 和 252 期。按逐行交易、重复行不下单的顺序，交点在中心化协方差下为 1.834、1.928，在二阶矩下为 1.870、1.971。双倍成本下 C 最小优势仅 0.00247 个百分点。",
+    "cue": "上方示意图是重复行不交易的情景。表中固定种子 1、252 期，正数对联合保护有利。双倍成本下协方差保护最小优势只有 0.00247 个百分点。",
     "text": "We keep seed one and windows of 252 returns. We compare centered covariance with uncentered second moments. For each, we either rebalance every row or hold share counts fixed on the 157 rows with repeated prices and volumes. Financing continues. At double cost, covariance protection alone wins all four comparisons. Its smallest lead is only 0.00247 percentage points."
   },
   {
     "speaker": "C",
     "seconds": 40,
-    "cue": "回到 10% 作上限还是作目标。说明未来信息、幸存者偏差和未计市场冲击。停在本页，按需翻到第 19 页推导和第 20 页文献。",
+    "cue": "左分支避免超标，右分支追踪目标。下方每个圆点代表一个种子，紫色为联合保护胜出。总结局限后停在本页。第 19 页证明，第 20 页文献。",
     "text": "Is ten percent a ceiling or a target? Scaling the basic portfolio avoided all rolling exceedances. Reoptimization tracked the target more closely and reduced drawdowns. Adding mean protection improved tracking further at equal cost. Look-ahead, survivorship and omitted market impact limit our conclusions to this simulation. Thank you."
   }
 ]

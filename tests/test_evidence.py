@@ -10,6 +10,7 @@ from pathlib import Path
 from src.check_evidence import (
     ROOT,
     check_charts,
+    check_drawdown,
     check_estimators,
     check_scaling,
     check_study,
@@ -43,6 +44,18 @@ class EvidenceTest(unittest.TestCase):
         self.rewrite("paths", lambda rows: rows[0].update(rows[1]))
         with self.assertRaisesRegex(ValueError, "duplicate"):
             check_study(self.directory)
+
+    def test_monthly_drawdown_must_follow_the_calendar_and_match_the_peak(self):
+        study = check_study(self.directory)
+        scaled = check_scaling(self.directory, *study[:3])
+        check_drawdown(self.directory, scaled)
+        self.rewrite("drawdown", list.reverse)
+        with self.assertRaisesRegex(ValueError, "chronological"):
+            check_drawdown(self.directory, scaled)
+        self.rewrite("drawdown", list.reverse)
+        self.rewrite("drawdown", lambda rows: rows[0].update(scaled_none=60))
+        with self.assertRaisesRegex(ValueError, "maximum"):
+            check_drawdown(self.directory, scaled)
 
     def test_wrong_window_denominator(self):
         self.rewrite("windows", lambda rows: rows[0].update(count=4311))

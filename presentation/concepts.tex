@@ -1,0 +1,70 @@
+% Three two-stock examples, on the same 900 by 120 grid as concepts.py.
+% The vertical scale makes each illustration 1.87 cm tall in the Madrid deck.
+\newcommand{\ConceptStrip}[1]{%
+  \par\noindent\resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    x=.012cm,y=-.0156cm, line cap=round,
+    every node/.style={font=\sffamily\fs{8.6}{10},inner sep=0pt,text=Ink},
+    axis/.style={draw=Muted!55,line width=.45pt},
+    region/.style={draw=Blue,fill=Blue!8,line width=.78pt},
+    optimal/.style={draw=Indigo,line width=1.1pt,->,>=stealth},
+    loss/.style={draw=Violet,line width=1pt},
+    cell/.style={font=\sffamily\bfseries\fs{10}{11},text=white}]
+    \path[use as bounding box] (0,0) rectangle (900,120);
+    #1
+  \end{tikzpicture}}\par}
+\newcommand{\RiskGeometry}{\ConceptStrip{%
+  % For semiaxes 130 and 48 the contact point has normalized coordinates (4/5,3/5).
+  \draw[region] (170,61) ellipse [x radius=130,y radius=48];
+  \draw[axis] (16,61)--(335,61) (170,6)--(170,114);
+  \node at (352,45) {\(w_1\)};
+  \node at (144,33) {\(w_2\)};
+  \draw[loss] (225,8.08)--(402,95.22);
+  \draw[optimal] (170,61)--(274,32.2);
+  \fill[Indigo] (170,61) circle (1.1pt);
+  \fill[Violet] (274,32.2) circle (2pt);
+  \node[text=Violet] at (303,17) {\(w^*\)};
+  \draw[region] (469,22) ellipse [x radius=22,y radius=9];
+  \draw[optimal] (446,61)--(492,61);
+  \draw[loss] (446,100)--(492,100);
+  \node[anchor=west,text=Blue] at (518,22) {Feasible stock weights};
+  \node[anchor=west,text=Indigo] at (518,61) {Optimal direction};
+  \node[anchor=west,text=Violet] at (518,100) {Highest feasible return line};
+}}
+\newcommand{\MeanBox}{\ConceptStrip{%
+  % A long first position and a short second position put the minimum at top left.
+  \draw[region] (114,18) rectangle (342,102);
+  \draw[axis] (92,60)--(353,60) (228,4)--(228,116);
+  \node at (378,60) {\(\delta_1\)};
+  \node at (254,37) {\(\delta_2\)};
+  \draw[loss,->,>=stealth] (228,60)--(114,18);
+  \fill[Violet] (114,18) circle (2.2pt);
+  \node[anchor=west,text=Violet] at (23,18) {Worst};
+  \foreach \i/\y/\side/\endx in {1/22/Long/578,2/83/Short/827}{
+    \node[anchor=west,text=Indigo] at (414,\y) {\textbf{\side} \(\i\)};
+    \draw[axis] (578,\y)--(827,\y) (702.5,\y-5)--(702.5,\y+5);
+    \draw[loss,->,>=stealth] (702.5,\y)--(\endx,\y);
+    \foreach \pos in {578,827}{\draw[axis,fill=white] (\pos,\y) circle (1.6pt);}
+    \fill[Violet] (\endx,\y) circle (2pt);
+    \node[text=Muted] at (578,\y+20) {\(-\rho_{\i}\)};
+    \node[text=Muted] at (702.5,\y+20) {\(0\)};
+    \node[text=Muted] at (827,\y+20) {\(+\rho_{\i}\)};
+  }
+}}
+\newcommand{\VarianceBound}{\ConceptStrip{%
+  % The cells show signs, not magnitudes, for two positive asset volatilities.
+  \node[anchor=west,text=Blue] at (17,36) {\textbf{Long}};
+  \node[anchor=west,text=Violet] at (17,84) {\textbf{Short}};
+  \node at (240,60) {\(\times\)};
+  \draw[optimal] (448,60)--(498,60);
+  \foreach \x/\y/\col/\val in {165/36/Blue/+s_1,165/84/Violet/-s_2,312/60/Blue/+s_1,380/60/Violet/-s_2}{
+    \fill[\col!11] (\x-32,\y-22) rectangle (\x+32,\y+22);
+    \node[text=\col] at (\x,\y) {\(\val\)};
+  }
+  \foreach \x/\y/\col/\val in {565/36/Blue/+,633/36/Violet/-,565/84/Violet/-,633/84/Blue/+}{
+    \fill[\col] (\x-32,\y-22) rectangle (\x+32,\y+22);
+    \node[cell] at (\x,\y) {\(\val\)};
+  }
+  \node[anchor=west,text=Indigo] at (702,42) {Signs of \(vv^\top\)};
+  \node[anchor=west,text=Muted] at (702,80) {Rank one};
+}}

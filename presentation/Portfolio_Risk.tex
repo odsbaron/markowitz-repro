@@ -1,6 +1,8 @@
 % !TeX program = pdflatex
 \documentclass[11pt,aspectratio=43]{beamer}
 \usetheme{Iris}
+\input{concepts}
+\newcommand{\Visual}[1]{\par\noindent\includegraphics[width=\linewidth,page=#1]{panels.pdf}\par}
 \title[Robust portfolio optimization]{Mean and Covariance Uncertainty in Robust Portfolio Optimization}
 \subtitle{Optimization Methods in Finance}
 \author[Ou, Wang \& Guo]{OuDaisong, WangYiming, Guoyuhong}
@@ -19,98 +21,85 @@
 \CiteLine
 \end{frame}
 \begin{frame}
-\Head{1}{Choosing weights under a volatility limit}{Markowitz (1952). Boyd et al. (2024, Equation 1), adapted to include cash as in the reference code.}
-\Point{The paper starts with a fully invested portfolio. In the code, cash covers the balance and earns zero in this objective.}
+\Head{1}{Choosing weights under a volatility limit}{Markowitz (1952). Boyd et al. (2024, Equation 1) with cash. Assume positive definite covariance and a nonzero forecast.}
+\Point{Residual cash earns zero in this objective.}
 \Eq{\max_{w,c}\ \mu^\top w \quad\text{subject to}\quad \|B^\top w\|_2\leq\tau,\quad \mathbf{1}^\top w+c=1 .}{basic}
-\Point{With positive definite covariance and a nonzero forecast, the Cauchy--Schwarz inequality gives}
+\RiskGeometry
+\Point{Cauchy--Schwarz bounds forecast return.}
 \Derive{\begin{aligned}\mu^\top w&=(\Sigma^{-1/2}\mu)^\top(\Sigma^{1/2}w)\\ &\leq\sqrt{\mu^\top\Sigma^{-1}\mu}\,\|B^\top w\|_2,\quad \Sigma=BB^\top.\end{aligned}}
-\Point{Equality requires proportional vectors in the same direction. At the optimum the risk limit binds, giving}
 \Eq{w^*=\frac{\tau\Sigma^{-1}\mu}{\sqrt{\mu^\top\Sigma^{-1}\mu}} .}{weights}
 \CiteLine
 \end{frame}
 \begin{frame}
 \Head{1}{Mean uncertainty penalizes exposure}{Boyd et al. (2024, Equation 16). Report, Equation 3.}
-\Point{For any fixed portfolio, bound each forecast error separately.}
+\Point{For a long and a short, the worst errors point in opposite directions.}
+\MeanBox
+\Point{Each error can reach its adverse endpoint at the same time.}
 \Derive{|\delta_i|\leq\rho_i\quad\Longrightarrow\quad \delta_iw_i\geq-\rho_i|w_i|.}
-\Point{The following choice attains all the lower bounds at once.}
 \Derive{\delta_i^*=-\rho_i\operatorname{sign}(w_i),\qquad i=1,\ldots,n.}
-\Point{Summing over stocks gives the worst-case expected return.}
 \Eq{\min_{|\delta_i|\leq\rho_i}(\mu+\delta)^\top w =\mu^\top w-\sum_i\rho_i|w_i| .}{mean}
-\Point{With a common radius, the penalty scales with gross exposure. It is constant for fully invested long-only portfolios without cash.}
+\Point{A common radius penalizes gross exposure. For a fully invested long-only portfolio without cash, the penalty is constant.}
 \CiteLine
 \end{frame}
 \begin{frame}
 \Head{1}{A sharp bound on worst-case variance}{Boyd et al. (2024, Equations 17--18). Report, Equation 5.}
-\Point{Allow symmetric covariance errors subject to}
+\Point{Allow symmetric errors that satisfy}
 \Derive{\Sigma+\Delta\succeq0,\quad |\Delta_{ij}|\leq\eta s_i s_j,\quad s_i=\sqrt{\Sigma_{ii}},\quad\eta\geq0.}
-\Point{Bounding each term in the quadratic form gives}
 \Eq{w^\top\Delta w\leq\eta\sum_{i,j}s_i s_j|w_i||w_j| =\eta(s^\top|w|)^2 .}{bound}
 \Point{One positive semidefinite perturbation attains the bound.}
 \Derive{v_i=s_i\operatorname{sign}(w_i),\qquad \Delta^*=\eta vv^\top\succeq0.}
+\VarianceBound
 \Derive{w^\top\Delta^*w=\eta(v^\top w)^2=\eta(s^\top|w|)^2.}
-\Point{Add nominal variance and take the square root.}
 \Eq{\sigma_{\mathrm{wc}}(w)=\sqrt{\|B^\top w\|_2^2+\eta(s^\top|w|)^2} .}{risk}
 \CiteLine
 \end{frame}
 \begin{frame}
 \Head{1}{One second-order cone program}{Goldfarb and Iyengar (2003). Formulation from report Equations 3, 5 and 6.}
-\Point{Use auxiliary variables to bound absolute weights. Combining Equations \eqref{eq:mean} and \eqref{eq:risk} gives}
+\Point{Combine the two protections in Equations \eqref{eq:mean} and \eqref{eq:risk}.}
 \Eq{\begin{aligned} \underset{w,c,u}{\operatorname{maximize}}\quad&\mu^\top w-\rho^\top u\\ \text{subject to}\quad&\mathbf{1}^\top w+c=1,\quad -u\leq w\leq u,\\ &\left\|\begin{pmatrix}B^\top w\\ \sqrt{\eta}\,s^\top u\end{pmatrix}\right\|_2\leq\tau . \end{aligned}}{joint}
-\Point{Reducing the bounds to the absolute weights preserves feasibility and cannot lower the objective.}
+\Visual{2}
+\Point{Tightening the bounds to the absolute weights preserves feasibility.}
 \Derive{\rho^\top|w|\leq\rho^\top u,\qquad s^\top|w|\leq s^\top u.}
-\Point{With unrestricted cash and a positive optimum, the risk limit must bind. Otherwise, scaling up improves the objective (slide 19).}
+\Point{With unrestricted cash, the risk limit binds at a positive optimum (slide 19).}
 \CiteLine
 \end{frame}
 \begin{frame}
-\Head{1}{Can we scale down the basic portfolio?}{Group extension. Report, Equations 5 and 7. Cash absorbs the remaining budget.}
-\Point{Let b be the original stock weights. Multiplying all positions by the same nonnegative factor scales stressed risk by that factor.}
+\Head{1}{Can we scale down the basic portfolio?}{Illustrative two-stock portfolio with residual cash. Report, Equations 5 and 7.}
+\Point{Halving each stock position brings stressed volatility from 20\% to 10\%.}
+\Visual{3}
+\Point{Both variance terms scale with the square of the multiplier.}
 \Derive{g(kb)=\sqrt{k^2\|B^\top b\|_2^2+k^2\eta(s^\top|b|)^2}=k g(b),\quad g=\sigma_{\mathrm{wc}}.}
-\Point{Keep the largest feasible fraction of the original positions.}
+\Point{Keep the largest feasible fraction of the original portfolio.}
 \Derive{\max_{0\leq k\leq 1}\ k\quad\text{subject to}\quad k g(b)\leq\tau .}
 \Eq{k^*=\frac{\tau}{\max\{\tau,g(b)\}},\quad w_S=k^*b,\quad c_S=1-\mathbf{1}^\top w_S.}{scale}
-\Point{For example, a 20\% stressed forecast and a 10\% budget imply a 50\% cut in every stock position.}
-\Point{Scaling preserves relative weights. Reoptimization can also change which stocks we hold and in what proportions.}
+\Point{Scaling preserves stock proportions. Reoptimization can change them.}
 \CiteLine
 \end{frame}
 \section{Replication}
 \begin{frame}
-\Head{2}{A controlled simulation with synthetic forecasts}{Boyd et al. (2024, Section 5.1) use uncentered second moments. Our baseline follows the reference code. See Appendix D.}
-\Point{The panel covers 74 stocks and 6,191 dates. On 157 rebalance dates, all stock prices and volumes repeat the previous row.}
+\Head{2}{A controlled simulation with synthetic forecasts}{Boyd et al. (2024, Section 5.1). Centered EWMA through the close. Prices and volumes repeat on 157 rebalance dates.}
+\Point{The panel covers 74 stocks over 6,191 dates. We skip the first 1,250 rows, allow 500 for estimation and reserve five for the forecast.}
 \Derive{6{,}191-1{,}250-500-5=4{,}436\quad\text{rebalances}.}
-\Point{The code centers returns and estimates covariance through the same close with a 125-row half-life. Forecasts use the next five returns.}
+\Visual{4}
 \Derive{\bar r_{i,t+1:t+5}=\frac{1}{5}\sum_{j=1}^5 r_{i,t+j},\qquad a=0.15^2.}
 \Eq{\mu_{it}=a(\bar r_{i,t+1:t+5}+\varepsilon_{it}),\quad \operatorname{Var}(\varepsilon_{it})=\operatorname{Var}(\bar r_i)(1-a)/a .}{forecast}
-\Point{Each seed fixes the noise across portfolios. Future returns, full-sample variances and survivor selection limit this to a simulation.}
+\Point{The signal uses future returns and full-sample variance. We pair portfolios by seed on the same survivor sample.}
 \CiteLine
 \end{frame}
 \begin{frame}
-\Head{2}{39 of 48 estimates match at published precision}{Boyd et al. (2024, Table 1). Report, Table 2 and Appendices C and D. Appendix C lists all nine differences.}
-\Caption{Published and replicated estimates}
-\Data{10.3}{llrrc}{
-\bld{Strategy} & \bld{Metric} & \bld{Published} & \bld{Local} & \bld{Match}\\\midrule
-Basic & Volatility & 14.5\% & 14.47\% & Yes\\
-Joint protection & Volatility & 9.0\% & 9.03\% & Yes\\
-Joint protection & Turnover & 458.8 & 458.71 & No\\
-Turnover limit & Drawdown & 25.0\% & 24.45\% & No\\
-Annual replay & Sharpe ratio & 4.65 & 4.646 & Yes\\
-}
-\Point{The table shows five of the 48 comparisons. Annual turnover is measured in multiples of net asset value.}
-\Point{Tighter solver tolerances leave the turnover-limited drawdown at 24.45\%. Using uncentered second moments moves it to 23.41\%.}
+\Head{2}{39 of 48 estimates match at published precision}{Each cell compares local and published values at printed precision. Boyd et al. (2024, Table 1). Report, Appendices C and D.}
+\Visual{5}
+\Point{Joint protection matches on five measures. Annual turnover is 458.71 times net asset value, versus 458.8 in the paper.}
+\Point{The turnover-limited drawdown is 24.45\% versus 25.0\% in the paper. Tighter tolerances leave it at 24.45\%. Second moments give 23.41\%.}
 \CiteLine
 \end{frame}
 \section{Factorial experiment}
 \begin{frame}
 \Head{3}{Separating mean and covariance protection}{Report, Table 1 and Equation 6. All four models use the same CVXPY formulation.}
-\Caption{Uncertainty parameters by condition}
-\Data{10.3}{llcl}{
-\bld{Protection} & \bld{Mean radius} & \bld{Cov. coefficient} & \bld{Risk constraint}\\\midrule
-Neither & Zero & 0 & Nominal\\
-Mean only & 20th percentile & 0 & Nominal\\
-Covariance only & Zero & 0.02 & Worst case\\
-Both & 20th percentile & 0.02 & Worst case\\
-}
-\Point{The mean radius is zero or the 20th percentile of absolute forecasts across stocks. All four rules use a 10\% annual risk limit.}
-\Point{All 17,744 baseline solves returned optimal status. Two separate controls scale the first two portfolios to the stressed limit.}
+\Caption{Realized annual volatility at seed 1, with a 10\% forecast limit}
+\Visual{6}
+\Point{Mean protection uses the 20th percentile of absolute forecasts. Covariance protection sets the uncertainty coefficient to 0.02.}
+\Point{All 17,744 solves were optimal. We also scale the two left-hand portfolios to the stressed limit.}
 \CiteLine
 \end{frame}
 \begin{frame}
@@ -122,41 +111,38 @@ Both & 20th percentile & 0.02 & Worst case\\
 \CiteLine
 \end{frame}
 \begin{frame}
-\Head{3}{Scaling undershoots the target}{Report, Equation 7 and Table 5. Gap is the mean absolute distance from 10\% over 252 returns. Leverage and trading costs can vary.}
-\Caption{Seed 1. Each rule uses the full 10\% stressed risk budget}
-\Data{10.2}{lrrrr}{
+\Head{3}{Scaling undershoots the target}{Report, Table 5. Shared 10\% stressed limit. Gap is mean absolute deviation over 252 returns.}
+\Caption{Worst daily drawdown in each month, seed 1}
+\Visual{7}
+\Data{1.19}{lrrrr}{
 \bld{Portfolio} & \bld{Volatility} & \bld{Max drawdown} & \bld{Gap (pp)} & \bld{Above target}\\\midrule
 Scaled basic & 5.95\% & 49.70\% & 4.205 & 0.00\%\\
 Covariance only & 8.77\% & 26.68\% & 2.041 & 20.75\%\\\midrule
 Scaled mean only & 6.57\% & 38.89\% & 3.588 & 0.26\%\\
 Joint protection & 9.03\% & 24.68\% & 1.967 & 22.63\%\\
 }
-\Point{Scaled basic stayed below 10\% in all 4,184 windows. Reoptimizing cut its maximum drawdown by 23.02 percentage points.}
-\Point{Across ten seeds, reoptimization narrowed the gap and reduced drawdown in both pairs. It also raised the frequency of overshoots.}
+\Point{Reoptimization cut drawdown by 23.02 points in the first pair. In both pairs, gaps shrank and overshoots rose in all ten seeds.}
 \CiteLine
 \end{frame}
 \begin{frame}
-\Head{3}{How can less leverage allow more risk?}{Report, Equations 9--10. The exception was a 0.0044 percentage point fall in nominal risk on December 27, 2010 (seed 2).}
-\Point{On the same feasible set, covariance protection (C) maximizes forecast return. Joint protection (J) also penalizes gross exposure at rate r.}
+\Head{3}{How can less leverage allow more risk?}{Bars show mean shares of stressed variance at seed 1. Nominal risk fell once, by 0.0044 points on December 27, 2010 (seed 2).}
+\Point{On the same feasible set, joint protection (J) adds a gross exposure penalty to the covariance-only objective (C).}
 \Derive{L(w)=\|w\|_1,\qquad r>0,\qquad \mu^\top w_J-rL(w_J)\geq\mu^\top w_C-rL(w_C).}
 \Eq{0\leq\mu^\top(w_C-w_J)\leq r\left[L(w_C)-L(w_J)\right].}{gross}
-\Point{Gross exposure cannot rise. When both risk limits bind, Equation \eqref{eq:risk} ties nominal variance to volatility-weighted exposure.}
+\Point{When both limits bind, less uncertainty leaves more room for nominal risk.}
 \Derive{V(w)=w^\top\Sigma w,\qquad H_s(w)=s^\top|w|.}
 \Eq{V(w_J)-V(w_C)=\eta\left[H_s(w_C)^2-H_s(w_J)^2\right].}{balance}
-\Point{Gross exposure fell in all 44,360 pairs. Nominal risk rose in 44,359. The fall in volatility-weighted exposure explains the rise.}
+\Visual{8}
+\Point{Gross exposure fell in all 44,360 pairs. Nominal risk rose in 44,359.}
 \CiteLine
 \end{frame}
 \begin{frame}
 \Head{3}{Why does joint protection track more closely?}{Report, Tables 4 and 5, Equation 12. Seed 1, 4,184 overlapping windows of 252 daily returns.}
-\Caption{Mean absolute gap from 10\% in percentage points}
-\Data{10.2}{lrrrr}{
-\bld{Protection} & \bld{Frequency} & \bld{Below (U)} & \bld{Above (O)} & \bld{Total gap}\\\midrule
-Covariance only & 20.75\% & 1.717 & 0.324 & 2.041\\
-Both & 22.63\% & 1.554 & 0.413 & 1.967\\
-}
-\Point{Frequency measures how often volatility exceeds 10\%. U and O measure the average shortfall and excess across all windows, including zeros.}
-\Point{Joint protection cuts the shortfall by 0.163 points and adds 0.089 to the excess. The absolute gap shrinks by 0.074 points.}
-\Point{The joint portfolio comes closer in 3,257 windows (77.84\%). Adjacent windows share 251 of their 252 returns.}
+\Caption{Mean absolute distance from 10\%, in percentage points}
+\Visual{9}
+\Point{Across all 4,184 windows, joint protection cuts the average shortfall by 0.163 points but adds 0.089 to the excess. The net gain is 0.074.}
+\Point{The share of windows above target rises from 20.75\% to 22.63\%. Both averages include zeros on the other side of the target.}
+\Point{Joint protection comes closer in 3,257 windows (77.84\%). Adjacent windows share 251 of 252 returns.}
 \CiteLine
 \end{frame}
 \begin{frame}
@@ -179,10 +165,10 @@ Both & 22.63\% & 1.554 & 0.413 & 1.967\\
 \CiteLine
 \end{frame}
 \begin{frame}
-\Head{4}{What if we skip trades on repeated rows?}{Report, Appendix D. Seed 1, 252-return windows. Gain is covariance-only loss minus joint loss. Positive values favor joint protection.}
-\Caption{Gain from adding mean protection, in percentage points}
-\Data{10.2}{llrrr}{
-\bld{Risk estimate} & \bld{Execution} & \bld{Break-even} & \bld{Equal cost} & \bld{Double cost}\\\midrule
+\Head{4}{What if we skip trades on repeated rows?}{Appendix D, seed 1. Gain in percentage points is covariance-only loss minus joint loss. Positive values favor joint protection.}
+\Visual{10}
+\Data{1.32}{llrrr}{
+\bld{Risk estimate} & \bld{Execution} & \bld{Break-even} & \bld{Gain at 1\(\times\)} & \bld{Gain at 2\(\times\)}\\\midrule
 Centered EWMA & Trade all rows & 1.834 & +0.07414 & \(-0.01478\)\\
 Centered EWMA & Hold on repeats & 1.928 & +0.07904 & \(-0.00612\)\\\midrule
 Second moment & Trade all rows & 1.870 & +0.07653 & \(-0.01142\)\\
@@ -194,16 +180,9 @@ Second moment & Hold on repeats & 1.971 & +0.08160 & \(-0.00247\)\\
 \end{frame}
 \begin{frame}
 \Head{4}{Is 10\% a ceiling or a target?}{Report, Tables 3--6 and Appendix D. Comparisons use the baseline radii and 252-return windows.}
-\Caption{What the ten simulations tell us}
-\Data{10.2}{lll}{
-\bld{Objective} & \bld{Rule to compare} & \bld{Observed outcome}\\\midrule
-Avoid overshoots & Scaled basic & None in ten seeds\\
-Track the target & Reoptimize & Smaller gaps in both pairs\\
-Weight gaps equally & Joint vs. covariance & Joint wins in all ten\\
-Double excess cost & Joint vs. covariance & Joint wins in six of ten\\
-}
+\Visual{11}
 \Point{Reoptimization also reduced maximum drawdown in both pairs, at the cost of more frequent overshoots.}
-\Point{Forecasts use future returns. A single history of surviving stocks and a model without market impact cannot establish live performance.}
+\Point{Future returns, survivor selection and omitted market impact limit these findings to the simulation.}
 \CiteLine
 \end{frame}
 \section{Optimality}

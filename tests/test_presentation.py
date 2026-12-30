@@ -93,8 +93,8 @@ class PresentationTests(unittest.TestCase):
             self.assertIn(f"{start}{title}\n\n{note['cue']}\n\n{note['text']}", script)
 
     def test_native_charts_tables_and_equations(self):
-        self.assertEqual(len(self.charts), 4)
-        self.assertEqual(sum(len(s.findall(".//{*}tbl")) for s in self.slides), 6)
+        self.assertEqual(len(self.charts), 5)
+        self.assertEqual(sum(len(s.findall(".//{*}tbl")) for s in self.slides), 2)
         equations = sum(len(s.findall(".//{*}oMath")) for s in self.slides)
         self.assertEqual(
             equations, self.tex.count(r"\Eq{") + self.tex.count(r"\Derive{")
@@ -106,6 +106,62 @@ class PresentationTests(unittest.TestCase):
             if re.fullmatch(r"\(\d+\)", t.text or "")
         ]
         self.assertEqual(ids, [*range(1, 11), 12, 13, 15])
+
+    def test_editable_illustrations(self):
+        for page in (1, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 17, 18):
+            tree = self.slides[page - 1]
+            self.assertIsNotNone(
+                tree.find(".//{*}grpSp"), f"Slide {page} lost editable shapes"
+            )
+            self.assertIsNone(
+                tree.find(".//{*}pic"), f"Unexpected raster on slide {page}"
+            )
+        with pymupdf.open(DECK / "panels.pdf") as panels:
+            self.assertEqual(len(panels), 11)
+            for i in (6, 7, 8, 9, 10, 12, 13, 14, 17, 18):
+                number = int(
+                    re.findall(
+                        r"\\Visual\{(\d+)\}", self.tex.split(r"\begin{frame}")[i]
+                    )[0]
+                )
+                slide_text = " ".join(text(self.slides[i - 1]).split())
+                for line in panels[number - 1].get_text().splitlines():
+                    value = " ".join(line.split())
+                    self.assertIn(value, self.pdf[i - 1])
+                    if i != 12:
+                        self.assertIn(value, slide_text)
+
+    def test_running_peak_chart(self):
+        rows = evidence("drawdown.csv")
+        (chart,) = [
+            c
+            for c in self.charts
+            if c.find(".//{*}cat//{*}ptCount[@val='205']") is not None
+        ]
+        for series, key in zip(
+            chart.findall(".//{*}ser"), ("scaled_none", "cov"), strict=True
+        ):
+            months = [v.text for v in series.findall(".//{*}cat//{*}pt/{*}v")]
+            losses = [-float(v.text) for v in series.findall(".//{*}val//{*}pt/{*}v")]
+            self.assertEqual(months, [r["month"] for r in rows])
+            self.assertEqual(losses, [float(r[key]) for r in rows])
+            peak = max(losses)
+            label = f"{peak:.2f}% ({months[losses.index(peak)]})"
+            self.assertIn(label, self.pdf[11])
+
+    def test_matrix_cells(self):
+        # In reading order each colored rectangle and its two strokes form a cell.
+        elements = self.slides[8].find(".//{*}grpSp").findall("./{*}sp")
+        fills = [
+            e.find("./{*}spPr/{*}solidFill/{*}srgbClr").get("val")
+            for e in elements
+            if e.find("./{*}spPr/{*}solidFill/{*}srgbClr") is not None
+        ]
+        expected = [
+            "EBEFFC" if row["display_match"] == "True" else "784189"
+            for row in evidence("replication.csv")
+        ]
+        self.assertEqual(fills, expected)
 
     def test_break_even_chart(self):
         seeds = sorted(evidence("scaling_mechanism.csv"), key=lambda r: int(r["seed"]))
