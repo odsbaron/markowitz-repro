@@ -36,6 +36,10 @@ bash run.sh check
 
 [三人讲稿与 26 道答辩题](presentation/Speaker_Notes.md) · [报告与汇报说明](docs/materials.md) · [下载仓库 ZIP](https://github.com/odsbaron/markowitz-repro/archive/refs/heads/main.zip)
 
-[演示第 12 页](https://odsbaron.github.io/markowitz-repro/#slide-12)对比缩仓与重新优化。用 `←`、`→` 翻页，空格前进，`F` 全屏，`S` 打开幻灯片列表，`N` 查看讲稿，`R` 重播，`Z` 放大图表。
+[英文讲解视频](https://odsbaron.github.io/markowitz-repro/video.html) · [带时间戳的讲稿](presentation/Walkthrough.md) · [英文字幕](presentation/Walkthrough.srt)
+
+20 页演示分成 60 步。按**空格**逐步展示，按 **Shift + 空格**退回一步。可从[第 6 页风险三角形](https://odsbaron.github.io/markowitz-repro/#slide-6)或[第 12 页回撤对比](https://odsbaron.github.io/markowitz-repro/#slide-12)开始。点击 **Video** 可从当前步骤听讲解。
+
+用 `←`、`→` 整页翻页，`A` 显示本页全部内容，`R` 从本页第一步开始，`N` 查看本步讲稿，`S` 打开目录，`F` 全屏，`Z` 放大图表。
 
 解压后用浏览器打开 `index.html` 演示，打开 `zh.html` 阅读中文导读，或打开 `presentation/Rehearsal-zh.html` 计时排练。

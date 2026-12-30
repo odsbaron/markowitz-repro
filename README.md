@@ -34,6 +34,10 @@ The check verifies 12 published tables and three chart datasets without download
 
 ## Present or read offline
 
-The 20-slide web presentation supports direct links such as [slide 12](https://odsbaron.github.io/markowitz-repro/#slide-12) for the scaling comparison. Use `←` and `→` to navigate or `Space` to advance. Press `F` for full screen, `S` for the slide list, `N` for notes, `R` to replay and `Z` to enlarge a chart.
+[Watch the English lecture](https://odsbaron.github.io/markowitz-repro/video.html) · [Read the timed script](presentation/Walkthrough.md) · [Download subtitles](presentation/Walkthrough.srt)
+
+The [20-slide presentation](https://odsbaron.github.io/markowitz-repro/) has 60 steps. Press **Space** to reveal the next step and **Shift + Space** to go back. Try the [risk triangle](https://odsbaron.github.io/markowitz-repro/#slide-6) or the [drawdown comparison](https://odsbaron.github.io/markowitz-repro/#slide-12). Select **Video** to hear the current step.
+
+Use `←` and `→` to change slides, `A` to reveal the full slide and `R` to restart it. Press `N` for the current notes, `S` for the slide list, `F` for full screen or `Z` to enlarge a chart.
 
 [Download the repository](https://github.com/odsbaron/markowitz-repro/archive/refs/heads/main.zip) and unzip it. Open [index.html](index.html) to present, [overview.html](overview.html) to explore the study or [Rehearsal.html](presentation/Rehearsal.html) for timed speaker notes and 26 questions. The [50-page collection](report/Markowitz-Collection.pdf) includes a four-page Chinese guide, the English report and the slides.

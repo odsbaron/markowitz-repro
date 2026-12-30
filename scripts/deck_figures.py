@@ -59,19 +59,19 @@ def svg(title, parts):
     )
 
 
-def txt(x, y, label, anchor="start", color=INK, size=22, weight=400):
+def txt(x, y, label, anchor="start", color=INK, size=22, weight=400, step=1):
     return (
-        f'<text x="{x:.2f}" y="{y:.2f}" text-anchor="{anchor}" '
+        f'<text data-from="{step}" x="{x:.2f}" y="{y:.2f}" text-anchor="{anchor}" '
         f'fill="{color}" font-size="{size}" font-weight="{weight}">{escape(str(label))}</text>'
     )
 
 
-def line(x1, y1, x2, y2, color=GRID, width=1, dash="none"):
-    return f'<line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" stroke="{color}" stroke-width="{width}" stroke-dasharray="{dash}"/>'
+def line(x1, y1, x2, y2, color=GRID, width=1, dash="none", step=1):
+    return f'<line data-from="{step}" x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" stroke="{color}" stroke-width="{width}" stroke-dasharray="{dash}"/>'
 
 
-def group(parts, effect="appear", delay=0):
-    return f'<g class="{effect}" style="--delay:{delay:.2f}s">{"".join(parts)}</g>'
+def group(parts, effect="appear", delay=0, step=1):
+    return f'<g data-from="{step}" class="{effect}" style="--delay:{delay:.2f}s">{"".join(parts)}</g>'
 
 
 def rect(x, y, width, height, color):
@@ -96,8 +96,10 @@ def vol_bars(d):
     ):
         y = 80 + 89 * i
         end = 216 + 34 * value
-        parts.append(txt(195, y + 8, label, "end", size=24))
-        parts.append(group([rect(216, y - 23, end - 216, 46, color)], "bar-x", i * 0.3))
+        parts.append(txt(195, y + 8, label, "end", size=24, step=i + 1))
+        parts.append(
+            group([rect(216, y - 23, end - 216, 46, color)], "bar-x", step=i + 1)
+        )
         parts.append(
             group(
                 [
@@ -111,7 +113,8 @@ def vol_bars(d):
                         600,
                     )
                 ],
-                delay=0.52 + i * 0.3,
+                delay=0.42,
+                step=i + 1,
             )
         )
     parts.append(line(556, 36, 556, 294, INK, 2, "6 5"))
@@ -148,7 +151,7 @@ def slope(d):
             group(
                 [line(185, a, 675, b, color, 4, "10 6" if i else "none")],
                 "wipe",
-                i * 0.62,
+                step=i + 1,
             )
         )
         tags = []
@@ -163,7 +166,7 @@ def slope(d):
                 )
             )
         tags.append(txt(436, 243 if i else 70, label, "middle", color, 23, 600))
-        parts.append(group(tags, delay=0.45 + i * 0.62))
+        parts.append(group(tags, delay=0.45, step=i + 1))
     return svg(
         "Realized volatility declines as covariance protection is added. The lines cross.",
         parts,
@@ -206,7 +209,7 @@ def drawdown(d):
                     f'<path d="{path}" fill="none" stroke="{color}" stroke-width="3.1" stroke-linejoin="round" stroke-dasharray="{dash}"/>',
                 ],
                 "wipe",
-                0,
+                step=k,
             )
         )
         i = max(range(len(rows)), key=lambda idx: rows[idx][k])
@@ -223,12 +226,16 @@ def drawdown(d):
                     txt(tx, ty, f"{rows[i][k]:.2f}%", anchor, color, 23, 700),
                     txt(tx, ty + 22, stamp, anchor, color, 18),
                 ],
-                delay=0.4 if solid else 0.87,
+                delay=0.68,
+                step=k,
             )
         )
         ly = 244 if solid else 277
         parts.extend(
-            (line(562, ly, 615, ly, color, 3.5, dash), txt(629, ly + 7, key, size=20))
+            (
+                line(562, ly, 615, ly, color, 3.5, dash, step=k),
+                txt(629, ly + 7, key, size=20, step=k),
+            )
         )
     parts.extend(labels)
     return svg(
@@ -261,8 +268,9 @@ def contributions(d, risk):
                     ["Covariance only", "Joint protection"][i],
                     size=24,
                     weight=600,
+                    step=i + 1,
                 ),
-                txt(782, y - 15, legend, "end", SLATE, 22),
+                txt(782, y - 15, legend, "end", SLATE, 22, step=i + 1),
             )
         )
         offset = 39
@@ -276,7 +284,8 @@ def contributions(d, risk):
                         txt(offset + w / 2, y + 40, number, "middle", "white", 25, 700),
                     ],
                     "wipe",
-                    i * 0.42 + j * 0.29,
+                    j * 0.22,
+                    step=i + 1,
                 )
             )
             offset += w
@@ -321,7 +330,7 @@ def execution(d):
         )
     ):
         y = 58 + i * 69
-        parts.append(txt(278, y + 7, key, "end", size=23))
+        parts.append(txt(278, y + 7, key, "end", size=23, step=1 + i // 2))
         parts.append(
             group(
                 [
@@ -329,7 +338,8 @@ def execution(d):
                     dot(x(value), y, BLUE),
                     txt(x(value) - 14, y + 7, f"{value:.3f}", "end", BLUE, 22, 700),
                 ],
-                delay=0.22 * i,
+                delay=0.22 * (i % 2),
+                step=1 + i // 2,
             )
         )
     return svg(

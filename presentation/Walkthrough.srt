@@ -1,0 +1,700 @@
+1
+00:00:00,220 --> 00:00:05,300
+Suppose a portfolio breaks its risk limit.
+
+2
+00:00:05,300 --> 00:00:10,210
+Should we cut every position in half,
+or choose a different mix of stocks?
+
+3
+00:00:10,620 --> 00:00:12,890
+Start with the gray bar.
+
+4
+00:00:12,890 --> 00:00:16,620
+Ten percent is a limit
+on forecast volatility.
+
+5
+00:00:16,620 --> 00:00:18,890
+What happened after the trades?
+
+6
+00:00:19,300 --> 00:00:24,310
+The basic portfolio realized fourteen
+point four seven percent volatility.
+
+7
+00:00:24,310 --> 00:00:26,610
+That’s well above the forecast limit.
+
+8
+00:00:27,020 --> 00:00:29,790
+Protecting both estimates
+brought volatility down
+
+9
+00:00:29,790 --> 00:00:33,290
+to nine point zero three percent.
+
+10
+00:00:33,290 --> 00:00:35,890
+Which adjustment did most of the work?
+
+11
+00:00:36,300 --> 00:00:39,770
+Each point represents two stock weights.
+
+12
+00:00:39,770 --> 00:00:45,090
+The blue ellipse contains all the
+choices that fit our risk budget, tau.
+
+13
+00:00:45,500 --> 00:00:50,940
+Every portfolio on the purple line
+has the same expected return.
+
+14
+00:00:50,940 --> 00:00:54,930
+Move that line out until it
+just touches the ellipse.
+
+15
+00:00:55,340 --> 00:01:00,550
+At that point, the return gradient
+is parallel to the risk gradient.
+
+16
+00:01:00,550 --> 00:01:05,650
+Multiply by the inverse covariance
+matrix to get the optimal direction.
+
+17
+00:01:06,060 --> 00:01:10,330
+Now stretch the blue ray until
+it reaches the boundary.
+
+18
+00:01:10,330 --> 00:01:14,730
+The risk budget determines
+how much to invest.
+
+19
+00:01:15,140 --> 00:01:17,500
+Consider a long position.
+
+20
+00:01:17,500 --> 00:01:19,560
+A negative forecast error hurts us most,
+
+21
+00:01:19,560 --> 00:01:23,890
+so we move left to the lower bound.
+
+22
+00:01:24,300 --> 00:01:28,290
+For a short position the sign flips.
+
+23
+00:01:28,290 --> 00:01:32,210
+The higher the stock return,
+the more the short loses.
+
+24
+00:01:32,620 --> 00:01:36,650
+The box allows both errors at once.
+
+25
+00:01:36,650 --> 00:01:39,555
+At the upper left corner,
+the penalty is the
+
+26
+00:01:39,555 --> 00:01:44,210
+sum of the error bounds times
+the absolute positions.
+
+27
+00:01:44,620 --> 00:01:49,540
+Can one covariance shock make
+every term as bad as possible?
+
+28
+00:01:49,540 --> 00:01:54,410
+Start by giving each stock’s
+volatility the sign of its weight.
+
+29
+00:01:54,820 --> 00:01:57,450
+Turn the column into a row.
+
+30
+00:01:57,450 --> 00:02:00,660
+The inner product with our weights
+
+31
+00:02:00,660 --> 00:02:03,370
+now adds up volatility
+times absolute exposure.
+
+32
+00:02:03,780 --> 00:02:07,080
+Multiply the column by the row.
+
+33
+00:02:07,080 --> 00:02:09,620
+The diagonal entries are positive,
+
+34
+00:02:09,620 --> 00:02:12,890
+and the cross terms are
+negative for this pair.
+
+35
+00:02:13,300 --> 00:02:15,580
+Multiply this matrix by eta.
+
+36
+00:02:15,580 --> 00:02:18,120
+The shock meets the entrywise bounds
+
+37
+00:02:18,120 --> 00:02:21,930
+and adds exactly the
+worst possible variance.
+
+38
+00:02:22,340 --> 00:02:25,490
+Picture the risk budget
+as a right triangle.
+
+39
+00:02:25,490 --> 00:02:30,290
+The horizontal side measures nominal
+volatility, here eight percent.
+
+40
+00:02:30,700 --> 00:02:33,980
+The vertical side comes
+from the covariance shock.
+
+41
+00:02:33,980 --> 00:02:38,050
+Its contribution to variance
+is six percent squared.
+
+42
+00:02:38,460 --> 00:02:43,030
+Add the two squares and
+take the square root.
+
+43
+00:02:43,030 --> 00:02:45,630
+Eight squared plus six
+squared gives one hundred,
+
+44
+00:02:45,630 --> 00:02:49,210
+so stressed volatility is ten percent.
+
+45
+00:02:49,620 --> 00:02:53,480
+The original portfolio
+holds sixty percent in
+
+46
+00:02:53,480 --> 00:02:56,400
+stock A and forty percent in stock B.
+
+47
+00:02:56,400 --> 00:02:59,130
+Its stressed risk is twenty percent.
+
+48
+00:02:59,540 --> 00:03:03,160
+Divide the ten percent
+budget by twenty percent.
+
+49
+00:03:03,160 --> 00:03:08,210
+Risk scales with the weights,
+so the multiplier is one half.
+
+50
+00:03:08,620 --> 00:03:15,250
+We end up with thirty percent in
+A, twenty in B, and fifty in cash.
+
+51
+00:03:15,250 --> 00:03:19,530
+Reoptimization can change the
+ratio between the stocks.
+
+52
+00:03:19,940 --> 00:03:22,415
+Our simulation covers seventy-four stocks.
+
+53
+00:03:22,415 --> 00:03:24,685
+At each trading close,
+
+54
+00:03:24,685 --> 00:03:28,290
+we estimate covariance using prices
+available through that close.
+
+55
+00:03:28,700 --> 00:03:33,580
+Now look to the right of the trading date.
+
+56
+00:03:33,580 --> 00:03:37,690
+We use the next five returns
+to construct a noisy forecast.
+
+57
+00:03:38,100 --> 00:03:41,980
+Within a seed, every rule
+sees the same noise.
+
+58
+00:03:41,980 --> 00:03:44,810
+The future returns and full-sample
+
+59
+00:03:44,810 --> 00:03:47,610
+variance make this a
+controlled simulation.
+
+60
+00:03:48,020 --> 00:03:53,300
+We checked eight portfolio rules
+against six reported statistics each.
+
+61
+00:03:53,300 --> 00:03:57,090
+A check mark means agreement at
+the paper’s printed precision.
+
+62
+00:03:57,500 --> 00:04:00,550
+For joint protection,
+only turnover differs.
+
+63
+00:04:00,550 --> 00:04:03,850
+Across the whole table,
+nine estimates differ.
+
+64
+00:04:04,260 --> 00:04:06,440
+Look at the turnover-limited row.
+
+65
+00:04:06,440 --> 00:04:10,400
+Maximum drawdown was twenty-four
+point four five percent,
+
+66
+00:04:10,400 --> 00:04:13,410
+against twenty-five percent in the paper.
+
+67
+00:04:13,820 --> 00:04:18,430
+We can isolate each adjustment
+by switching it on separately.
+
+68
+00:04:18,430 --> 00:04:22,490
+Start in the upper left
+with both protections off.
+
+69
+00:04:22,900 --> 00:04:24,730
+Move down the first column.
+
+70
+00:04:24,730 --> 00:04:29,140
+The mean penalty alone lowers
+realized volatility slightly,
+
+71
+00:04:29,140 --> 00:04:31,610
+to thirteen point nine four percent.
+
+72
+00:04:32,020 --> 00:04:34,450
+Now read across the first row.
+
+73
+00:04:34,450 --> 00:04:36,920
+Covariance protection
+alone takes volatility
+
+74
+00:04:36,920 --> 00:04:39,770
+to eight point seven seven percent.
+
+75
+00:04:40,180 --> 00:04:45,300
+With both adjustments on, volatility
+is just over nine percent.
+
+76
+00:04:45,300 --> 00:04:48,130
+Let’s compare the two rows directly.
+
+77
+00:04:48,540 --> 00:04:50,560
+Follow the solid blue line.
+
+78
+00:04:50,560 --> 00:04:54,300
+Without a mean penalty,
+covariance protection cuts
+
+79
+00:04:54,300 --> 00:04:57,730
+realized volatility by five
+point seven percentage points.
+
+80
+00:04:58,140 --> 00:05:03,220
+On the dashed line, the decline
+is four point nine points.
+
+81
+00:05:03,220 --> 00:05:07,650
+The two lines cross because the
+mean penalty changes direction.
+
+82
+00:05:08,060 --> 00:05:10,410
+Subtract the two reductions.
+
+83
+00:05:10,410 --> 00:05:14,840
+The interaction is about eight
+tenths of a percentage point,
+
+84
+00:05:14,840 --> 00:05:18,410
+and it stays positive
+across all ten seeds.
+
+85
+00:05:18,820 --> 00:05:22,020
+The dashed line shows
+proportional scaling.
+
+86
+00:05:22,020 --> 00:05:25,460
+Volatility was only five point
+nine five percent, yet by May
+
+87
+00:05:25,460 --> 00:05:31,290
+twenty twelve the portfolio had
+lost nearly half its peak value.
+
+88
+00:05:31,700 --> 00:05:34,120
+Now follow the solid blue line.
+
+89
+00:05:34,120 --> 00:05:38,100
+With covariance protection,
+the portfolio reached its
+
+90
+00:05:38,100 --> 00:05:41,330
+worst loss earlier, in
+January two thousand eight.
+
+91
+00:05:41,740 --> 00:05:45,405
+That’s a difference of
+twenty-three point zero
+
+92
+00:05:45,405 --> 00:05:49,125
+two percentage points between
+the two maximum drawdowns.
+
+93
+00:05:49,125 --> 00:05:51,610
+The trade-off was more
+frequent overshooting.
+
+94
+00:05:52,020 --> 00:05:54,910
+The blue portion is nominal variance.
+
+95
+00:05:54,910 --> 00:05:58,000
+The purple portion is
+the uncertainty charge,
+
+96
+00:05:58,000 --> 00:06:02,850
+which uses just over half the budget
+under covariance protection alone.
+
+97
+00:06:03,260 --> 00:06:04,580
+With joint protection,
+
+98
+00:06:04,580 --> 00:06:08,520
+the purple share falls to
+about forty-seven percent.
+
+99
+00:06:08,520 --> 00:06:11,570
+This leaves more room for nominal risk.
+
+100
+00:06:11,980 --> 00:06:17,380
+Across ten seeds, nominal risk rose in all
+
+101
+00:06:17,380 --> 00:06:21,130
+but one daily comparison, even though
+gross exposure fell every time.
+
+102
+00:06:21,540 --> 00:06:25,850
+Measure the distance below and
+above ten percent separately.
+
+103
+00:06:25,850 --> 00:06:31,010
+The blue and purple segments add
+up to the average absolute error.
+
+104
+00:06:31,420 --> 00:06:34,485
+Adding mean protection
+cuts average shortfall
+
+105
+00:06:34,485 --> 00:06:37,410
+by more than it increases
+average overshoot.
+
+106
+00:06:37,820 --> 00:06:40,995
+The joint rule ends up closer
+
+107
+00:06:40,995 --> 00:06:44,280
+to target in nearly seventy-eight
+percent of windows.
+
+108
+00:06:44,280 --> 00:06:47,530
+What if exceeding the target costs more?
+
+109
+00:06:47,940 --> 00:06:52,270
+Let lambda be the relative
+cost of overshooting.
+
+110
+00:06:52,270 --> 00:06:55,410
+The blue line starts at mean shortfall
+
+111
+00:06:55,410 --> 00:06:58,250
+and rises at the rate of mean overshoot.
+
+112
+00:06:58,660 --> 00:07:02,420
+Joint protection starts
+lower but rises faster.
+
+113
+00:07:02,420 --> 00:07:06,810
+Its smaller shortfall helps when
+the two errors cost the same.
+
+114
+00:07:07,220 --> 00:07:13,110
+At the crossing, the shortfall saved
+exactly offsets the extra overshoot.
+
+115
+00:07:13,110 --> 00:07:17,970
+Divide the saving by the increase
+to get about one point eight three.
+
+116
+00:07:18,380 --> 00:07:22,605
+At twice the cost, covariance
+protection alone wins by less
+
+117
+00:07:22,605 --> 00:07:27,810
+than two hundredths of a
+percentage point for this seed.
+
+118
+00:07:28,220 --> 00:07:31,720
+Does that choice hold for other forecasts?
+
+119
+00:07:31,720 --> 00:07:36,480
+Each bar marks the break-even
+cost for one noise seed.
+
+120
+00:07:36,480 --> 00:07:38,930
+The dashed line is twice the cost.
+
+121
+00:07:39,340 --> 00:07:42,680
+The ten seeds share one market history.
+
+122
+00:07:42,680 --> 00:07:46,440
+With two hundred and
+fifty-two returns per window,
+
+123
+00:07:46,440 --> 00:07:48,450
+six bars clear the line.
+
+124
+00:07:48,860 --> 00:07:51,030
+Window length matters too.
+
+125
+00:07:51,030 --> 00:07:54,640
+With five hundred and
+four returns per window,
+
+126
+00:07:54,640 --> 00:07:59,210
+joint protection wins for all
+ten seeds at double cost.
+
+127
+00:07:59,620 --> 00:08:03,690
+For seed one, we also varied execution.
+
+128
+00:08:03,690 --> 00:08:05,915
+On dates with repeated prices and volumes,
+
+129
+00:08:05,915 --> 00:08:10,570
+we either traded or held
+the number of shares fixed.
+
+130
+00:08:10,980 --> 00:08:14,580
+The bottom pair uses
+uncentered second moments.
+
+131
+00:08:14,580 --> 00:08:17,930
+Holding shares brings the
+crossing close to two.
+
+132
+00:08:18,340 --> 00:08:23,580
+Covariance protection alone wins all
+four comparisons at double cost.
+
+133
+00:08:23,580 --> 00:08:28,610
+Its narrowest lead is less than three
+thousandths of a percentage point.
+
+134
+00:08:29,020 --> 00:08:31,630
+So what does ten percent mean?
+
+135
+00:08:31,630 --> 00:08:36,160
+If it is a ceiling,
+proportional scaling of the
+
+136
+00:08:36,160 --> 00:08:39,730
+basic portfolio avoided every rolling
+exceedance in this simulation.
+
+137
+00:08:40,140 --> 00:08:44,350
+If it is a target,
+reoptimization tracked it more
+
+138
+00:08:44,350 --> 00:08:48,290
+closely and reduced maximum
+drawdown across all ten seeds.
+
+139
+00:08:48,700 --> 00:08:50,890
+The objective changes the choice.
+
+140
+00:08:50,890 --> 00:08:55,400
+Future information, survivor
+selection and omitted market impact
+
+141
+00:08:55,400 --> 00:08:58,690
+limit how far we can
+generalize these results.
+
+142
+00:08:59,100 --> 00:09:02,480
+One final detail explains the risk budget.
+
+143
+00:09:02,480 --> 00:09:06,005
+Suppose a portfolio maximizes
+net forecast return,
+
+144
+00:09:06,005 --> 00:09:09,650
+earns a positive value, and
+leaves some risk unused.
+
+145
+00:09:10,060 --> 00:09:14,640
+Scale every stock weight by the
+budget divided by current risk.
+
+146
+00:09:14,640 --> 00:09:19,570
+The multiplier exceeds one, and
+unrestricted cash absorbs the change.
+
+147
+00:09:19,980 --> 00:09:26,910
+We now meet the risk limit exactly
+and earn a higher objective value.
+
+148
+00:09:26,910 --> 00:09:31,210
+That contradicts optimality, so a
+positive optimum uses the full budget.
+
+149
+00:09:31,680 --> 00:09:36,340
+The report gives all nine
+replication differences.
+
+150
+00:09:36,340 --> 00:09:39,850
+The linked code and data let
+you check each comparison.
+
+151
+00:09:39,850 --> 00:09:40,990
+Thank you.

@@ -81,4 +81,15 @@ uv run --frozen python scripts/build_site.py
 
 The build updates the full article (`article.html`), the English and Chinese interactive overviews (`overview.html` and `zh.html`) and `docs/site/figures/`. It then calls [build_deck.py](../scripts/build_deck.py) to generate the 20-slide presentation at `index.html`.
 
+To update the slides and lecture alone, run `uv run --frozen python scripts/build_deck.py`. The [timeline](../presentation/walkthrough.json) provides the incremental explanations, speaker notes, caption boundaries in milliseconds and links between the slides and the [video player](../video.html). The same command exports the [timed script](../presentation/Walkthrough.md) and both caption formats.
+
+To re-record the animations after a layout change, install Google Chrome and FFmpeg with ffprobe. Use a fresh output path.
+
+```bash
+mkdir -p runs
+uv run --frozen --with playwright python scripts/render_walkthrough.py runs/lecture.mp4
+```
+
+The renderer drives the presentation one step at a time and reuses the English Sound narration in the published MP4. If the spoken words change, update the timeline, rebuild the deck and supply a matching full recording with `--audio /path/to/narration.wav`. Review the new video before replacing the release.
+
 For a release, run `uv run --frozen python presentation/build_rehearsal.py` after rebuilding the slides. It exports vector previews to both rehearsal pages. To print the Chinese guide and bind it to the report and slides, use `uv run --frozen --with playwright python scripts/build_collection.py` with Google Chrome and Kaiti SC installed. The two standalone English PDFs and the website can be read without those tools.

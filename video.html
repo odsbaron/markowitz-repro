@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video lecture · Robust Portfolio Optimization</title>
+<link rel="icon" href="docs/site/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="docs/site/video.css">
+<script type="application/json" id="offline-captions">"WEBVTT\n\n00:00:00.220 --\u003e 00:00:05.300\nSuppose a portfolio breaks its risk limit.\n\n00:00:05.300 --\u003e 00:00:10.210\nShould we cut every position in half,\nor choose a different mix of stocks?\n\n00:00:10.620 --\u003e 00:00:12.890\nStart with the gray bar.\n\n00:00:12.890 --\u003e 00:00:16.620\nTen percent is a limit\non forecast volatility.\n\n00:00:16.620 --\u003e 00:00:18.890\nWhat happened after the trades?\n\n00:00:19.300 --\u003e 00:00:24.310\nThe basic portfolio realized fourteen\npoint four seven percent volatility.\n\n00:00:24.310 --\u003e 00:00:26.610\nThat\u2019s well above the forecast limit.\n\n00:00:27.020 --\u003e 00:00:29.790\nProtecting both estimates\nbrought volatility down\n\n00:00:29.790 --\u003e 00:00:33.290\nto nine point zero three percent.\n\n00:00:33.290 --\u003e 00:00:35.890\nWhich adjustment did most of the work?\n\n00:00:36.300 --\u003e 00:00:39.770\nEach point represents two stock weights.\n\n00:00:39.770 --\u003e 00:00:45.090\nThe blue ellipse contains all the\nchoices that fit our risk budget, tau.\n\n00:00:45.500 --\u003e 00:00:50.940\nEvery portfolio on the purple line\nhas the same expected return.\n\n00:00:50.940 --\u003e 00:00:54.930\nMove that line out until it\njust touches the ellipse.\n\n00:00:55.340 --\u003e 00:01:00.550\nAt that point, the return gradient\nis parallel to the risk gradient.\n\n00:01:00.550 --\u003e 00:01:05.650\nMultiply by the inverse covariance\nmatrix to get the optimal direction.\n\n00:01:06.060 --\u003e 00:01:10.330\nNow stretch the blue ray until\nit reaches the boundary.\n\n00:01:10.330 --\u003e 00:01:14.730\nThe risk budget determines\nhow much to invest.\n\n00:01:15.140 --\u003e 00:01:17.500\nConsider a long position.\n\n00:01:17.500 --\u003e 00:01:19.560\nA negative forecast error hurts us most,\n\n00:01:19.560 --\u003e 00:01:23.890\nso we move left to the lower bound.\n\n00:01:24.300 --\u003e 00:01:28.290\nFor a short position the sign flips.\n\n00:01:28.290 --\u003e 00:01:32.210\nThe higher the stock return,\nthe more the short loses.\n\n00:01:32.620 --\u003e 00:01:36.650\nThe box allows both errors at once.\n\n00:01:36.650 --\u003e 00:01:39.555\nAt the upper left corner,\nthe penalty is the\n\n00:01:39.555 --\u003e 00:01:44.210\nsum of the error bounds times\nthe absolute positions.\n\n00:01:44.620 --\u003e 00:01:49.540\nCan one covariance shock make\nevery term as bad as possible?\n\n00:01:49.540 --\u003e 00:01:54.410\nStart by giving each stock\u2019s\nvolatility the sign of its weight.\n\n00:01:54.820 --\u003e 00:01:57.450\nTurn the column into a row.\n\n00:01:57.450 --\u003e 00:02:00.660\nThe inner product with our weights\n\n00:02:00.660 --\u003e 00:02:03.370\nnow adds up volatility\ntimes absolute exposure.\n\n00:02:03.780 --\u003e 00:02:07.080\nMultiply the column by the row.\n\n00:02:07.080 --\u003e 00:02:09.620\nThe diagonal entries are positive,\n\n00:02:09.620 --\u003e 00:02:12.890\nand the cross terms are\nnegative for this pair.\n\n00:02:13.300 --\u003e 00:02:15.580\nMultiply this matrix by eta.\n\n00:02:15.580 --\u003e 00:02:18.120\nThe shock meets the entrywise bounds\n\n00:02:18.120 --\u003e 00:02:21.930\nand adds exactly the\nworst possible variance.\n\n00:02:22.340 --\u003e 00:02:25.490\nPicture the risk budget\nas a right triangle.\n\n00:02:25.490 --\u003e 00:02:30.290\nThe horizontal side measures nominal\nvolatility, here eight percent.\n\n00:02:30.700 --\u003e 00:02:33.980\nThe vertical side comes\nfrom the covariance shock.\n\n00:02:33.980 --\u003e 00:02:38.050\nIts contribution to variance\nis six percent squared.\n\n00:02:38.460 --\u003e 00:02:43.030\nAdd the two squares and\ntake the square root.\n\n00:02:43.030 --\u003e 00:02:45.630\nEight squared plus six\nsquared gives one hundred,\n\n00:02:45.630 --\u003e 00:02:49.210\nso stressed volatility is ten percent.\n\n00:02:49.620 --\u003e 00:02:53.480\nThe original portfolio\nholds sixty percent in\n\n00:02:53.480 --\u003e 00:02:56.400\nstock A and forty percent in stock B.\n\n00:02:56.400 --\u003e 00:02:59.130\nIts stressed risk is twenty percent.\n\n00:02:59.540 --\u003e 00:03:03.160\nDivide the ten percent\nbudget by twenty percent.\n\n00:03:03.160 --\u003e 00:03:08.210\nRisk scales with the weights,\nso the multiplier is one half.\n\n00:03:08.620 --\u003e 00:03:15.250\nWe end up with thirty percent in\nA, twenty in B, and fifty in cash.\n\n00:03:15.250 --\u003e 00:03:19.530\nReoptimization can change the\nratio between the stocks.\n\n00:03:19.940 --\u003e 00:03:22.415\nOur simulation covers seventy-four stocks.\n\n00:03:22.415 --\u003e 00:03:24.685\nAt each trading close,\n\n00:03:24.685 --\u003e 00:03:28.290\nwe estimate covariance using prices\navailable through that close.\n\n00:03:28.700 --\u003e 00:03:33.580\nNow look to the right of the trading date.\n\n00:03:33.580 --\u003e 00:03:37.690\nWe use the next five returns\nto construct a noisy forecast.\n\n00:03:38.100 --\u003e 00:03:41.980\nWithin a seed, every rule\nsees the same noise.\n\n00:03:41.980 --\u003e 00:03:44.810\nThe future returns and full-sample\n\n00:03:44.810 --\u003e 00:03:47.610\nvariance make this a\ncontrolled simulation.\n\n00:03:48.020 --\u003e 00:03:53.300\nWe checked eight portfolio rules\nagainst six reported statistics each.\n\n00:03:53.300 --\u003e 00:03:57.090\nA check mark means agreement at\nthe paper\u2019s printed precision.\n\n00:03:57.500 --\u003e 00:04:00.550\nFor joint protection,\nonly turnover differs.\n\n00:04:00.550 --\u003e 00:04:03.850\nAcross the whole table,\nnine estimates differ.\n\n00:04:04.260 --\u003e 00:04:06.440\nLook at the turnover-limited row.\n\n00:04:06.440 --\u003e 00:04:10.400\nMaximum drawdown was twenty-four\npoint four five percent,\n\n00:04:10.400 --\u003e 00:04:13.410\nagainst twenty-five percent in the paper.\n\n00:04:13.820 --\u003e 00:04:18.430\nWe can isolate each adjustment\nby switching it on separately.\n\n00:04:18.430 --\u003e 00:04:22.490\nStart in the upper left\nwith both protections off.\n\n00:04:22.900 --\u003e 00:04:24.730\nMove down the first column.\n\n00:04:24.730 --\u003e 00:04:29.140\nThe mean penalty alone lowers\nrealized volatility slightly,\n\n00:04:29.140 --\u003e 00:04:31.610\nto thirteen point nine four percent.\n\n00:04:32.020 --\u003e 00:04:34.450\nNow read across the first row.\n\n00:04:34.450 --\u003e 00:04:36.920\nCovariance protection\nalone takes volatility\n\n00:04:36.920 --\u003e 00:04:39.770\nto eight point seven seven percent.\n\n00:04:40.180 --\u003e 00:04:45.300\nWith both adjustments on, volatility\nis just over nine percent.\n\n00:04:45.300 --\u003e 00:04:48.130\nLet\u2019s compare the two rows directly.\n\n00:04:48.540 --\u003e 00:04:50.560\nFollow the solid blue line.\n\n00:04:50.560 --\u003e 00:04:54.300\nWithout a mean penalty,\ncovariance protection cuts\n\n00:04:54.300 --\u003e 00:04:57.730\nrealized volatility by five\npoint seven percentage points.\n\n00:04:58.140 --\u003e 00:05:03.220\nOn the dashed line, the decline\nis four point nine points.\n\n00:05:03.220 --\u003e 00:05:07.650\nThe two lines cross because the\nmean penalty changes direction.\n\n00:05:08.060 --\u003e 00:05:10.410\nSubtract the two reductions.\n\n00:05:10.410 --\u003e 00:05:14.840\nThe interaction is about eight\ntenths of a percentage point,\n\n00:05:14.840 --\u003e 00:05:18.410\nand it stays positive\nacross all ten seeds.\n\n00:05:18.820 --\u003e 00:05:22.020\nThe dashed line shows\nproportional scaling.\n\n00:05:22.020 --\u003e 00:05:25.460\nVolatility was only five point\nnine five percent, yet by May\n\n00:05:25.460 --\u003e 00:05:31.290\ntwenty twelve the portfolio had\nlost nearly half its peak value.\n\n00:05:31.700 --\u003e 00:05:34.120\nNow follow the solid blue line.\n\n00:05:34.120 --\u003e 00:05:38.100\nWith covariance protection,\nthe portfolio reached its\n\n00:05:38.100 --\u003e 00:05:41.330\nworst loss earlier, in\nJanuary two thousand eight.\n\n00:05:41.740 --\u003e 00:05:45.405\nThat\u2019s a difference of\ntwenty-three point zero\n\n00:05:45.405 --\u003e 00:05:49.125\ntwo percentage points between\nthe two maximum drawdowns.\n\n00:05:49.125 --\u003e 00:05:51.610\nThe trade-off was more\nfrequent overshooting.\n\n00:05:52.020 --\u003e 00:05:54.910\nThe blue portion is nominal variance.\n\n00:05:54.910 --\u003e 00:05:58.000\nThe purple portion is\nthe uncertainty charge,\n\n00:05:58.000 --\u003e 00:06:02.850\nwhich uses just over half the budget\nunder covariance protection alone.\n\n00:06:03.260 --\u003e 00:06:04.580\nWith joint protection,\n\n00:06:04.580 --\u003e 00:06:08.520\nthe purple share falls to\nabout forty-seven percent.\n\n00:06:08.520 --\u003e 00:06:11.570\nThis leaves more room for nominal risk.\n\n00:06:11.980 --\u003e 00:06:17.380\nAcross ten seeds, nominal risk rose in all\n\n00:06:17.380 --\u003e 00:06:21.130\nbut one daily comparison, even though\ngross exposure fell every time.\n\n00:06:21.540 --\u003e 00:06:25.850\nMeasure the distance below and\nabove ten percent separately.\n\n00:06:25.850 --\u003e 00:06:31.010\nThe blue and purple segments add\nup to the average absolute error.\n\n00:06:31.420 --\u003e 00:06:34.485\nAdding mean protection\ncuts average shortfall\n\n00:06:34.485 --\u003e 00:06:37.410\nby more than it increases\naverage overshoot.\n\n00:06:37.820 --\u003e 00:06:40.995\nThe joint rule ends up closer\n\n00:06:40.995 --\u003e 00:06:44.280\nto target in nearly seventy-eight\npercent of windows.\n\n00:06:44.280 --\u003e 00:06:47.530\nWhat if exceeding the target costs more?\n\n00:06:47.940 --\u003e 00:06:52.270\nLet lambda be the relative\ncost of overshooting.\n\n00:06:52.270 --\u003e 00:06:55.410\nThe blue line starts at mean shortfall\n\n00:06:55.410 --\u003e 00:06:58.250\nand rises at the rate of mean overshoot.\n\n00:06:58.660 --\u003e 00:07:02.420\nJoint protection starts\nlower but rises faster.\n\n00:07:02.420 --\u003e 00:07:06.810\nIts smaller shortfall helps when\nthe two errors cost the same.\n\n00:07:07.220 --\u003e 00:07:13.110\nAt the crossing, the shortfall saved\nexactly offsets the extra overshoot.\n\n00:07:13.110 --\u003e 00:07:17.970\nDivide the saving by the increase\nto get about one point eight three.\n\n00:07:18.380 --\u003e 00:07:22.605\nAt twice the cost, covariance\nprotection alone wins by less\n\n00:07:22.605 --\u003e 00:07:27.810\nthan two hundredths of a\npercentage point for this seed.\n\n00:07:28.220 --\u003e 00:07:31.720\nDoes that choice hold for other forecasts?\n\n00:07:31.720 --\u003e 00:07:36.480\nEach bar marks the break-even\ncost for one noise seed.\n\n00:07:36.480 --\u003e 00:07:38.930\nThe dashed line is twice the cost.\n\n00:07:39.340 --\u003e 00:07:42.680\nThe ten seeds share one market history.\n\n00:07:42.680 --\u003e 00:07:46.440\nWith two hundred and\nfifty-two returns per window,\n\n00:07:46.440 --\u003e 00:07:48.450\nsix bars clear the line.\n\n00:07:48.860 --\u003e 00:07:51.030\nWindow length matters too.\n\n00:07:51.030 --\u003e 00:07:54.640\nWith five hundred and\nfour returns per window,\n\n00:07:54.640 --\u003e 00:07:59.210\njoint protection wins for all\nten seeds at double cost.\n\n00:07:59.620 --\u003e 00:08:03.690\nFor seed one, we also varied execution.\n\n00:08:03.690 --\u003e 00:08:05.915\nOn dates with repeated prices and volumes,\n\n00:08:05.915 --\u003e 00:08:10.570\nwe either traded or held\nthe number of shares fixed.\n\n00:08:10.980 --\u003e 00:08:14.580\nThe bottom pair uses\nuncentered second moments.\n\n00:08:14.580 --\u003e 00:08:17.930\nHolding shares brings the\ncrossing close to two.\n\n00:08:18.340 --\u003e 00:08:23.580\nCovariance protection alone wins all\nfour comparisons at double cost.\n\n00:08:23.580 --\u003e 00:08:28.610\nIts narrowest lead is less than three\nthousandths of a percentage point.\n\n00:08:29.020 --\u003e 00:08:31.630\nSo what does ten percent mean?\n\n00:08:31.630 --\u003e 00:08:36.160\nIf it is a ceiling,\nproportional scaling of the\n\n00:08:36.160 --\u003e 00:08:39.730\nbasic portfolio avoided every rolling\nexceedance in this simulation.\n\n00:08:40.140 --\u003e 00:08:44.350\nIf it is a target,\nreoptimization tracked it more\n\n00:08:44.350 --\u003e 00:08:48.290\nclosely and reduced maximum\ndrawdown across all ten seeds.\n\n00:08:48.700 --\u003e 00:08:50.890\nThe objective changes the choice.\n\n00:08:50.890 --\u003e 00:08:55.400\nFuture information, survivor\nselection and omitted market impact\n\n00:08:55.400 --\u003e 00:08:58.690\nlimit how far we can\ngeneralize these results.\n\n00:08:59.100 --\u003e 00:09:02.480\nOne final detail explains the risk budget.\n\n00:09:02.480 --\u003e 00:09:06.005\nSuppose a portfolio maximizes\nnet forecast return,\n\n00:09:06.005 --\u003e 00:09:09.650\nearns a positive value, and\nleaves some risk unused.\n\n00:09:10.060 --\u003e 00:09:14.640\nScale every stock weight by the\nbudget divided by current risk.\n\n00:09:14.640 --\u003e 00:09:19.570\nThe multiplier exceeds one, and\nunrestricted cash absorbs the change.\n\n00:09:19.980 --\u003e 00:09:26.910\nWe now meet the risk limit exactly\nand earn a higher objective value.\n\n00:09:26.910 --\u003e 00:09:31.210\nThat contradicts optimality, so a\npositive optimum uses the full budget.\n\n00:09:31.680 --\u003e 00:09:36.340\nThe report gives all nine\nreplication differences.\n\n00:09:36.340 --\u003e 00:09:39.850\nThe linked code and data let\nyou check each comparison.\n\n00:09:39.850 --\u003e 00:09:40.990\nThank you.\n"</script>
+<script defer src="docs/site/video.js"></script>
+</head>
+<body>
+<header>
+  <a href="index.html" class="brand"><img src="docs/site/mark.svg" alt=""> Markowitz</a>
+  <nav><a href="index.html">Slides</a><a href="article.html">Paper</a><a href="overview.html">Study</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>Robust Portfolio Optimization</h1>
+    <p>09:43 · English narration by Sound · English captions</p>
+  </div>
+  <div class="room">
+    <div class="screen">
+      <video controls playsinline preload="metadata" poster="presentation/Walkthrough.jpg" aria-label="Robust Portfolio Optimization lecture">
+        <source src="presentation/Walkthrough.mp4" type="video/mp4">
+        <track kind="captions" data-src="presentation/Walkthrough.vtt" srclang="en" label="English" default>
+        <a href="presentation/Walkthrough.mp4">Download the lecture</a>
+      </video>
+      <div class="resources">
+        <a href="presentation/Walkthrough.mp4" download>Download video ↓</a>
+        <a href="presentation/Walkthrough.md" download>Script ↓</a>
+        <a href="presentation/Walkthrough.srt" download>Subtitles ↓</a>
+      </div>
+    </div>
+    <aside>
+      <h2>Chapters</h2>
+      <ol aria-label="Jump to a slide">
+        <li><a href="?t=0.0" data-slide="1"><time>00:00</time><span>Robust Portfolio Optimization</span></a></li>
+        <li><a href="?t=10.4" data-slide="2"><time>00:10</time><span>What does a 10% risk limit buy?</span></a></li>
+        <li><a href="?t=36.08" data-slide="3"><time>00:36</time><span>Where the return line meets the risk limit</span></a></li>
+        <li><a href="?t=74.92" data-slide="4"><time>01:14</time><span>Forecast errors pull in opposite directions</span></a></li>
+        <li><a href="?t=104.4" data-slide="5"><time>01:44</time><span>One shock reaches the variance bound</span></a></li>
+        <li><a href="?t=142.12" data-slide="6"><time>02:22</time><span>Two sources of risk share one budget</span></a></li>
+        <li><a href="?t=169.4" data-slide="7"><time>02:49</time><span>Scaling keeps stock proportions fixed</span></a></li>
+        <li><a href="?t=199.72" data-slide="8"><time>03:19</time><span>What does the forecast know?</span></a></li>
+        <li><a href="?t=227.8" data-slide="9"><time>03:47</time><span>39 of 48 estimates match the paper</span></a></li>
+        <li><a href="?t=253.6" data-slide="10"><time>04:13</time><span>Switch each protection on and off</span></a></li>
+        <li><a href="?t=288.32" data-slide="11"><time>04:48</time><span>How much does covariance protection change risk?</span></a></li>
+        <li><a href="?t=318.6" data-slide="12"><time>05:18</time><span>Which portfolio lost more from its peak?</span></a></li>
+        <li><a href="?t=351.8" data-slide="13"><time>05:51</time><span>How does the optimizer use the risk budget?</span></a></li>
+        <li><a href="?t=381.32" data-slide="14"><time>06:21</time><span>Can more overshoots mean better tracking?</span></a></li>
+        <li><a href="?t=407.72" data-slide="15"><time>06:47</time><span>When does the preferred rule change?</span></a></li>
+        <li><a href="?t=448.0" data-slide="16"><time>07:28</time><span>The threshold varies across forecasts</span></a></li>
+        <li><a href="?t=479.4" data-slide="17"><time>07:59</time><span>Execution can narrow the margin</span></a></li>
+        <li><a href="?t=508.8" data-slide="18"><time>08:28</time><span>Is 10% a ceiling or a target?</span></a></li>
+        <li><a href="?t=538.88" data-slide="19"><time>08:58</time><span>Why the risk limit binds</span></a></li>
+        <li><a href="?t=571.4" data-slide="20"><time>09:31</time><span>References and research materials</span></a></li>
+      </ol>
+    </aside>
+  </div>
+  <div class="transcript">
+    <div class="script-head"><h2>Lecture script</h2><a id="resume" href="index.html">Open current step →</a></div>
+    <section>
+      <h3>01 &ensp;Robust Portfolio Optimization</h3>
+      <div class="cue" data-start="0.0" data-slide="1">
+        <a href="?t=0.0" title="Play from 00:00">00:00</a>
+        <p>Suppose a portfolio breaks its risk limit. Should we cut every position in half, or choose a different mix of stocks?</p>
+        <a href="index.html#slide-1" aria-label="Open slide 1, step 1">Step 1 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>02 &ensp;What does a 10% risk limit buy?</h3>
+      <div class="cue" data-start="10.4" data-slide="2">
+        <a href="?t=10.4" title="Play from 00:10">00:10</a>
+        <p>Start with the gray bar. Ten percent is a limit on forecast volatility. What happened after the trades?</p>
+        <a href="index.html#slide-2" aria-label="Open slide 2, step 1">Step 1 ↗</a>
+      </div>
+      <div class="cue" data-start="19.08" data-slide="2">
+        <a href="?t=19.08" title="Play from 00:19">00:19</a>
+        <p>The basic portfolio realized fourteen point four seven percent volatility. That’s well above the forecast limit.</p>
+        <a href="index.html#slide-2-step-2" aria-label="Open slide 2, step 2">Step 2 ↗</a>
+      </div>
+      <div class="cue" data-start="26.8" data-slide="2">
+        <a href="?t=26.8" title="Play from 00:26">00:26</a>
+        <p>Protecting both estimates brought volatility down to nine point zero three percent. Which adjustment did most of the work?</p>
+        <a href="index.html#slide-2-step-3" aria-label="Open slide 2, step 3">Step 3 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>03 &ensp;Where the return line meets the risk limit</h3>
+      <div class="cue" data-start="36.08" data-slide="3">
+        <a href="?t=36.08" title="Play from 00:36">00:36</a>
+        <p>Each point represents two stock weights. The blue ellipse contains all the choices that fit our risk budget, tau.</p>
+        <a href="index.html#slide-3" aria-label="Open slide 3, step 1">Step 1 ↗</a>
+      </div>
+      <div class="cue" data-start="45.28" data-slide="3">
+        <a href="?t=45.28" title="Play from 00:45">00:45</a>
+        <p>Every portfolio on the purple line has the same expected return. Move that line out until it just touches the ellipse.</p>
+        <a href="index.html#slide-3-step-2" aria-label="Open slide 3, step 2">Step 2 ↗</a>
+      </div>
+      <div class="cue" data-start="55.12" data-slide="3">
+        <a href="?t=55.12" title="Play from 00:55">00:55</a>
+        <p>At that point, the return gradient is parallel to the risk gradient. Multiply by the inverse covariance matrix to get the optimal direction.</p>
+        <a href="index.html#slide-3-step-3" aria-label="Open slide 3, step 3">Step 3 ↗</a>
+      </div>
+      <div class="cue" data-start="65.84" data-slide="3">
+        <a href="?t=65.84" title="Play from 01:05">01:05</a>
+        <p>Now stretch the blue ray until it reaches the boundary. The risk budget determines how much to invest.</p>
+        <a href="index.html#slide-3-step-4" aria-label="Open slide 3, step 4">Step 4 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>04 &ensp;Forecast errors pull in opposite directions</h3>
+      <div class="cue" data-start="74.92" data-slide="4">
+        <a href="?t=74.92" title="Play from 01:14">01:14</a>
+        <p>Consider a long position. A negative forecast error hurts us most, so we move left to the lower bound.</p>
+        <a href="index.html#slide-4" aria-label="Open slide 4, step 1">Step 1 ↗</a>
+      </div>
+      <div class="cue" data-start="84.08" data-slide="4">
+        <a href="?t=84.08" title="Play from 01:24">01:24</a>
+        <p>For a short position the sign flips. The higher the stock return, the more the short loses.</p>
+        <a href="index.html#slide-4-step-2" aria-label="Open slide 4, step 2">Step 2 ↗</a>
+      </div>
+      <div class="cue" data-start="92.4" data-slide="4">
+        <a href="?t=92.4" title="Play from 01:32">01:32</a>
+        <p>The box allows both errors at once. At the upper left corner, the penalty is the sum of the error bounds times the absolute positions.</p>
+        <a href="index.html#slide-4-step-3" aria-label="Open slide 4, step 3">Step 3 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>05 &ensp;One shock reaches the variance bound</h3>
+      <div class="cue" data-start="104.4" data-slide="5">
+        <a href="?t=104.4" title="Play from 01:44">01:44</a>
+        <p>Can one covariance shock make every term as bad as possible? Start by giving each stock’s volatility the sign of its weight.</p>
+        <a href="index.html#slide-5" aria-label="Open slide 5, step 1">Step 1 ↗</a>
+      </div>
+      <div class="cue" data-start="114.6" data-slide="5">
+        <a href="?t=114.6" title="Play from 01:54">01:54</a>
+        <p>Turn the column into a row. The inner product with our weights now adds up volatility times absolute exposure.</p>
+        <a href="index.html#slide-5-step-2" aria-label="Open slide 5, step 2">Step 2 ↗</a>
+      </div>
+      <div class="cue" data-start="123.56" data-slide="5">
+        <a href="?t=123.56" title="Play from 02:03">02:03</a>
+        <p>Multiply the column by the row. The diagonal entries are positive, and the cross terms are negative for this pair.</p>
+        <a href="index.html#slide-5-step-3" aria-label="Open slide 5, step 3">Step 3 ↗</a>
+      </div>
+      <div class="cue" data-start="133.08" data-slide="5">
+        <a href="?t=133.08" title="Play from 02:13">02:13</a>
+        <p>Multiply this matrix by eta. The shock meets the entrywise bounds and adds exactly the worst possible variance.</p>
+        <a href="index.html#slide-5-step-4" aria-label="Open slide 5, step 4">Step 4 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>06 &ensp;Two sources of risk share one budget</h3>
+      <div class="cue" data-start="142.12" data-slide="6">
+        <a href="?t=142.12" title="Play from 02:22">02:22</a>
+        <p>Picture the risk budget as a right triangle. The horizontal side measures nominal volatility, here eight percent.</p>
+        <a href="index.html#slide-6" aria-label="Open slide 6, step 1">Step 1 ↗</a>
+      </div>
+      <div class="cue" data-start="150.48" data-slide="6">
+        <a href="?t=150.48" title="Play from 02:30">02:30</a>
+        <p>The vertical side comes from the covariance shock. Its contribution to variance is six percent squared.</p>
+        <a href="index.html#slide-6-step-2" aria-label="Open slide 6, step 2">Step 2 ↗</a>
+      </div>
+      <div class="cue" data-start="158.24" data-slide="6">
+        <a href="?t=158.24" title="Play from 02:38">02:38</a>
+        <p>Add the two squares and take the square root. Eight squared plus six squared gives one hundred, so stressed volatility is ten percent.</p>
+        <a href="index.html#slide-6-step-3" aria-label="Open slide 6, step 3">Step 3 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>07 &ensp;Scaling keeps stock proportions fixed</h3>
+      <div class="cue" data-start="169.4" data-slide="7">
+        <a href="?t=169.4" title="Play from 02:49">02:49</a>
+        <p>The original portfolio holds sixty percent in stock A and forty percent in stock B. Its stressed risk is twenty percent.</p>
+        <a href="index.html#slide-7" aria-label="Open slide 7, step 1">Step 1 ↗</a>
+      </div>
+      <div class="cue" data-start="179.32" data-slide="7">
+        <a href="?t=179.32" title="Play from 02:59">02:59</a>
+        <p>Divide the ten percent budget by twenty percent. Risk scales with the weights, so the multiplier is one half.</p>
+        <a href="index.html#slide-7-step-2" aria-label="Open slide 7, step 2">Step 2 ↗</a>
+      </div>
+      <div class="cue" data-start="188.4" data-slide="7">
+        <a href="?t=188.4" title="Play from 03:08">03:08</a>
+        <p>We end up with thirty percent in A, twenty in B, and fifty in cash. Reoptimization can change the ratio between the stocks.</p>
+        <a href="index.html#slide-7-step-3" aria-label="Open slide 7, step 3">Step 3 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>08 &ensp;What does the forecast know?</h3>
+      <div class="cue" data-start="199.72" data-slide="8">
+        <a href="?t=199.72" title="Play from 03:19">03:19</a>
+        <p>Our simulation covers seventy-four stocks. At each trading close, we estimate covariance using prices available through that close.</p>
+        <a href="index.html#slide-8" aria-label="Open slide 8, step 1">Step 1 ↗</a>
+      </div>
+      <div class="cue" data-start="208.48" data-slide="8">
+        <a href="?t=208.48" title="Play from 03:28">03:28</a>
+        <p>Now look to the right of the trading date. We use the next five returns to construct a noisy forecast.</p>
+        <a href="index.html#slide-8-step-2" aria-label="Open slide 8, step 2">Step 2 ↗</a>
+      </div>
+      <div class="cue" data-start="217.88" data-slide="8">
+        <a href="?t=217.88" title="Play from 03:37">03:37</a>
+        <p>Within a seed, every rule sees the same noise. The future returns and full-sample variance make this a controlled simulation.</p>
+        <a href="index.html#slide-8-step-3" aria-label="Open slide 8, step 3">Step 3 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>09 &ensp;39 of 48 estimates match the paper</h3>
+      <div class="cue" data-start="227.8" data-slide="9">
+        <a href="?t=227.8" title="Play from 03:47">03:47</a>
+        <p>We checked eight portfolio rules against six reported statistics each. A check mark means agreement at the paper’s printed precision.</p>
+        <a href="index.html#slide-9" aria-label="Open slide 9, step 1">Step 1 ↗</a>
+      </div>
+      <div class="cue" data-start="237.28" data-slide="9">
+        <a href="?t=237.28" title="Play from 03:57">03:57</a>
+        <p>For joint protection, only turnover differs. Across the whole table, nine estimates differ.</p>
+        <a href="index.html#slide-9-step-2" aria-label="Open slide 9, step 2">Step 2 ↗</a>
+      </div>
+      <div class="cue" data-start="244.04" data-slide="9">
+        <a href="?t=244.04" title="Play from 04:04">04:04</a>
+        <p>Look at the turnover-limited row. Maximum drawdown was twenty-four point four five percent, against twenty-five percent in the paper.</p>
+        <a href="index.html#slide-9-step-3" aria-label="Open slide 9, step 3">Step 3 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>10 &ensp;Switch each protection on and off</h3>
+      <div class="cue" data-start="253.6" data-slide="10">
+        <a href="?t=253.6" title="Play from 04:13">04:13</a>
+        <p>We can isolate each adjustment by switching it on separately. Start in the upper left with both protections off.</p>
+        <a href="index.html#slide-10" aria-label="Open slide 10, step 1">Step 1 ↗</a>
+      </div>
+      <div class="cue" data-start="262.68" data-slide="10">
+        <a href="?t=262.68" title="Play from 04:22">04:22</a>
+        <p>Move down the first column. The mean penalty alone lowers realized volatility slightly, to thirteen point nine four percent.</p>
+        <a href="index.html#slide-10-step-2" aria-label="Open slide 10, step 2">Step 2 ↗</a>
+      </div>
+      <div class="cue" data-start="271.8" data-slide="10">
+        <a href="?t=271.8" title="Play from 04:31">04:31</a>
+        <p>Now read across the first row. Covariance protection alone takes volatility to eight point seven seven percent.</p>
+        <a href="index.html#slide-10-step-3" aria-label="Open slide 10, step 3">Step 3 ↗</a>
+      </div>
+      <div class="cue" data-start="279.96" data-slide="10">
+        <a href="?t=279.96" title="Play from 04:39">04:39</a>
+        <p>With both adjustments on, volatility is just over nine percent. Let’s compare the two rows directly.</p>
+        <a href="index.html#slide-10-step-4" aria-label="Open slide 10, step 4">Step 4 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>11 &ensp;How much does covariance protection change risk?</h3>
+      <div class="cue" data-start="288.32" data-slide="11">
+        <a href="?t=288.32" title="Play from 04:48">04:48</a>
+        <p>Follow the solid blue line. Without a mean penalty, covariance protection cuts realized volatility by five point seven percentage points.</p>
+        <a href="index.html#slide-11" aria-label="Open slide 11, step 1">Step 1 ↗</a>
+      </div>
+      <div class="cue" data-start="297.92" data-slide="11">
+        <a href="?t=297.92" title="Play from 04:57">04:57</a>
+        <p>On the dashed line, the decline is four point nine points. The two lines cross because the mean penalty changes direction.</p>
+        <a href="index.html#slide-11-step-2" aria-label="Open slide 11, step 2">Step 2 ↗</a>
+      </div>
+      <div class="cue" data-start="307.84" data-slide="11">
+        <a href="?t=307.84" title="Play from 05:07">05:07</a>
+        <p>Subtract the two reductions. The interaction is about eight tenths of a percentage point, and it stays positive across all ten seeds.</p>
+        <a href="index.html#slide-11-step-3" aria-label="Open slide 11, step 3">Step 3 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>12 &ensp;Which portfolio lost more from its peak?</h3>
+      <div class="cue" data-start="318.6" data-slide="12">
+        <a href="?t=318.6" title="Play from 05:18">05:18</a>
+        <p>The dashed line shows proportional scaling. Volatility was only five point nine five percent, yet by May twenty twelve the portfolio had lost nearly half its peak value.</p>
+        <a href="index.html#slide-12" aria-label="Open slide 12, step 1">Step 1 ↗</a>
+      </div>
+      <div class="cue" data-start="331.48" data-slide="12">
+        <a href="?t=331.48" title="Play from 05:31">05:31</a>
+        <p>Now follow the solid blue line. With covariance protection, the portfolio reached its worst loss earlier, in January two thousand eight.</p>
+        <a href="index.html#slide-12-step-2" aria-label="Open slide 12, step 2">Step 2 ↗</a>
+      </div>
+      <div class="cue" data-start="341.52" data-slide="12">
+        <a href="?t=341.52" title="Play from 05:41">05:41</a>
+        <p>That’s a difference of twenty-three point zero two percentage points between the two maximum drawdowns. The trade-off was more frequent overshooting.</p>
+        <a href="index.html#slide-12-step-3" aria-label="Open slide 12, step 3">Step 3 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>13 &ensp;How does the optimizer use the risk budget?</h3>
+      <div class="cue" data-start="351.8" data-slide="13">
+        <a href="?t=351.8" title="Play from 05:51">05:51</a>
+        <p>The blue portion is nominal variance. The purple portion is the uncertainty charge, which uses just over half the budget under covariance protection alone.</p>
+        <a href="index.html#slide-13" aria-label="Open slide 13, step 1">Step 1 ↗</a>
+      </div>
+      <div class="cue" data-start="363.04" data-slide="13">
+        <a href="?t=363.04" title="Play from 06:03">06:03</a>
+        <p>With joint protection, the purple share falls to about forty-seven percent. This leaves more room for nominal risk.</p>
+        <a href="index.html#slide-13-step-2" aria-label="Open slide 13, step 2">Step 2 ↗</a>
+      </div>
+      <div class="cue" data-start="371.76" data-slide="13">
+        <a href="?t=371.76" title="Play from 06:11">06:11</a>
+        <p>Across ten seeds, nominal risk rose in all but one daily comparison, even though gross exposure fell every time.</p>
+        <a href="index.html#slide-13-step-3" aria-label="Open slide 13, step 3">Step 3 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>14 &ensp;Can more overshoots mean better tracking?</h3>
+      <div class="cue" data-start="381.32" data-slide="14">
+        <a href="?t=381.32" title="Play from 06:21">06:21</a>
+        <p>Measure the distance below and above ten percent separately. The blue and purple segments add up to the average absolute error.</p>
+        <a href="index.html#slide-14" aria-label="Open slide 14, step 1">Step 1 ↗</a>
+      </div>
+      <div class="cue" data-start="391.2" data-slide="14">
+        <a href="?t=391.2" title="Play from 06:31">06:31</a>
+        <p>Adding mean protection cuts average shortfall by more than it increases average overshoot.</p>
+        <a href="index.html#slide-14-step-2" aria-label="Open slide 14, step 2">Step 2 ↗</a>
+      </div>
+      <div class="cue" data-start="397.6" data-slide="14">
+        <a href="?t=397.6" title="Play from 06:37">06:37</a>
+        <p>The joint rule ends up closer to target in nearly seventy-eight percent of windows. What if exceeding the target costs more?</p>
+        <a href="index.html#slide-14-step-3" aria-label="Open slide 14, step 3">Step 3 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>15 &ensp;When does the preferred rule change?</h3>
+      <div class="cue" data-start="407.72" data-slide="15">
+        <a href="?t=407.72" title="Play from 06:47">06:47</a>
+        <p>Let lambda be the relative cost of overshooting. The blue line starts at mean shortfall and rises at the rate of mean overshoot.</p>
+        <a href="index.html#slide-15" aria-label="Open slide 15, step 1">Step 1 ↗</a>
+      </div>
+      <div class="cue" data-start="418.44" data-slide="15">
+        <a href="?t=418.44" title="Play from 06:58">06:58</a>
+        <p>Joint protection starts lower but rises faster. Its smaller shortfall helps when the two errors cost the same.</p>
+        <a href="index.html#slide-15-step-2" aria-label="Open slide 15, step 2">Step 2 ↗</a>
+      </div>
+      <div class="cue" data-start="427.0" data-slide="15">
+        <a href="?t=427.0" title="Play from 07:07">07:07</a>
+        <p>At the crossing, the shortfall saved exactly offsets the extra overshoot. Divide the saving by the increase to get about one point eight three.</p>
+        <a href="index.html#slide-15-step-3" aria-label="Open slide 15, step 3">Step 3 ↗</a>
+      </div>
+      <div class="cue" data-start="438.16" data-slide="15">
+        <a href="?t=438.16" title="Play from 07:18">07:18</a>
+        <p>At twice the cost, covariance protection alone wins by less than two hundredths of a percentage point for this seed.</p>
+        <a href="index.html#slide-15-step-4" aria-label="Open slide 15, step 4">Step 4 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>16 &ensp;The threshold varies across forecasts</h3>
+      <div class="cue" data-start="448.0" data-slide="16">
+        <a href="?t=448.0" title="Play from 07:28">07:28</a>
+        <p>Does that choice hold for other forecasts? Each bar marks the break-even cost for one noise seed. The dashed line is twice the cost.</p>
+        <a href="index.html#slide-16" aria-label="Open slide 16, step 1">Step 1 ↗</a>
+      </div>
+      <div class="cue" data-start="459.12" data-slide="16">
+        <a href="?t=459.12" title="Play from 07:39">07:39</a>
+        <p>The ten seeds share one market history. With two hundred and fifty-two returns per window, six bars clear the line.</p>
+        <a href="index.html#slide-16-step-2" aria-label="Open slide 16, step 2">Step 2 ↗</a>
+      </div>
+      <div class="cue" data-start="468.64" data-slide="16">
+        <a href="?t=468.64" title="Play from 07:48">07:48</a>
+        <p>Window length matters too. With five hundred and four returns per window, joint protection wins for all ten seeds at double cost.</p>
+        <a href="index.html#slide-16-step-3" aria-label="Open slide 16, step 3">Step 3 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>17 &ensp;Execution can narrow the margin</h3>
+      <div class="cue" data-start="479.4" data-slide="17">
+        <a href="?t=479.4" title="Play from 07:59">07:59</a>
+        <p>For seed one, we also varied execution. On dates with repeated prices and volumes, we either traded or held the number of shares fixed.</p>
+        <a href="index.html#slide-17" aria-label="Open slide 17, step 1">Step 1 ↗</a>
+      </div>
+      <div class="cue" data-start="490.76" data-slide="17">
+        <a href="?t=490.76" title="Play from 08:10">08:10</a>
+        <p>The bottom pair uses uncentered second moments. Holding shares brings the crossing close to two.</p>
+        <a href="index.html#slide-17-step-2" aria-label="Open slide 17, step 2">Step 2 ↗</a>
+      </div>
+      <div class="cue" data-start="498.12" data-slide="17">
+        <a href="?t=498.12" title="Play from 08:18">08:18</a>
+        <p>Covariance protection alone wins all four comparisons at double cost. Its narrowest lead is less than three thousandths of a percentage point.</p>
+        <a href="index.html#slide-17-step-3" aria-label="Open slide 17, step 3">Step 3 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>18 &ensp;Is 10% a ceiling or a target?</h3>
+      <div class="cue" data-start="508.8" data-slide="18">
+        <a href="?t=508.8" title="Play from 08:28">08:28</a>
+        <p>So what does ten percent mean? If it is a ceiling, proportional scaling of the basic portfolio avoided every rolling exceedance in this simulation.</p>
+        <a href="index.html#slide-18" aria-label="Open slide 18, step 1">Step 1 ↗</a>
+      </div>
+      <div class="cue" data-start="519.92" data-slide="18">
+        <a href="?t=519.92" title="Play from 08:39">08:39</a>
+        <p>If it is a target, reoptimization tracked it more closely and reduced maximum drawdown across all ten seeds.</p>
+        <a href="index.html#slide-18-step-2" aria-label="Open slide 18, step 2">Step 2 ↗</a>
+      </div>
+      <div class="cue" data-start="528.48" data-slide="18">
+        <a href="?t=528.48" title="Play from 08:48">08:48</a>
+        <p>The objective changes the choice. Future information, survivor selection and omitted market impact limit how far we can generalize these results.</p>
+        <a href="index.html#slide-18-step-3" aria-label="Open slide 18, step 3">Step 3 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>19 &ensp;Why the risk limit binds</h3>
+      <div class="cue" data-start="538.88" data-slide="19">
+        <a href="?t=538.88" title="Play from 08:58">08:58</a>
+        <p>One final detail explains the risk budget. Suppose a portfolio maximizes net forecast return, earns a positive value, and leaves some risk unused.</p>
+        <a href="index.html#slide-19" aria-label="Open slide 19, step 1">Step 1 ↗</a>
+      </div>
+      <div class="cue" data-start="549.84" data-slide="19">
+        <a href="?t=549.84" title="Play from 09:09">09:09</a>
+        <p>Scale every stock weight by the budget divided by current risk. The multiplier exceeds one, and unrestricted cash absorbs the change.</p>
+        <a href="index.html#slide-19-step-2" aria-label="Open slide 19, step 2">Step 2 ↗</a>
+      </div>
+      <div class="cue" data-start="559.76" data-slide="19">
+        <a href="?t=559.76" title="Play from 09:19">09:19</a>
+        <p>We now meet the risk limit exactly and earn a higher objective value. That contradicts optimality, so a positive optimum uses the full budget.</p>
+        <a href="index.html#slide-19-step-3" aria-label="Open slide 19, step 3">Step 3 ↗</a>
+      </div>
+    </section>
+    <section>
+      <h3>20 &ensp;References and research materials</h3>
+      <div class="cue" data-start="571.4" data-slide="20">
+        <a href="?t=571.4" title="Play from 09:31">09:31</a>
+        <p>The report gives all nine replication differences. The linked code and data let you check each comparison. Thank you.</p>
+        <a href="index.html#slide-20" aria-label="Open slide 20, step 1">Step 1 ↗</a>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

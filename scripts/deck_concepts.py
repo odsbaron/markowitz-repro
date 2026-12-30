@@ -34,13 +34,14 @@ def _geometry():
   <text x="581" y="205">w₁</text><text x="280" y="32">w₂</text>
 </g>
 <text x="202" y="230" fill="{SLATE}">Feasible weights</text>
-<path class="mc-tangent" d="M400 17.5L792 311.5" stroke="{PLUM}" stroke-width="4"/>
-<path class="mc-trace" pathLength="1" d="M310 175L502 94" stroke="{BLUE}" stroke-width="5"/>
+<path data-from="2" class="mc-tangent" d="M400 17.5L792 311.5" stroke="{PLUM}" stroke-width="4"/>
+<text data-from="2" transform="translate(678 201) rotate(36.8699)" fill="{PLUM}">Equal return</text>
+<path data-from="4" class="mc-trace" pathLength="1" d="M310 175L502 94" stroke="{BLUE}" stroke-width="5"/>
 <circle cx="310" cy="175" r="5" fill="{INK}"/>
-<g class="mc-reveal" style="--mc-delay:1.13s" font-weight="600">
+<g data-from="3" class="mc-reveal" style="--mc-delay:1.13s" font-weight="600">
   <circle cx="502" cy="94" r="10" stroke="white" stroke-width="3" fill="{BLUE}"/>
   <text x="528" y="74" fill="{BLUE}" text-anchor="start">Optimal weights</text>
-  <text transform="translate(678 201) rotate(36.8699)" fill="{PLUM}">Equal return</text>
+
 </g>""",
         STYLE,
     )
@@ -53,7 +54,7 @@ def _errors():
         ("₂", 259, "Short stock 2", 776, PLUM),
     ]:
         gauges.append(f"""
-<g transform="translate(0 {y})">
+<g data-from="{1 if end == 476 else 2}" transform="translate(0 {y})">
   <text x="626" y="-38" font-weight="600" fill="{color}">{label}</text>
   <path d="M476 0H776 M476 -8V8 M626 -8V8 M776 -8V8" stroke="{RULE}" stroke-width="3"/>
   <path class="mc-trace" pathLength="1" d="M626 0H{end}" stroke="{color}" stroke-width="6"/>
@@ -72,9 +73,9 @@ def _errors():
 <g font-family="Georgia,serif" font-size="26" font-style="italic">
   <text x="386" y="186">δ₁</text><text x="224" y="39">δ₂</text>
 </g>
-<path class="mc-trace" pathLength="1" d="M200 178L58 71" stroke="{PLUM}" stroke-width="4"/>
+<path data-from="3" class="mc-trace" pathLength="1" d="M200 178L58 71" stroke="{PLUM}" stroke-width="4"/>
 <circle cx="200" cy="178" r="5"/>
-<g class="mc-reveal" style="--mc-delay:.84s" fill="{PLUM}">
+<g data-from="3" class="mc-reveal" style="--mc-delay:.84s" fill="{PLUM}">
   <circle cx="58" cy="71" r="10"/><text x="112" y="46" font-weight="600">Worst case</text>
 </g>"""
         + "".join(gauges),
@@ -87,7 +88,7 @@ def _outer_product():
         color = BLUE if i == j else PLUM
         term = ("s₁²" if i == 0 else "s₂²") if i == j else "−s₁s₂"
         cells.append(f"""
-<g class="mc-reveal" style="--mc-delay:{0.55 + 0.3 * (2 * i + j):.2f}s" fill="{color}">
+<g data-from="3" class="mc-reveal" style="--mc-delay:{0.55 + 0.3 * (2 * i + j):.2f}s" fill="{color}">
   <rect x="{533 + 130 * j}" y="{90 + 96 * i}" width="126" height="92" fill-opacity=".085"/>
   <text x="{596 + 130 * j}" y="{146 + 96 * i}">{term}</text>
 </g>""")
@@ -96,24 +97,24 @@ def _outer_product():
         f"""
 <g font-weight="600">
   <text x="104" y="51">Signed volatility</text>
-  <text x="351" y="51">Transpose</text>
-  <text x="660" y="51">Rank-one matrix</text>
+  <text data-from="2" x="351" y="51">Transpose</text>
+  <text data-from="3" x="660" y="51">Rank-one matrix</text>
 </g>
 <text x="15" y="144" text-anchor="start" fill="{SLATE}">Long</text>
 <text x="15" y="240" text-anchor="start" fill="{SLATE}">Short</text>
 <g font-family="Georgia,serif" font-size="33">
   <path d="M116 88H99V280H116 M172 88H189V280H172" stroke="{INK}" stroke-width="3" fill="none"/>
   <text x="144" y="146" fill="{BLUE}">+s₁</text><text x="144" y="242" fill="{PLUM}">−s₂</text>
-  <text x="223" y="195">×</text>
-  <g class="mc-reveal" style="--mc-delay:.1s">
+  <text data-from="2" x="223" y="195">×</text>
+  <g data-from="2" class="mc-reveal" style="--mc-delay:.1s">
     <path d="M276 138H259V230H276 M427 138H444V230H427" stroke="{INK}" stroke-width="3" fill="none"/>
     <text x="308" y="195" fill="{BLUE}">+s₁</text><text x="395" y="195" fill="{PLUM}">−s₂</text>
   </g>
-  <text x="480" y="195">=</text>
-  <path d="M537 79H520V289H537 M785 79H802V289H785" stroke="{INK}" stroke-width="3" fill="none"/>
+  <text data-from="3" x="480" y="195">=</text>
+  <path data-from="3" d="M537 79H520V289H537 M785 79H802V289H785" stroke="{INK}" stroke-width="3" fill="none"/>
 {"".join(cells)}
   <g font-style="italic" font-size="27" fill="{SLATE}">
-    <text x="144" y="330">v</text><text x="351" y="330">vᵀ</text><text x="661" y="330">vvᵀ</text>
+    <text x="144" y="330">v</text><text data-from="2" x="351" y="330">vᵀ</text><text data-from="3" x="661" y="330">vvᵀ</text>
   </g>
 </g>""",
     )
@@ -124,17 +125,17 @@ def _triangle():
     return _svg(
         "Eight percent nominal risk and six percent uncertainty combine to ten percent stressed risk.",
         f"""
-<path class="mc-reveal" style="--mc-delay:1.2s" d="M166 284H502V32Z" fill="{BLUE}" fill-opacity=".055"/>
-<path d="M474 284V256H502" stroke="{RULE}" stroke-width="3" fill="none"/>
+<path data-from="3" class="mc-reveal" style="--mc-delay:1.2s" d="M166 284H502V32Z" fill="{BLUE}" fill-opacity=".055"/>
+<path data-from="2" d="M474 284V256H502" stroke="{RULE}" stroke-width="3" fill="none"/>
 <g stroke-width="5" stroke-linecap="round" style="--mc-time:.6s">
   <path class="mc-trace" pathLength="1" d="M166 284H502" stroke="{BLUE}"/>
-  <path class="mc-trace" pathLength="1" style="--mc-delay:.44s" d="M502 284V32" stroke="{PLUM}"/>
-  <path class="mc-trace" pathLength="1" style="--mc-delay:.96s" d="M166 284L502 32" stroke="{INK}"/>
+  <path data-from="2" class="mc-trace" pathLength="1" style="--mc-delay:.44s" d="M502 284V32" stroke="{PLUM}"/>
+  <path data-from="3" class="mc-trace" pathLength="1" style="--mc-delay:.96s" d="M166 284L502 32" stroke="{INK}"/>
 </g>
 <g font-weight="600" font-size="25">
   <text x="334" y="327" fill="{BLUE}">8% nominal risk</text>
-  <text x="526" y="167" text-anchor="start" fill="{PLUM}">6% uncertainty term</text>
-  <text transform="translate(318 137) rotate(-36.8699)" class="mc-reveal" style="--mc-delay:1.14s">10% stressed risk</text>
+  <text data-from="2" x="526" y="167" text-anchor="start" fill="{PLUM}">6% uncertainty term</text>
+  <text data-from="3" transform="translate(318 137) rotate(-36.8699)" class="mc-reveal" style="--mc-delay:1.14s">10% stressed risk</text>
 </g>""",
     )
 
@@ -146,20 +147,20 @@ def _scale():
 <g font-weight="600">
   <text x="404" y="42" fill="{SLATE}">Portfolio weights</text>
   <text x="753" y="42" fill="{SLATE}">Risk</text>
-  <text x="60" y="114">Original</text><text x="60" y="264">Scaled</text>
+  <text x="60" y="114">Original</text><text data-from="2" x="60" y="264">Scaled</text>
   <text x="753" y="114">20%</text>
 </g>
 <rect x="124" y="67" width="336" height="78" fill="{BLUE}"/>
 <rect x="460" y="67" width="224" height="78" fill="{PLUM}"/>
 <text x="292" y="114" fill="white" font-weight="600">A 60%</text>
 <text x="572" y="114" fill="white" font-weight="600">B 40%</text>
-<path d="M124 145V217 M460 145L292 217 M684 145L404 217" stroke="{RULE}" stroke-width="2" stroke-dasharray="6 5"/>
-<rect x="404" y="217" width="280" height="78" fill="{RULE}" fill-opacity=".5"/>
-<g class="mc-scale">
+<path data-from="2" d="M124 145V217 M460 145L292 217 M684 145L404 217" stroke="{RULE}" stroke-width="2" stroke-dasharray="6 5"/>
+<rect data-from="3" x="404" y="217" width="280" height="78" fill="{RULE}" fill-opacity=".5"/>
+<g data-from="2" class="mc-scale">
   <rect x="124" y="217" width="168" height="78" fill="{BLUE}"/>
   <rect x="292" y="217" width="112" height="78" fill="{PLUM}"/>
 </g>
-<g class="mc-reveal" style="--mc-delay:1s" font-weight="600">
+<g data-from="3" class="mc-reveal" style="--mc-delay:1s" font-weight="600">
   <text x="208" y="264" fill="white">A 30%</text><text x="348" y="264" fill="white">B 20%</text>
   <text x="544" y="264">Cash 50%</text><text x="753" y="264">10%</text>
 </g>""",
@@ -171,7 +172,7 @@ def _timeline():
     for j in range(1, 6):
         points.append(f"""
 <circle cx="{410 - 74 * j}" cy="172" r="7" fill="{BLUE}"/>
-<g class="mc-reveal" style="--mc-delay:{0.26 * j:.2f}s" fill="{PLUM}">
+<g data-from="2" class="mc-reveal" style="--mc-delay:{0.26 * j:.2f}s" fill="{PLUM}">
   <circle cx="{410 + 74 * j}" cy="172" r="8"/>
   <text x="{410 + 74 * j}" y="223" font-family="Georgia,serif">t + {j}</text>
 </g>""")
@@ -180,19 +181,19 @@ def _timeline():
         f"""
 <path d="M40 172H410" stroke="{BLUE}" stroke-width="4"/>
 <path d="M410 172H780" stroke="{RULE}" stroke-width="2"/>
-<path class="mc-trace" style="--mc-time:1.5s" pathLength="1" d="M410 172H780" stroke="{PLUM}" stroke-width="4"/>
+<path data-from="2" class="mc-trace" style="--mc-time:1.5s" pathLength="1" d="M410 172H780" stroke="{PLUM}" stroke-width="4"/>
 <path d="M410 62V305" stroke="{INK}" stroke-width="2"/>
 <circle cx="410" cy="172" r="10"/>
 <g font-weight="600">
   <text x="410" y="42">Trade at close</text>
   <text x="207" y="113" fill="{BLUE}">Covariance estimate</text>
-  <text x="614" y="113" fill="{PLUM}">Synthetic forecast</text>
+  <text data-from="2" x="614" y="113" fill="{PLUM}">Synthetic forecast</text>
 </g>
 <text x="389" y="222" font-family="Georgia,serif" font-style="italic" font-size="28">t</text>
 {"".join(points)}
 <g fill="{SLATE}">
   <text x="207" y="285">125-row half-life</text>
-  <text class="mc-reveal" style="--mc-delay:1.35s" x="614" y="285">Five future returns</text>
+  <text data-from="2" class="mc-reveal" style="--mc-delay:1.35s" x="614" y="285">Five future returns</text>
 </g>""",
     )
 

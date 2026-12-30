@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video lecture · Robust Portfolio Optimization</title>
+<link rel="icon" href="docs/site/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="docs/site/video.css">
+<script type="application/json" id="offline-captions">{{vtt|tojson}}</script>
+<script defer src="docs/site/video.js"></script>
+</head>
+<body>
+<header>
+  <a href="index.html" class="brand"><img src="docs/site/mark.svg" alt=""> Markowitz</a>
+  <nav><a href="index.html">Slides</a><a href="article.html">Paper</a><a href="overview.html">Study</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>Robust Portfolio Optimization</h1>
+    <p>{{duration}} · English narration by Sound · English captions</p>
+  </div>
+  <div class="room">
+    <div class="screen">
+      <video controls playsinline preload="metadata" poster="presentation/Walkthrough.jpg" aria-label="Robust Portfolio Optimization lecture">
+        <source src="presentation/Walkthrough.mp4" type="video/mp4">
+        <track kind="captions" data-src="presentation/Walkthrough.vtt" srclang="en" label="English" default>
+        <a href="presentation/Walkthrough.mp4">Download the lecture</a>
+      </video>
+      <div class="resources">
+        <a href="presentation/Walkthrough.mp4" download>Download video ↓</a>
+        <a href="presentation/Walkthrough.md" download>Script ↓</a>
+        <a href="presentation/Walkthrough.srt" download>Subtitles ↓</a>
+      </div>
+    </div>
+    <aside>
+      <h2>Chapters</h2>
+      <ol aria-label="Jump to a slide">
+      {% for c in chapters %}
+        <li><a href="?t={{c.start}}" data-slide="{{c.slide}}"><time>{{c.time}}</time><span>{{c.title}}</span></a></li>
+      {% endfor %}
+      </ol>
+    </aside>
+  </div>
+  <div class="transcript">
+    <div class="script-head"><h2>Lecture script</h2><a id="resume" href="index.html">Open current step →</a></div>
+    {% for slide in chapters %}
+    <section>
+      <h3>{{"%02d"|format(slide.slide)}} &ensp;{{slide.title}}</h3>
+      {% for c in cues if c.slide == slide.slide %}
+      <div class="cue" data-start="{{c.start}}" data-slide="{{c.slide}}">
+        <a href="?t={{c.start}}" title="Play from {{c.time}}">{{c.time}}</a>
+        <p>{{c.say}}</p>
+        <a href="index.html{{c.link}}" aria-label="Open slide {{c.slide}}, step {{c.step}}">Step {{c.step}} ↗</a>
+      </div>
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+</main>
+</body>
+</html>

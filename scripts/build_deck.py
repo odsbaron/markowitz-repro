@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 import deck_figures as plots
+import deck_video
 from deck_concepts import diagram
 from deck_data import METRICS, data
 from deck_loss import loss, seeds
@@ -28,6 +29,10 @@ def main():
     notes[15]["text"] = notes[15]["text"].replace(
         "using windows of 252 returns", "starting with windows of 252 returns"
     )
+    walkthrough = json.loads((PRESENTATION / "walkthrough.json").read_text())
+    steps = walkthrough["slides"]
+    if len(steps) != 20 or any(not page for page in steps):
+        raise ValueError("Every slide needs a narration cue")
     d = data()
     figures = {
         1: plots.bowl(),
@@ -51,6 +56,9 @@ def main():
     html = env.get_template("deck.html.j2").render(
         roster=roster,
         notes=notes,
+        steps=steps,
+        speech=[[cue["say"] for cue in page] for page in steps],
+        times=[[cue["at_ms"] / 1000 for cue in page] for page in steps],
         fig=figures,
         d=d,
         metrics=METRICS,
@@ -59,6 +67,7 @@ def main():
     )
     if re.findall(r'<section id="slide-(\d+)"', html) != [str(i) for i in range(1, 21)]:
         raise ValueError("Expected slides 1 through 20 in order")
+    deck_video.publish(env, PRESENTATION, html, walkthrough)
     (ROOT / "index.html").write_text(html.strip() + "\n")
 
 

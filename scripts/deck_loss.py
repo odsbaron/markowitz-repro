@@ -57,8 +57,8 @@ def loss(d):
     parts += [
         f'<path d="M336 19h42" stroke="{BLUE}" stroke-width="4"/>',
         f'<text x="389" y="26" text-anchor="start" fill="{BLUE}">Covariance only</text>',
-        f'<path d="M590 19h42" stroke="{PLUM}" stroke-width="4" stroke-dasharray="10 6"/>',
-        f'<text x="643" y="26" text-anchor="start" fill="{PLUM}">Joint protection</text>',
+        f'<path data-from="2" d="M590 19h42" stroke="{PLUM}" stroke-width="4" stroke-dasharray="10 6"/>',
+        f'<text data-from="2" x="643" y="26" text-anchor="start" fill="{PLUM}">Joint protection</text>',
     ]
     for tick in (1.5, 2.0, 2.5, 3.0):
         parts.append(_grid(origin - tick * dy, tick))
@@ -76,10 +76,10 @@ def loss(d):
             f'stroke="{BLUE}" stroke-width="4" fill="none"/>'
         ),
         (
-            f'<g class="wipe" style="--delay:0.12s"><path d="M{LEFT} {y("both", 0):.3f}L{RIGHT} {y("both", 4):.3f}" '
+            f'<g data-from="2" class="wipe" style="--delay:0.12s"><path d="M{LEFT} {y("both", 0):.3f}L{RIGHT} {y("both", 4):.3f}" '
             f'stroke="{PLUM}" stroke-width="4" stroke-dasharray="12 7" fill="none"/></g>'
         ),
-        '<g class="appear" style="--delay:0.65s">',
+        '<g data-from="4" class="appear" style="--delay:0.08s">',
         (
             f'<g id="loss-marker" transform="translate({LEFT + 2 * dx} 0)" '
             f'data-left="{LEFT}" data-dx="{dx}" data-origin="{origin}" data-dy="{dy}">'
@@ -88,7 +88,7 @@ def loss(d):
         f'<circle cy="{y("cov", 2):.3f}" r="7.5" stroke="{BLUE}" stroke-width="3" fill="white"/>',
         f'<circle cy="{y("both", 2):.3f}" r="4.5" stroke="white" stroke-width="1.5" fill="{PLUM}"/>',
         "</g></g>",
-        f'<g class="appear" style="--delay:0.5s" fill="{NAVY}">',
+        f'<g data-from="3" class="appear" style="--delay:0.08s" fill="{NAVY}">',
         f'<path d="M{cx:.3f} {cy:.3f}l-40 -54h-20" fill="none" stroke="{NAVY}" stroke-width="1.5"/>',
         f'<circle cx="{cx:.3f}" cy="{cy:.3f}" r="6" stroke="white" stroke-width="2"/>',
         (
@@ -133,7 +133,7 @@ def seeds(d):
         top = BASE - height
         label_y = min(top, BASE - 2 * dy) - 9
         parts.append(
-            f'<g data-seed="{seed}" fill="{color}">'
+            f'<g data-from="{1 if seed == 1 else 2}" data-seed="{seed}" fill="{color}">'
             f'<rect class="bar-y" style="--delay:{seed * 0.04:.2f}s" x="{x - 22:.2f}" '
             f'y="{top:.3f}" width="44" height="{height:.3f}"/>'
             f'<text class="appear" style="--delay:{0.35 + seed * 0.04:.2f}s" '

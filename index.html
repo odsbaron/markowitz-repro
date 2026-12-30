@@ -8,8 +8,8 @@
 <link rel="icon" href="docs/site/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="docs/site/deck.css">
 <script type="application/json" id="old-anchors">["top", "content", "abstract", "drawdown", "plot", "scaling", "replication", "gaps", "cost", "save-loss", "window", "seed", "lambda", "reset", "loss-figure", "outcome", "materials", "observations"]</script>
-<script defer src="docs/site/deck.js"></script>
 <script defer src="docs/site/deck-loss.js"></script>
+<script defer src="docs/site/deck.js"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -30,6 +30,7 @@
   <a href="#slide-1" class="brand"><img src="docs/site/mark.svg" alt="">Markowitz</a>
   <span class="course">Financial Optimization</span>
   <nav aria-label="Resources">
+    <a class="video" href="video.html" title="Watch the lecture from this step"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>Video</a>
     <a href="overview.html" title="Explore the interactive study"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg>Study</a>
     <a class="paper" href="article.html" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-paper"/></svg>Paper <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
     <button id="full" aria-label="Full screen" title="Full screen (F)" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-full"/></svg></button>
@@ -64,14 +65,24 @@
     <p>Forecast limit and realized annual volatility · Seed 1</p>
   </div>
   <div class="body">
-    <div class="visual"><svg viewBox="0 0 820 350" role="img" aria-label="10% annual forecast limit versus realized volatility for the basic and jointly protected portfolios." fill="#0b163b" font-size="21"><line x1="216.00" y1="48.00" x2="216.00" y2="294.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text x="216.00" y="327.00" text-anchor="middle" fill="#485570" font-size="22" font-weight="400">0%</text><line x1="386.00" y1="48.00" x2="386.00" y2="294.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text x="386.00" y="327.00" text-anchor="middle" fill="#485570" font-size="22" font-weight="400">5%</text><line x1="556.00" y1="48.00" x2="556.00" y2="294.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text x="556.00" y="327.00" text-anchor="middle" fill="#485570" font-size="22" font-weight="400">10%</text><line x1="726.00" y1="48.00" x2="726.00" y2="294.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text x="726.00" y="327.00" text-anchor="middle" fill="#485570" font-size="22" font-weight="400">15%</text><text x="195.00" y="88.00" text-anchor="end" fill="#0b163b" font-size="24" font-weight="400">Forecast limit</text><g class="bar-x" style="--delay:0.00s"><rect x="216.00" y="57.00" width="340.00" height="46" fill="#485570"/></g><g class="appear" style="--delay:0.52s"><text x="568.00" y="88.00" text-anchor="start" fill="#485570" font-size="24" font-weight="600">10.00%</text></g><text x="195.00" y="177.00" text-anchor="end" fill="#0b163b" font-size="24" font-weight="400">Basic portfolio</text><g class="bar-x" style="--delay:0.30s"><rect x="216.00" y="146.00" width="492.07" height="46" fill="#143dff"/></g><g class="appear" style="--delay:0.82s"><text x="720.07" y="177.00" text-anchor="start" fill="#143dff" font-size="24" font-weight="600">14.47%</text></g><text x="195.00" y="266.00" text-anchor="end" fill="#0b163b" font-size="24" font-weight="400">Joint protection</text><g class="bar-x" style="--delay:0.60s"><rect x="216.00" y="235.00" width="307.09" height="46" fill="#a32874"/></g><g class="appear" style="--delay:1.12s"><text x="568.00" y="266.00" text-anchor="start" fill="#a32874" font-size="24" font-weight="600">9.03%</text></g><line x1="556.00" y1="36.00" x2="556.00" y2="294.00" stroke="#0b163b" stroke-width="2" stroke-dasharray="6 5"/></svg></div>
-    <aside class="finding">  <strong class="stat">5.44 pp</strong><h3>lower realized volatility</h3><p>Can a proportional cut in every position achieve the same result?</p>
+    <div class="visual"><svg viewBox="0 0 820 350" role="img" aria-label="10% annual forecast limit versus realized volatility for the basic and jointly protected portfolios." fill="#0b163b" font-size="21"><line data-from="1" x1="216.00" y1="48.00" x2="216.00" y2="294.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text data-from="1" x="216.00" y="327.00" text-anchor="middle" fill="#485570" font-size="22" font-weight="400">0%</text><line data-from="1" x1="386.00" y1="48.00" x2="386.00" y2="294.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text data-from="1" x="386.00" y="327.00" text-anchor="middle" fill="#485570" font-size="22" font-weight="400">5%</text><line data-from="1" x1="556.00" y1="48.00" x2="556.00" y2="294.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text data-from="1" x="556.00" y="327.00" text-anchor="middle" fill="#485570" font-size="22" font-weight="400">10%</text><line data-from="1" x1="726.00" y1="48.00" x2="726.00" y2="294.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text data-from="1" x="726.00" y="327.00" text-anchor="middle" fill="#485570" font-size="22" font-weight="400">15%</text><text data-from="1" x="195.00" y="88.00" text-anchor="end" fill="#0b163b" font-size="24" font-weight="400">Forecast limit</text><g data-from="1" class="bar-x" style="--delay:0.00s"><rect x="216.00" y="57.00" width="340.00" height="46" fill="#485570"/></g><g data-from="1" class="appear" style="--delay:0.42s"><text data-from="1" x="568.00" y="88.00" text-anchor="start" fill="#485570" font-size="24" font-weight="600">10.00%</text></g><text data-from="2" x="195.00" y="177.00" text-anchor="end" fill="#0b163b" font-size="24" font-weight="400">Basic portfolio</text><g data-from="2" class="bar-x" style="--delay:0.00s"><rect x="216.00" y="146.00" width="492.07" height="46" fill="#143dff"/></g><g data-from="2" class="appear" style="--delay:0.42s"><text data-from="1" x="720.07" y="177.00" text-anchor="start" fill="#143dff" font-size="24" font-weight="600">14.47%</text></g><text data-from="3" x="195.00" y="266.00" text-anchor="end" fill="#0b163b" font-size="24" font-weight="400">Joint protection</text><g data-from="3" class="bar-x" style="--delay:0.00s"><rect x="216.00" y="235.00" width="307.09" height="46" fill="#a32874"/></g><g data-from="3" class="appear" style="--delay:0.42s"><text data-from="1" x="568.00" y="266.00" text-anchor="start" fill="#a32874" font-size="24" font-weight="600">9.03%</text></g><line data-from="1" x1="556.00" y1="36.00" x2="556.00" y2="294.00" stroke="#0b163b" stroke-width="2" stroke-dasharray="6 5"/></svg></div>
+    <aside class="finding">
+      <div class="cue" data-cue="1" id="slide-2-step-1">
+        <strong class="expression">10%</strong>
+        <h3>The forecast limit</h3><p>This limit applies when we choose the weights.</p>
+      </div>
+      <div class="cue" data-cue="2" id="slide-2-step-2">
+        <strong class="expression">14.47%</strong>
+        <h3>Basic Markowitz</h3><p>The model treats the estimated means and covariances as given.</p>
+      </div>
+      <div class="result" data-cue="3" id="slide-2-step-3">  <strong class="stat">5.44 pp</strong><h3>lower realized volatility</h3><p>Can a proportional cut in every position achieve the same result?</p>
 
-</aside>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#tab:four" target="_blank" rel="noopener">Table 3 · Four portfolio rules <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 <section id="slide-3" class="slide" aria-roledescription="slide" aria-labelledby="title-3">
@@ -97,27 +108,42 @@
   <text x="581" y="205">w₁</text><text x="280" y="32">w₂</text>
 </g>
 <text x="202" y="230" fill="#485570">Feasible weights</text>
-<path class="mc-tangent" d="M400 17.5L792 311.5" stroke="#a32874" stroke-width="4"/>
-<path class="mc-trace" pathLength="1" d="M310 175L502 94" stroke="#143dff" stroke-width="5"/>
+<path data-from="2" class="mc-tangent" d="M400 17.5L792 311.5" stroke="#a32874" stroke-width="4"/>
+<text data-from="2" transform="translate(678 201) rotate(36.8699)" fill="#a32874">Equal return</text>
+<path data-from="4" class="mc-trace" pathLength="1" d="M310 175L502 94" stroke="#143dff" stroke-width="5"/>
 <circle cx="310" cy="175" r="5" fill="#0b163b"/>
-<g class="mc-reveal" style="--mc-delay:1.13s" font-weight="600">
+<g data-from="3" class="mc-reveal" style="--mc-delay:1.13s" font-weight="600">
   <circle cx="502" cy="94" r="10" stroke="white" stroke-width="3" fill="#143dff"/>
   <text x="528" y="74" fill="#143dff" text-anchor="start">Optimal weights</text>
-  <text transform="translate(678 201) rotate(36.8699)" fill="#a32874">Equal return</text>
+
 </g></svg></div>
-    <aside class="finding">  <strong class="formula">Σ⁻¹μ</strong><h3>sets the direction</h3>
-  <p>The last point of contact gives the highest forecast return. The risk budget sets the scale.</p>
-</aside>
+    <aside class="finding">
+      <div class="cue" data-cue="1" id="slide-3-step-1">
+        <strong class="expression">wᵀΣw ≤ τ²</strong>
+        <h3>Feasible portfolios</h3><p>The covariance matrix Σ determines the shape of the ellipse. Cash takes the balance.</p>
+      </div>
+      <div class="cue" data-cue="2" id="slide-3-step-2">
+        <strong class="expression">μᵀw = c</strong>
+        <h3>Equal return</h3><p>Raise c until only one feasible portfolio remains on the line.</p>
+      </div>
+      <div class="cue" data-cue="3" id="slide-3-step-3">
+        <strong class="expression">μ = αΣw</strong>
+        <h3>Tangency</h3><p>The two gradients are parallel. The multiplier α is positive for a nonzero forecast.</p>
+      </div>
+      <div class="result" data-cue="4" id="slide-3-step-4">  <strong class="formula">Σ⁻¹μ</strong><h3>sets the direction</h3>
+  <p>From μ = αΣw, we get w = Σ⁻¹μ / α. Choose α so that wᵀΣw = τ².</p>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#eq:weights" target="_blank" rel="noopener">Theory · Equations 1–2 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 <section id="slide-4" class="slide" aria-roledescription="slide" aria-labelledby="title-4">
   <div class="heading">
     <h2 id="title-4">Forecast errors pull in opposite directions</h2>
-    <p>A long position loses when its return falls. A short loses when its return rises.</p>
+    <p>Two stocks · Each forecast error δᵢ can range from −ρᵢ to +ρᵢ.</p>
   </div>
   <div class="body">
     <div class="visual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" role="img" aria-label="The worst error is negative for the long and positive for the short." fill="#0b163b" text-anchor="middle" font-size="24" font-family="Helvetica Neue, Arial, sans-serif"><title>The worst error is negative for the long and positive for the short.</title><rect width="820" height="350" fill="white"/>
@@ -126,12 +152,12 @@
 <g font-family="Georgia,serif" font-size="26" font-style="italic">
   <text x="386" y="186">δ₁</text><text x="224" y="39">δ₂</text>
 </g>
-<path class="mc-trace" pathLength="1" d="M200 178L58 71" stroke="#a32874" stroke-width="4"/>
+<path data-from="3" class="mc-trace" pathLength="1" d="M200 178L58 71" stroke="#a32874" stroke-width="4"/>
 <circle cx="200" cy="178" r="5"/>
-<g class="mc-reveal" style="--mc-delay:.84s" fill="#a32874">
+<g data-from="3" class="mc-reveal" style="--mc-delay:.84s" fill="#a32874">
   <circle cx="58" cy="71" r="10"/><text x="112" y="46" font-weight="600">Worst case</text>
 </g>
-<g transform="translate(0 103)">
+<g data-from="1" transform="translate(0 103)">
   <text x="626" y="-38" font-weight="600" fill="#143dff">Long stock 1</text>
   <path d="M476 0H776 M476 -8V8 M626 -8V8 M776 -8V8" stroke="#b8c6e2" stroke-width="3"/>
   <path class="mc-trace" pathLength="1" d="M626 0H476" stroke="#143dff" stroke-width="6"/>
@@ -142,7 +168,7 @@
     <text x="776" y="40" fill="#485570">+ρ₁</text>
   </g>
 </g>
-<g transform="translate(0 259)">
+<g data-from="2" transform="translate(0 259)">
   <text x="626" y="-38" font-weight="600" fill="#a32874">Short stock 2</text>
   <path d="M476 0H776 M476 -8V8 M626 -8V8 M776 -8V8" stroke="#b8c6e2" stroke-width="3"/>
   <path class="mc-trace" pathLength="1" d="M626 0H776" stroke="#a32874" stroke-width="6"/>
@@ -153,67 +179,91 @@
     <text x="776" y="40" fill="#a32874">+ρ₂</text>
   </g>
 </g></svg></div>
-    <aside class="finding">  <strong class="formula">μᵀw − ρᵀ|w|</strong><h3>worst-case return</h3>
+    <aside class="finding">
+      <div class="cue" data-cue="1" id="slide-4-step-1">
+        <strong class="expression">δ₁ = −ρ₁</strong>
+        <h3>Long position</h3><p>When w₁ is positive, a lower return reduces the portfolio’s payoff.</p>
+      </div>
+      <div class="cue" data-cue="2" id="slide-4-step-2">
+        <strong class="expression">δ₂ = +ρ₂</strong>
+        <h3>Short position</h3><p>When w₂ is negative, a higher return reduces the portfolio’s payoff.</p>
+      </div>
+      <div class="result" data-cue="3" id="slide-4-step-3">  <strong class="formula">μᵀw − ρᵀ|w|</strong><h3>worst-case return</h3>
   <p>Both errors can hit their limits at once. A common error bound penalizes total absolute exposure.</p>
-</aside>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#eq:mean" target="_blank" rel="noopener">Theory · Equation 3 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 <section id="slide-5" class="slide" aria-roledescription="slide" aria-labelledby="title-5">
   <div class="heading">
     <h2 id="title-5">One shock reaches the variance bound</h2>
-    <p>Give each volatility the sign of its position. Multiply the vector by its transpose.</p>
+    <p>Two stocks · Each covariance error satisfies |Δᵢⱼ| ≤ η sᵢ sⱼ.</p>
   </div>
   <div class="body">
     <div class="visual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" role="img" aria-label="Multiplying the signed volatility vector by its transpose gives a rank-one positive semidefinite matrix." fill="#0b163b" text-anchor="middle" font-size="24" font-family="Helvetica Neue, Arial, sans-serif"><title>Multiplying the signed volatility vector by its transpose gives a rank-one positive semidefinite matrix.</title><rect width="820" height="350" fill="white"/>
 <g font-weight="600">
   <text x="104" y="51">Signed volatility</text>
-  <text x="351" y="51">Transpose</text>
-  <text x="660" y="51">Rank-one matrix</text>
+  <text data-from="2" x="351" y="51">Transpose</text>
+  <text data-from="3" x="660" y="51">Rank-one matrix</text>
 </g>
 <text x="15" y="144" text-anchor="start" fill="#485570">Long</text>
 <text x="15" y="240" text-anchor="start" fill="#485570">Short</text>
 <g font-family="Georgia,serif" font-size="33">
   <path d="M116 88H99V280H116 M172 88H189V280H172" stroke="#0b163b" stroke-width="3" fill="none"/>
   <text x="144" y="146" fill="#143dff">+s₁</text><text x="144" y="242" fill="#a32874">−s₂</text>
-  <text x="223" y="195">×</text>
-  <g class="mc-reveal" style="--mc-delay:.1s">
+  <text data-from="2" x="223" y="195">×</text>
+  <g data-from="2" class="mc-reveal" style="--mc-delay:.1s">
     <path d="M276 138H259V230H276 M427 138H444V230H427" stroke="#0b163b" stroke-width="3" fill="none"/>
     <text x="308" y="195" fill="#143dff">+s₁</text><text x="395" y="195" fill="#a32874">−s₂</text>
   </g>
-  <text x="480" y="195">=</text>
-  <path d="M537 79H520V289H537 M785 79H802V289H785" stroke="#0b163b" stroke-width="3" fill="none"/>
+  <text data-from="3" x="480" y="195">=</text>
+  <path data-from="3" d="M537 79H520V289H537 M785 79H802V289H785" stroke="#0b163b" stroke-width="3" fill="none"/>
 
-<g class="mc-reveal" style="--mc-delay:0.55s" fill="#143dff">
+<g data-from="3" class="mc-reveal" style="--mc-delay:0.55s" fill="#143dff">
   <rect x="533" y="90" width="126" height="92" fill-opacity=".085"/>
   <text x="596" y="146">s₁²</text>
 </g>
-<g class="mc-reveal" style="--mc-delay:0.85s" fill="#a32874">
+<g data-from="3" class="mc-reveal" style="--mc-delay:0.85s" fill="#a32874">
   <rect x="663" y="90" width="126" height="92" fill-opacity=".085"/>
   <text x="726" y="146">−s₁s₂</text>
 </g>
-<g class="mc-reveal" style="--mc-delay:1.15s" fill="#a32874">
+<g data-from="3" class="mc-reveal" style="--mc-delay:1.15s" fill="#a32874">
   <rect x="533" y="186" width="126" height="92" fill-opacity=".085"/>
   <text x="596" y="242">−s₁s₂</text>
 </g>
-<g class="mc-reveal" style="--mc-delay:1.45s" fill="#143dff">
+<g data-from="3" class="mc-reveal" style="--mc-delay:1.45s" fill="#143dff">
   <rect x="663" y="186" width="126" height="92" fill-opacity=".085"/>
   <text x="726" y="242">s₂²</text>
 </g>
   <g font-style="italic" font-size="27" fill="#485570">
-    <text x="144" y="330">v</text><text x="351" y="330">vᵀ</text><text x="661" y="330">vvᵀ</text>
+    <text x="144" y="330">v</text><text data-from="2" x="351" y="330">vᵀ</text><text data-from="3" x="661" y="330">vvᵀ</text>
   </g>
 </g></svg></div>
-    <aside class="finding">  <strong class="formula">Δ* = ηvvᵀ</strong><h3>a rank-one shock</h3>
+    <aside class="finding">
+      <div class="cue" data-cue="1" id="slide-5-step-1">
+        <strong class="expression">vᵢ = sᵢ sign(wᵢ)</strong>
+        <h3>Assign the signs</h3><p>For this long–short pair, the first entry is positive and the second is negative.</p>
+      </div>
+      <div class="cue" data-cue="2" id="slide-5-step-2">
+        <strong class="expression">vᵀw = sᵀ|w|</strong>
+        <h3>Remove cancellation</h3><p>A negative weight times a negative entry contributes a positive amount.</p>
+      </div>
+      <div class="cue" data-cue="3" id="slide-5-step-3">
+        <strong class="expression">wᵀvvᵀw = (vᵀw)²</strong>
+        <h3>Form the outer product</h3><p>The square is nonnegative for every w. That makes the matrix positive semidefinite.</p>
+      </div>
+      <div class="result" data-cue="4" id="slide-5-step-4">  <strong class="formula">Δ* = ηvvᵀ</strong><h3>a rank-one shock</h3>
   <p>This positive semidefinite shock reaches every adverse bound. It adds <span class="math">η(sᵀ|w|)²</span> to variance.</p>
-</aside>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#eq:risk" target="_blank" rel="noopener">Theory · Equations 4–5 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 <section id="slide-6" class="slide" aria-roledescription="slide" aria-labelledby="title-6">
@@ -223,25 +273,35 @@
   </div>
   <div class="body">
     <div class="visual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" role="img" aria-label="Eight percent nominal risk and six percent uncertainty combine to ten percent stressed risk." fill="#0b163b" text-anchor="middle" font-size="24" font-family="Helvetica Neue, Arial, sans-serif"><title>Eight percent nominal risk and six percent uncertainty combine to ten percent stressed risk.</title><rect width="820" height="350" fill="white"/>
-<path class="mc-reveal" style="--mc-delay:1.2s" d="M166 284H502V32Z" fill="#143dff" fill-opacity=".055"/>
-<path d="M474 284V256H502" stroke="#b8c6e2" stroke-width="3" fill="none"/>
+<path data-from="3" class="mc-reveal" style="--mc-delay:1.2s" d="M166 284H502V32Z" fill="#143dff" fill-opacity=".055"/>
+<path data-from="2" d="M474 284V256H502" stroke="#b8c6e2" stroke-width="3" fill="none"/>
 <g stroke-width="5" stroke-linecap="round" style="--mc-time:.6s">
   <path class="mc-trace" pathLength="1" d="M166 284H502" stroke="#143dff"/>
-  <path class="mc-trace" pathLength="1" style="--mc-delay:.44s" d="M502 284V32" stroke="#a32874"/>
-  <path class="mc-trace" pathLength="1" style="--mc-delay:.96s" d="M166 284L502 32" stroke="#0b163b"/>
+  <path data-from="2" class="mc-trace" pathLength="1" style="--mc-delay:.44s" d="M502 284V32" stroke="#a32874"/>
+  <path data-from="3" class="mc-trace" pathLength="1" style="--mc-delay:.96s" d="M166 284L502 32" stroke="#0b163b"/>
 </g>
 <g font-weight="600" font-size="25">
   <text x="334" y="327" fill="#143dff">8% nominal risk</text>
-  <text x="526" y="167" text-anchor="start" fill="#a32874">6% uncertainty term</text>
-  <text transform="translate(318 137) rotate(-36.8699)" class="mc-reveal" style="--mc-delay:1.14s">10% stressed risk</text>
+  <text data-from="2" x="526" y="167" text-anchor="start" fill="#a32874">6% uncertainty term</text>
+  <text data-from="3" transform="translate(318 137) rotate(-36.8699)" class="mc-reveal" style="--mc-delay:1.14s">10% stressed risk</text>
 </g></svg></div>
-    <aside class="finding">  <strong class="stat">10%</strong><h3>stressed volatility</h3><p>Add the two squared components, then take the square root. The optimizer enforces this bound with one cone constraint.</p>
+    <aside class="finding">
+      <div class="cue" data-cue="1" id="slide-6-step-1">
+        <strong class="expression">√(wᵀΣw) = 8%</strong>
+        <h3>Nominal risk</h3><p>This component uses the estimated covariance matrix.</p>
+      </div>
+      <div class="cue" data-cue="2" id="slide-6-step-2">
+        <strong class="expression">√η sᵀ|w| = 6%</strong>
+        <h3>Uncertainty</h3><p>Square this term to get the extra variance under the worst shock.</p>
+      </div>
+      <div class="result" data-cue="3" id="slide-6-step-3">  <strong class="stat">10%</strong><h3>stressed volatility</h3><p>√((8%)² + (6%)²) = 10%. The optimizer enforces this bound with one cone constraint.</p>
 
-</aside>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#eq:joint" target="_blank" rel="noopener">Joint optimization · Equation 6 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 <section id="slide-7" class="slide" aria-roledescription="slide" aria-labelledby="title-7">
@@ -254,87 +314,107 @@
 <g font-weight="600">
   <text x="404" y="42" fill="#485570">Portfolio weights</text>
   <text x="753" y="42" fill="#485570">Risk</text>
-  <text x="60" y="114">Original</text><text x="60" y="264">Scaled</text>
+  <text x="60" y="114">Original</text><text data-from="2" x="60" y="264">Scaled</text>
   <text x="753" y="114">20%</text>
 </g>
 <rect x="124" y="67" width="336" height="78" fill="#143dff"/>
 <rect x="460" y="67" width="224" height="78" fill="#a32874"/>
 <text x="292" y="114" fill="white" font-weight="600">A 60%</text>
 <text x="572" y="114" fill="white" font-weight="600">B 40%</text>
-<path d="M124 145V217 M460 145L292 217 M684 145L404 217" stroke="#b8c6e2" stroke-width="2" stroke-dasharray="6 5"/>
-<rect x="404" y="217" width="280" height="78" fill="#b8c6e2" fill-opacity=".5"/>
-<g class="mc-scale">
+<path data-from="2" d="M124 145V217 M460 145L292 217 M684 145L404 217" stroke="#b8c6e2" stroke-width="2" stroke-dasharray="6 5"/>
+<rect data-from="3" x="404" y="217" width="280" height="78" fill="#b8c6e2" fill-opacity=".5"/>
+<g data-from="2" class="mc-scale">
   <rect x="124" y="217" width="168" height="78" fill="#143dff"/>
   <rect x="292" y="217" width="112" height="78" fill="#a32874"/>
 </g>
-<g class="mc-reveal" style="--mc-delay:1s" font-weight="600">
+<g data-from="3" class="mc-reveal" style="--mc-delay:1s" font-weight="600">
   <text x="208" y="264" fill="white">A 30%</text><text x="348" y="264" fill="white">B 20%</text>
   <text x="544" y="264">Cash 50%</text><text x="753" y="264">10%</text>
 </g></svg></div>
-    <aside class="finding">  <strong class="stat">½</strong><h3>of each position</h3><p>Cash takes the balance. Reoptimization can also change the mix of the two stocks.</p>
+    <aside class="finding">
+      <div class="cue" data-cue="1" id="slide-7-step-1">
+        <strong class="expression">g(w) = 20%</strong>
+        <h3>Starting risk</h3><p>Both stocks face the same proportional adjustment.</p>
+      </div>
+      <div class="cue" data-cue="2" id="slide-7-step-2">
+        <strong class="expression">k = 10% / 20%</strong>
+        <h3>Find the multiplier</h3><p>Use k = min(1, τ / g(w)) for positive risk. This rule never scales a position up.</p>
+      </div>
+      <div class="result" data-cue="3" id="slide-7-step-3">  <strong class="stat">½</strong><h3>of each position</h3><p>Cash takes the balance. Reoptimization can also change the mix of the two stocks.</p>
 
-</aside>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#eq:scale" target="_blank" rel="noopener">Proportional scaling · Equation 7 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 <section id="slide-8" class="slide" aria-roledescription="slide" aria-labelledby="title-8">
   <div class="heading">
-    <h2 id="title-8">The forecast looks five returns ahead</h2>
+    <h2 id="title-8">What does the forecast know?</h2>
     <p>74 stocks · 4,436 rebalances · September 2006 to September 2023</p>
   </div>
   <div class="body">
     <div class="visual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" role="img" aria-label="Covariance uses prices through the trading close. The synthetic forecast uses the next five returns." fill="#0b163b" text-anchor="middle" font-size="24" font-family="Helvetica Neue, Arial, sans-serif"><title>Covariance uses prices through the trading close. The synthetic forecast uses the next five returns.</title><rect width="820" height="350" fill="white"/>
 <path d="M40 172H410" stroke="#143dff" stroke-width="4"/>
 <path d="M410 172H780" stroke="#b8c6e2" stroke-width="2"/>
-<path class="mc-trace" style="--mc-time:1.5s" pathLength="1" d="M410 172H780" stroke="#a32874" stroke-width="4"/>
+<path data-from="2" class="mc-trace" style="--mc-time:1.5s" pathLength="1" d="M410 172H780" stroke="#a32874" stroke-width="4"/>
 <path d="M410 62V305" stroke="#0b163b" stroke-width="2"/>
 <circle cx="410" cy="172" r="10"/>
 <g font-weight="600">
   <text x="410" y="42">Trade at close</text>
   <text x="207" y="113" fill="#143dff">Covariance estimate</text>
-  <text x="614" y="113" fill="#a32874">Synthetic forecast</text>
+  <text data-from="2" x="614" y="113" fill="#a32874">Synthetic forecast</text>
 </g>
 <text x="389" y="222" font-family="Georgia,serif" font-style="italic" font-size="28">t</text>
 
 <circle cx="336" cy="172" r="7" fill="#143dff"/>
-<g class="mc-reveal" style="--mc-delay:0.26s" fill="#a32874">
+<g data-from="2" class="mc-reveal" style="--mc-delay:0.26s" fill="#a32874">
   <circle cx="484" cy="172" r="8"/>
   <text x="484" y="223" font-family="Georgia,serif">t + 1</text>
 </g>
 <circle cx="262" cy="172" r="7" fill="#143dff"/>
-<g class="mc-reveal" style="--mc-delay:0.52s" fill="#a32874">
+<g data-from="2" class="mc-reveal" style="--mc-delay:0.52s" fill="#a32874">
   <circle cx="558" cy="172" r="8"/>
   <text x="558" y="223" font-family="Georgia,serif">t + 2</text>
 </g>
 <circle cx="188" cy="172" r="7" fill="#143dff"/>
-<g class="mc-reveal" style="--mc-delay:0.78s" fill="#a32874">
+<g data-from="2" class="mc-reveal" style="--mc-delay:0.78s" fill="#a32874">
   <circle cx="632" cy="172" r="8"/>
   <text x="632" y="223" font-family="Georgia,serif">t + 3</text>
 </g>
 <circle cx="114" cy="172" r="7" fill="#143dff"/>
-<g class="mc-reveal" style="--mc-delay:1.04s" fill="#a32874">
+<g data-from="2" class="mc-reveal" style="--mc-delay:1.04s" fill="#a32874">
   <circle cx="706" cy="172" r="8"/>
   <text x="706" y="223" font-family="Georgia,serif">t + 4</text>
 </g>
 <circle cx="40" cy="172" r="7" fill="#143dff"/>
-<g class="mc-reveal" style="--mc-delay:1.30s" fill="#a32874">
+<g data-from="2" class="mc-reveal" style="--mc-delay:1.30s" fill="#a32874">
   <circle cx="780" cy="172" r="8"/>
   <text x="780" y="223" font-family="Georgia,serif">t + 5</text>
 </g>
 <g fill="#485570">
   <text x="207" y="285">125-row half-life</text>
-  <text class="mc-reveal" style="--mc-delay:1.35s" x="614" y="285">Five future returns</text>
+  <text data-from="2" class="mc-reveal" style="--mc-delay:1.35s" x="614" y="285">Five future returns</text>
 </g></svg></div>
-    <aside class="finding">  <h3>A controlled simulation</h3>
+    <aside class="finding">
+      <div class="cue" data-cue="1" id="slide-8-step-1">
+        <strong class="expression">125 rows</strong>
+        <h3>Covariance half-life</h3><p>The estimate gives more weight to recent observations.</p>
+      </div>
+      <div class="cue" data-cue="2" id="slide-8-step-2">
+        <strong class="expression">t + 1 … t + 5</strong>
+        <h3>Look-ahead</h3><p>The return signal uses information from after the trade.</p>
+      </div>
+      <div class="result" data-cue="3" id="slide-8-step-3">  <h3>A controlled simulation</h3>
   <p>Every rule gets the same forecast noise within a seed. Future returns and full-sample variance make the signal unavailable in real time.</p>
-</aside>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#eq:forecast" target="_blank" rel="noopener">Simulation design · Equation 8 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 
@@ -347,7 +427,7 @@
     <div class="visual"><table class="matrix" aria-label="Replication results at published precision">
   <thead><tr><th scope="col">Rule</th><th scope="col">Return</th><th scope="col">Volatility</th><th scope="col">Sharpe</th><th scope="col">Turnover</th><th scope="col">Leverage</th><th scope="col">Drawdown</th></tr></thead>
   <tbody>
-    <tr class="appear" style="--delay:0ms"><th scope="row">Equal weight</th>
+    <tr data-from="1" class="appear" style="--delay:0ms"><th scope="row">Equal weight</th>
       <td class="match" aria-label="Match">✓</td>
       <td class="match" aria-label="Match">✓</td>
       <td class="match" aria-label="Match">✓</td>
@@ -355,7 +435,7 @@
       <td class="match" aria-label="Match">✓</td>
       <td class="match" aria-label="Match">✓</td>
 </tr>
-    <tr class="appear" style="--delay:95ms"><th scope="row">Basic</th>
+    <tr data-from="1" class="appear" style="--delay:95ms"><th scope="row">Basic</th>
       <td class="match" aria-label="Match">✓</td>
       <td class="match" aria-label="Match">✓</td>
       <td class="match" aria-label="Match">✓</td>
@@ -363,7 +443,7 @@
       <td class="match" aria-label="Match">✓</td>
       <td class="match" aria-label="Match">✓</td>
 </tr>
-    <tr class="appear" style="--delay:190ms"><th scope="row">Weight limit</th>
+    <tr data-from="1" class="appear" style="--delay:190ms"><th scope="row">Weight limit</th>
       <td class="match" aria-label="Match">✓</td>
       <td class="match" aria-label="Match">✓</td>
       <td class="match" aria-label="Match">✓</td>
@@ -371,7 +451,7 @@
       <td class="match" aria-label="Match">✓</td>
       <td class="match" aria-label="Match">✓</td>
 </tr>
-    <tr class="appear" style="--delay:285ms"><th scope="row">Leverage limit</th>
+    <tr data-from="1" class="appear" style="--delay:285ms"><th scope="row">Leverage limit</th>
       <td class="match" aria-label="Match">✓</td>
       <td class="match" aria-label="Match">✓</td>
       <td class="match" aria-label="Match">✓</td>
@@ -379,7 +459,7 @@
       <td class="match" aria-label="Match">✓</td>
       <td class="match" aria-label="Match">✓</td>
 </tr>
-    <tr class="appear" style="--delay:380ms"><th scope="row">Turnover limit</th>
+    <tr data-from="2" class="appear" style="--delay:380ms"><th scope="row">Turnover limit</th>
       <td class="miss" aria-label="Difference">×</td>
       <td class="match" aria-label="Match">✓</td>
       <td class="miss" aria-label="Difference">×</td>
@@ -387,7 +467,7 @@
       <td class="match" aria-label="Match">✓</td>
       <td class="miss" aria-label="Difference">×</td>
 </tr>
-    <tr class="appear" style="--delay:475ms"><th scope="row">Joint protection</th>
+    <tr data-from="2" class="appear" style="--delay:475ms"><th scope="row">Joint protection</th>
       <td class="match" aria-label="Match">✓</td>
       <td class="match" aria-label="Match">✓</td>
       <td class="match" aria-label="Match">✓</td>
@@ -395,7 +475,7 @@
       <td class="match" aria-label="Match">✓</td>
       <td class="match" aria-label="Match">✓</td>
 </tr>
-    <tr class="appear" style="--delay:570ms"><th scope="row">Markowitz++</th>
+    <tr data-from="2" class="appear" style="--delay:570ms"><th scope="row">Markowitz++</th>
       <td class="match" aria-label="Match">✓</td>
       <td class="match" aria-label="Match">✓</td>
       <td class="miss" aria-label="Difference">×</td>
@@ -403,7 +483,7 @@
       <td class="miss" aria-label="Difference">×</td>
       <td class="miss" aria-label="Difference">×</td>
 </tr>
-    <tr class="appear" style="--delay:665ms"><th scope="row">Annual replay</th>
+    <tr data-from="2" class="appear" style="--delay:665ms"><th scope="row">Annual replay</th>
       <td class="match" aria-label="Match">✓</td>
       <td class="match" aria-label="Match">✓</td>
       <td class="match" aria-label="Match">✓</td>
@@ -414,13 +494,23 @@
   </tbody>
 </table>
 </div>
-    <aside class="finding">  <strong class="stat">24.45%</strong><h3>turnover-limited drawdown</h3>
+    <aside class="finding">
+      <div class="cue" data-cue="1" id="slide-9-step-1">
+        <strong class="expression">8 × 6</strong>
+        <h3>Replication check</h3><p>We use the same rounding precision as the original table.</p>
+      </div>
+      <div class="cue" data-cue="2" id="slide-9-step-2">
+        <strong class="expression">9 gaps</strong>
+        <h3>Printed precision</h3><p>Appendix C lists each discrepancy and the corresponding estimate.</p>
+      </div>
+      <div class="result" data-cue="3" id="slide-9-step-3">  <strong class="stat">24.45%</strong><h3>turnover-limited drawdown</h3>
   <p>The paper reports 25.0%. Tighter tolerances left the gap unchanged.</p>
-</aside>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#mismatches" target="_blank" rel="noopener">Appendix C · All nine discrepancies <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 
@@ -434,83 +524,137 @@
 <thead><tr><th></th><th scope="col">Covariance off</th><th scope="col">Covariance on</th></tr></thead>
 <tbody>
 <tr><th scope="row">Mean off</th>
-<td class="appear" style="--delay:0ms">14.47%</td><td class="appear" style="--delay:600ms">8.77%</td></tr>
+<td data-from="1" class="appear" style="--delay:0ms">14.47%</td><td data-from="3" class="appear" style="--delay:600ms">8.77%</td></tr>
 <tr><th scope="row">Mean on</th>
-<td class="appear" style="--delay:300ms">13.94%</td><td class="appear" style="--delay:900ms">9.03%</td></tr>
+<td data-from="2" class="appear" style="--delay:300ms">13.94%</td><td data-from="4" class="appear" style="--delay:900ms">9.03%</td></tr>
 </tbody></table>
 </div>
-    <aside class="finding">  <strong class="stat">17,744</strong><h3>optimal solves</h3><p>Read across each row to isolate covariance protection. Read down each column to isolate the mean penalty.</p>
+    <aside class="finding">
+      <div class="cue" data-cue="1" id="slide-10-step-1">
+        <strong class="expression">14.47%</strong>
+        <h3>Neither protection</h3><p>Each rule uses the same forecast and a 10% annual risk budget.</p>
+      </div>
+      <div class="cue" data-cue="2" id="slide-10-step-2">
+        <strong class="expression">13.94%</strong>
+        <h3>Mean penalty only</h3><p>The common error bound is the 20th percentile of absolute forecasts.</p>
+      </div>
+      <div class="cue" data-cue="3" id="slide-10-step-3">
+        <strong class="expression">8.77%</strong>
+        <h3>Covariance only</h3><p>Set the covariance uncertainty parameter η to 0.02.</p>
+      </div>
+      <div class="result" data-cue="4" id="slide-10-step-4">  <strong class="stat">17,744</strong><h3>optimal solves</h3><p>Read across each row to isolate covariance protection. Read down each column to isolate the mean penalty.</p>
 
-</aside>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#tab:four" target="_blank" rel="noopener">Tables 1 and 3 · Model comparison <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 <section id="slide-11" class="slide" aria-roledescription="slide" aria-labelledby="title-11">
   <div class="heading">
-    <h2 id="title-11">Covariance protection drives the decline</h2>
+    <h2 id="title-11">How much does covariance protection change risk?</h2>
     <p>Realized annual volatility · Seed 1 · Differences use unrounded estimates.</p>
   </div>
   <div class="body">
-    <div class="visual"><svg viewBox="0 0 820 350" role="img" aria-label="Realized volatility declines as covariance protection is added. The lines cross." fill="#0b163b" font-size="21"><text x="68.00" y="285.00" text-anchor="end" fill="#485570" font-size="20" font-weight="400">8%</text><line x1="79.00" y1="278.00" x2="760.00" y2="278.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text x="68.00" y="219.00" text-anchor="end" fill="#485570" font-size="20" font-weight="400">10%</text><line x1="79.00" y1="212.00" x2="760.00" y2="212.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text x="68.00" y="153.00" text-anchor="end" fill="#485570" font-size="20" font-weight="400">12%</text><line x1="79.00" y1="146.00" x2="760.00" y2="146.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text x="68.00" y="87.00" text-anchor="end" fill="#485570" font-size="20" font-weight="400">14%</text><line x1="79.00" y1="80.00" x2="760.00" y2="80.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><line x1="185.00" y1="26.00" x2="185.00" y2="284.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text x="185.00" y="329.00" text-anchor="middle" fill="#0b163b" font-size="23" font-weight="400">No covariance penalty</text><line x1="675.00" y1="26.00" x2="675.00" y2="284.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text x="675.00" y="329.00" text-anchor="middle" fill="#0b163b" font-size="23" font-weight="400">Covariance protection</text><g class="wipe" style="--delay:0.00s"><line x1="185.00" y1="64.40" x2="675.00" y2="252.57" stroke="#143dff" stroke-width="4" stroke-dasharray="none"/></g><g class="appear" style="--delay:0.45s"><circle cx="185.00" cy="64.40" r="7" fill="#143dff" stroke="white" stroke-width="2"/><text x="185.00" y="50.40" text-anchor="middle" fill="#143dff" font-size="24" font-weight="700">14.47%</text><circle cx="675.00" cy="252.57" r="7" fill="#143dff" stroke="white" stroke-width="2"/><text x="675.00" y="287.57" text-anchor="middle" fill="#143dff" font-size="24" font-weight="700">8.77%</text><text x="436.00" y="70.00" text-anchor="middle" fill="#143dff" font-size="23" font-weight="600">No mean penalty</text></g><g class="wipe" style="--delay:0.62s"><line x1="185.00" y1="82.14" x2="675.00" y2="243.94" stroke="#a32874" stroke-width="4" stroke-dasharray="10 6"/></g><g class="appear" style="--delay:1.07s"><circle cx="185.00" cy="82.14" r="7" fill="#a32874" stroke="white" stroke-width="2"/><text x="185.00" y="116.14" text-anchor="middle" fill="#a32874" font-size="24" font-weight="700">13.94%</text><circle cx="675.00" cy="243.94" r="7" fill="#a32874" stroke="white" stroke-width="2"/><text x="675.00" y="226.94" text-anchor="middle" fill="#a32874" font-size="24" font-weight="700">9.03%</text><text x="436.00" y="243.00" text-anchor="middle" fill="#a32874" font-size="23" font-weight="600">Mean penalty</text></g></svg></div>
-    <aside class="finding">  <strong class="stat">+0.80 pp</strong>
+    <div class="visual"><svg viewBox="0 0 820 350" role="img" aria-label="Realized volatility declines as covariance protection is added. The lines cross." fill="#0b163b" font-size="21"><text data-from="1" x="68.00" y="285.00" text-anchor="end" fill="#485570" font-size="20" font-weight="400">8%</text><line data-from="1" x1="79.00" y1="278.00" x2="760.00" y2="278.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text data-from="1" x="68.00" y="219.00" text-anchor="end" fill="#485570" font-size="20" font-weight="400">10%</text><line data-from="1" x1="79.00" y1="212.00" x2="760.00" y2="212.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text data-from="1" x="68.00" y="153.00" text-anchor="end" fill="#485570" font-size="20" font-weight="400">12%</text><line data-from="1" x1="79.00" y1="146.00" x2="760.00" y2="146.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text data-from="1" x="68.00" y="87.00" text-anchor="end" fill="#485570" font-size="20" font-weight="400">14%</text><line data-from="1" x1="79.00" y1="80.00" x2="760.00" y2="80.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><line data-from="1" x1="185.00" y1="26.00" x2="185.00" y2="284.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text data-from="1" x="185.00" y="329.00" text-anchor="middle" fill="#0b163b" font-size="23" font-weight="400">No covariance penalty</text><line data-from="1" x1="675.00" y1="26.00" x2="675.00" y2="284.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text data-from="1" x="675.00" y="329.00" text-anchor="middle" fill="#0b163b" font-size="23" font-weight="400">Covariance protection</text><g data-from="1" class="wipe" style="--delay:0.00s"><line data-from="1" x1="185.00" y1="64.40" x2="675.00" y2="252.57" stroke="#143dff" stroke-width="4" stroke-dasharray="none"/></g><g data-from="1" class="appear" style="--delay:0.45s"><circle cx="185.00" cy="64.40" r="7" fill="#143dff" stroke="white" stroke-width="2"/><text data-from="1" x="185.00" y="50.40" text-anchor="middle" fill="#143dff" font-size="24" font-weight="700">14.47%</text><circle cx="675.00" cy="252.57" r="7" fill="#143dff" stroke="white" stroke-width="2"/><text data-from="1" x="675.00" y="287.57" text-anchor="middle" fill="#143dff" font-size="24" font-weight="700">8.77%</text><text data-from="1" x="436.00" y="70.00" text-anchor="middle" fill="#143dff" font-size="23" font-weight="600">No mean penalty</text></g><g data-from="2" class="wipe" style="--delay:0.00s"><line data-from="1" x1="185.00" y1="82.14" x2="675.00" y2="243.94" stroke="#a32874" stroke-width="4" stroke-dasharray="10 6"/></g><g data-from="2" class="appear" style="--delay:0.45s"><circle cx="185.00" cy="82.14" r="7" fill="#a32874" stroke="white" stroke-width="2"/><text data-from="1" x="185.00" y="116.14" text-anchor="middle" fill="#a32874" font-size="24" font-weight="700">13.94%</text><circle cx="675.00" cy="243.94" r="7" fill="#a32874" stroke="white" stroke-width="2"/><text data-from="1" x="675.00" y="226.94" text-anchor="middle" fill="#a32874" font-size="24" font-weight="700">9.03%</text><text data-from="1" x="436.00" y="243.00" text-anchor="middle" fill="#a32874" font-size="23" font-weight="600">Mean penalty</text></g></svg></div>
+    <aside class="finding">
+      <div class="cue" data-cue="1" id="slide-11-step-1">
+        <strong class="expression">−5.70 pp</strong>
+        <h3>No mean penalty</h3><p>Compare the basic portfolio with covariance protection alone.</p>
+      </div>
+      <div class="cue" data-cue="2" id="slide-11-step-2">
+        <strong class="expression">−4.90 pp</strong>
+        <h3>With a mean penalty</h3><p>Compare mean protection alone with joint protection.</p>
+      </div>
+      <div class="result" data-cue="3" id="slide-11-step-3">  <strong class="stat">+0.80 pp</strong>
   <h3>interaction</h3>
   <p>The decline is 5.70 points without a mean penalty and 4.90 with it. All ten seeds give a positive interaction.</p>
-</aside>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#fig:interact" target="_blank" rel="noopener">Figure 1 · Interaction <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 <section id="slide-12" class="slide" aria-roledescription="slide" aria-labelledby="title-12">
   <div class="heading">
-    <h2 id="title-12">Reoptimization reduced the deepest loss</h2>
+    <h2 id="title-12">Which portfolio lost more from its peak?</h2>
     <p>Worst daily drawdown in each month · Seed 1</p>
   </div>
   <div class="body">
-    <div class="visual"><svg viewBox="0 0 820 350" role="img" aria-label="Monthly drawdowns from September 2006 to September 2023. Losses increase downward. Covariance only reached 26.68% and scaled basic reached 49.70%." fill="#0b163b" font-size="21"><defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#143dff" stop-opacity=".12"/><stop offset="1" stop-color="#143dff" stop-opacity=".01"/></linearGradient></defs><line x1="65.00" y1="15.00" x2="796.00" y2="15.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text x="54.00" y="22.00" text-anchor="end" fill="#485570" font-size="19" font-weight="400">0%</text><line x1="65.00" y1="69.20" x2="796.00" y2="69.20" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text x="54.00" y="76.20" text-anchor="end" fill="#485570" font-size="19" font-weight="400">10%</text><line x1="65.00" y1="123.40" x2="796.00" y2="123.40" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text x="54.00" y="130.40" text-anchor="end" fill="#485570" font-size="19" font-weight="400">20%</text><line x1="65.00" y1="177.60" x2="796.00" y2="177.60" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text x="54.00" y="184.60" text-anchor="end" fill="#485570" font-size="19" font-weight="400">30%</text><line x1="65.00" y1="231.80" x2="796.00" y2="231.80" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text x="54.00" y="238.80" text-anchor="end" fill="#485570" font-size="19" font-weight="400">40%</text><line x1="65.00" y1="286.00" x2="796.00" y2="286.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text x="54.00" y="293.00" text-anchor="end" fill="#485570" font-size="19" font-weight="400">50%</text><text x="65.00" y="335.00" text-anchor="middle" fill="#485570" font-size="19" font-weight="400">2006</text><text x="165.33" y="335.00" text-anchor="middle" fill="#485570" font-size="19" font-weight="400">2009</text><text x="294.33" y="335.00" text-anchor="middle" fill="#485570" font-size="19" font-weight="400">2012</text><text x="423.33" y="335.00" text-anchor="middle" fill="#485570" font-size="19" font-weight="400">2015</text><text x="552.33" y="335.00" text-anchor="middle" fill="#485570" font-size="19" font-weight="400">2018</text><text x="681.33" y="335.00" text-anchor="middle" fill="#485570" font-size="19" font-weight="400">2021</text><text x="796.00" y="335.00" text-anchor="middle" fill="#485570" font-size="19" font-weight="400">2023</text><g class="wipe" style="--delay:0.00s"><path d="M65.00 20.14L68.58 31.24L72.17 52.16L75.75 52.57L79.33 57.57L82.92 57.42L86.50 55.62L90.08 61.54L93.67 65.45L97.25 72.01L100.83 106.23L104.42 144.05L108.00 153.54L111.58 158.85L115.17 152.07L118.75 154.06L122.33 159.63L125.92 148.76L129.50 152.32L133.08 134.66L136.67 133.31L140.25 142.99L143.83 133.09L147.42 128.85L151.00 130.99L154.58 81.69L158.17 61.73L161.75 24.62L165.33 27.98L168.92 30.27L172.50 23.33L176.08 28.58L179.67 27.85L183.25 25.55L186.83 26.70L190.42 29.17L194.00 36.09L197.58 29.73L201.17 20.14L204.75 22.26L208.33 28.99L211.92 27.11L215.50 27.36L219.08 41.48L222.67 51.87L226.25 58.76L229.83 62.02L233.42 61.50L237.00 70.12L240.58 74.75L244.17 76.53L247.75 92.22L251.33 91.88L254.92 82.09L258.50 77.66L262.08 65.35L265.67 71.02L269.25 74.62L272.83 77.25L276.42 84.11L280.00 73.08L283.58 75.08L287.17 53.84L290.75 45.15L294.33 44.56L297.92 33.04L301.50 31.59L305.08 46.14L308.67 60.20L312.25 59.20L315.83 36.57L319.42 19.33L323.00 18.29L326.58 18.72L330.17 24.51L333.75 27.68L337.33 36.50L340.92 53.85L344.50 47.76L348.08 41.77L351.67 23.55L355.25 25.08L358.83 30.41L362.42 35.62L366.00 29.92L369.58 42.02L373.17 22.83L376.75 21.42L380.33 25.63L383.92 21.01L387.50 22.48L391.08 27.52L394.67 31.42L398.25 32.10L401.83 52.83L405.42 55.44L409.00 47.38L412.58 47.30L416.17 45.26L419.75 47.45L423.33 48.16L426.92 21.00L430.50 23.84L434.08 22.58L437.67 28.05L441.25 35.08L444.83 36.92L448.42 30.65L452.00 25.42L455.58 19.33L459.17 26.85L462.75 43.47L466.33 43.46L469.92 54.53L473.50 45.49L477.08 43.42L480.67 37.90L484.25 37.53L487.83 36.77L491.42 29.30L495.00 27.51L498.58 26.18L502.17 25.56L505.75 30.62L509.33 20.42L512.92 25.11L516.50 22.22L520.08 24.63L523.67 20.68L527.25 32.08L530.83 31.71L534.42 22.68L538.00 30.92L541.58 28.62L545.17 19.96L548.75 19.29L552.33 23.43L555.92 20.80L559.50 34.78L563.08 21.39L566.67 40.59L570.25 39.48L573.83 30.31L577.42 22.26L581.00 28.34L584.58 33.71L588.17 35.89L591.75 29.99L595.33 23.31L598.92 30.97L602.50 32.29L606.08 39.08L609.67 24.84L613.25 25.32L616.83 30.08L620.42 30.72L624.00 29.56L627.58 34.08L631.17 45.52L634.75 50.61L638.33 43.03L641.92 32.82L645.50 46.09L649.08 43.31L652.67 30.42L656.25 21.80L659.83 24.10L663.42 17.33L667.00 21.85L670.58 26.87L674.17 31.83L677.75 30.58L681.33 32.91L684.92 30.76L688.50 29.15L692.08 30.44L695.67 26.59L699.25 33.44L702.83 26.36L706.42 20.30L710.00 17.66L713.58 32.95L717.17 39.52L720.75 28.44L724.33 22.95L727.92 23.97L731.50 21.60L735.08 32.49L738.67 25.36L742.25 24.19L745.83 30.07L749.42 29.77L753.00 29.28L756.58 25.00L760.17 19.56L763.75 23.92L767.33 21.95L770.92 27.54L774.50 27.63L778.08 19.07L781.67 17.82L785.25 22.11L788.83 21.64L792.42 23.35L796.00 16.52V15H65Z" fill="url(#shade)"/><path d="M65.00 20.14L68.58 31.24L72.17 52.16L75.75 52.57L79.33 57.57L82.92 57.42L86.50 55.62L90.08 61.54L93.67 65.45L97.25 72.01L100.83 106.23L104.42 144.05L108.00 153.54L111.58 158.85L115.17 152.07L118.75 154.06L122.33 159.63L125.92 148.76L129.50 152.32L133.08 134.66L136.67 133.31L140.25 142.99L143.83 133.09L147.42 128.85L151.00 130.99L154.58 81.69L158.17 61.73L161.75 24.62L165.33 27.98L168.92 30.27L172.50 23.33L176.08 28.58L179.67 27.85L183.25 25.55L186.83 26.70L190.42 29.17L194.00 36.09L197.58 29.73L201.17 20.14L204.75 22.26L208.33 28.99L211.92 27.11L215.50 27.36L219.08 41.48L222.67 51.87L226.25 58.76L229.83 62.02L233.42 61.50L237.00 70.12L240.58 74.75L244.17 76.53L247.75 92.22L251.33 91.88L254.92 82.09L258.50 77.66L262.08 65.35L265.67 71.02L269.25 74.62L272.83 77.25L276.42 84.11L280.00 73.08L283.58 75.08L287.17 53.84L290.75 45.15L294.33 44.56L297.92 33.04L301.50 31.59L305.08 46.14L308.67 60.20L312.25 59.20L315.83 36.57L319.42 19.33L323.00 18.29L326.58 18.72L330.17 24.51L333.75 27.68L337.33 36.50L340.92 53.85L344.50 47.76L348.08 41.77L351.67 23.55L355.25 25.08L358.83 30.41L362.42 35.62L366.00 29.92L369.58 42.02L373.17 22.83L376.75 21.42L380.33 25.63L383.92 21.01L387.50 22.48L391.08 27.52L394.67 31.42L398.25 32.10L401.83 52.83L405.42 55.44L409.00 47.38L412.58 47.30L416.17 45.26L419.75 47.45L423.33 48.16L426.92 21.00L430.50 23.84L434.08 22.58L437.67 28.05L441.25 35.08L444.83 36.92L448.42 30.65L452.00 25.42L455.58 19.33L459.17 26.85L462.75 43.47L466.33 43.46L469.92 54.53L473.50 45.49L477.08 43.42L480.67 37.90L484.25 37.53L487.83 36.77L491.42 29.30L495.00 27.51L498.58 26.18L502.17 25.56L505.75 30.62L509.33 20.42L512.92 25.11L516.50 22.22L520.08 24.63L523.67 20.68L527.25 32.08L530.83 31.71L534.42 22.68L538.00 30.92L541.58 28.62L545.17 19.96L548.75 19.29L552.33 23.43L555.92 20.80L559.50 34.78L563.08 21.39L566.67 40.59L570.25 39.48L573.83 30.31L577.42 22.26L581.00 28.34L584.58 33.71L588.17 35.89L591.75 29.99L595.33 23.31L598.92 30.97L602.50 32.29L606.08 39.08L609.67 24.84L613.25 25.32L616.83 30.08L620.42 30.72L624.00 29.56L627.58 34.08L631.17 45.52L634.75 50.61L638.33 43.03L641.92 32.82L645.50 46.09L649.08 43.31L652.67 30.42L656.25 21.80L659.83 24.10L663.42 17.33L667.00 21.85L670.58 26.87L674.17 31.83L677.75 30.58L681.33 32.91L684.92 30.76L688.50 29.15L692.08 30.44L695.67 26.59L699.25 33.44L702.83 26.36L706.42 20.30L710.00 17.66L713.58 32.95L717.17 39.52L720.75 28.44L724.33 22.95L727.92 23.97L731.50 21.60L735.08 32.49L738.67 25.36L742.25 24.19L745.83 30.07L749.42 29.77L753.00 29.28L756.58 25.00L760.17 19.56L763.75 23.92L767.33 21.95L770.92 27.54L774.50 27.63L778.08 19.07L781.67 17.82L785.25 22.11L788.83 21.64L792.42 23.35L796.00 16.52" fill="none" stroke="#143dff" stroke-width="3.1" stroke-linejoin="round" stroke-dasharray="none"/></g><line x1="562.00" y1="244.00" x2="615.00" y2="244.00" stroke="#143dff" stroke-width="3.5" stroke-dasharray="none"/><text x="629.00" y="251.00" text-anchor="start" fill="#0b163b" font-size="20" font-weight="400">Covariance only</text><g class="wipe" style="--delay:0.00s"><path d="M65.00 21.50L68.58 40.79L72.17 62.86L75.75 63.15L79.33 75.47L82.92 80.09L86.50 85.32L90.08 95.42L93.67 96.25L97.25 113.14L100.83 136.73L104.42 170.09L108.00 180.73L111.58 187.70L115.17 190.66L118.75 199.08L122.33 205.03L125.92 202.66L129.50 206.78L133.08 202.61L136.67 214.66L140.25 220.68L143.83 223.42L147.42 222.73L151.00 223.89L154.58 228.60L158.17 224.70L161.75 217.75L165.33 221.18L168.92 217.28L172.50 209.40L176.08 205.29L179.67 205.58L183.25 206.79L186.83 211.21L190.42 210.10L194.00 212.72L197.58 214.52L201.17 213.89L204.75 214.89L208.33 221.89L211.92 221.82L215.50 226.38L219.08 234.03L222.67 246.07L226.25 252.35L229.83 254.46L233.42 254.06L237.00 259.77L240.58 264.05L244.17 268.87L247.75 276.43L251.33 276.34L254.92 272.42L258.50 271.65L262.08 269.54L265.67 274.30L269.25 274.89L272.83 273.36L276.42 276.73L280.00 280.26L283.58 279.93L287.17 276.60L290.75 275.15L294.33 277.96L297.92 279.72L301.50 274.47L305.08 277.71L308.67 284.37L312.25 284.20L315.83 277.14L319.42 267.53L323.00 264.43L326.58 262.96L330.17 255.40L333.75 251.09L337.33 250.31L340.92 255.97L344.50 253.42L348.08 253.94L351.67 240.00L355.25 237.92L358.83 241.60L362.42 244.61L366.00 245.49L369.58 251.78L373.17 251.61L376.75 250.94L380.33 252.71L383.92 248.19L387.50 250.14L391.08 252.59L394.67 255.26L398.25 259.82L401.83 267.99L405.42 267.88L409.00 268.59L412.58 271.08L416.17 268.12L419.75 272.10L423.33 276.34L426.92 267.03L430.50 261.73L434.08 256.29L437.67 259.97L441.25 263.36L444.83 270.20L448.42 271.49L452.00 272.15L455.58 271.63L459.17 256.56L462.75 260.46L466.33 260.10L469.92 265.46L473.50 261.70L477.08 259.41L480.67 259.92L484.25 260.17L487.83 263.20L491.42 261.57L495.00 261.84L498.58 263.29L502.17 263.17L505.75 255.37L509.33 249.43L512.92 243.54L516.50 238.41L520.08 242.76L523.67 241.46L527.25 238.91L530.83 240.37L534.42 238.36L538.00 241.50L541.58 241.84L545.17 228.67L548.75 220.29L552.33 218.78L555.92 212.72L559.50 209.13L563.08 206.72L566.67 215.31L570.25 215.84L573.83 205.60L577.42 194.86L581.00 195.59L584.58 198.42L588.17 187.80L591.75 185.06L595.33 174.24L598.92 154.12L602.50 156.70L606.08 156.01L609.67 148.73L613.25 145.57L616.83 151.31L620.42 150.75L624.00 155.86L627.58 158.36L631.17 161.17L634.75 169.43L638.33 169.47L641.92 156.53L645.50 154.13L649.08 114.67L652.67 109.87L656.25 103.57L659.83 89.87L663.42 79.79L667.00 78.50L670.58 79.73L674.17 75.79L677.75 75.53L681.33 75.79L684.92 71.69L688.50 75.94L692.08 77.48L695.67 72.73L699.25 75.60L702.83 74.64L706.42 75.97L710.00 75.22L713.58 73.08L717.17 77.49L720.75 73.92L724.33 68.25L727.92 58.12L731.50 53.65L735.08 45.88L738.67 34.83L742.25 31.49L745.83 28.10L749.42 23.18L753.00 24.00L756.58 23.35L760.17 20.87L763.75 23.14L767.33 20.61L770.92 27.90L774.50 29.64L778.08 25.42L781.67 18.03L785.25 18.53L788.83 22.76L792.42 22.29L796.00 16.40" fill="none" stroke="#a32874" stroke-width="3.1" stroke-linejoin="round" stroke-dasharray="8 5"/></g><line x1="562.00" y1="277.00" x2="615.00" y2="277.00" stroke="#a32874" stroke-width="3.5" stroke-dasharray="8 5"/><text x="629.00" y="284.00" text-anchor="start" fill="#0b163b" font-size="20" font-weight="400">Scaled basic</text><g class="appear" style="--delay:0.40s"><line x1="122.33" y1="159.63" x2="155.33" y2="160.63" stroke="#143dff" stroke-width="1.5" stroke-dasharray="none"/><circle cx="122.33" cy="159.63" r="7" fill="#143dff" stroke="white" stroke-width="2"/><text x="161.33" y="166.63" text-anchor="start" fill="#143dff" font-size="23" font-weight="700">26.68%</text><text x="161.33" y="188.63" text-anchor="start" fill="#143dff" font-size="18" font-weight="400">Jan 2008</text></g><g class="appear" style="--delay:0.87s"><line x1="308.67" y1="284.37" x2="314.67" y2="187.37" stroke="#a32874" stroke-width="1.5" stroke-dasharray="none"/><circle cx="308.67" cy="284.37" r="7" fill="#a32874" stroke="white" stroke-width="2"/><text x="320.67" y="193.37" text-anchor="start" fill="#a32874" font-size="23" font-weight="700">49.70%</text><text x="320.67" y="215.37" text-anchor="start" fill="#a32874" font-size="18" font-weight="400">May 2012</text></g></svg></div>
-    <aside class="finding">  <strong class="stat">23.02 pp</strong><h3>smaller maximum drawdown</h3>
+    <div class="visual"><svg viewBox="0 0 820 350" role="img" aria-label="Monthly drawdowns from September 2006 to September 2023. Losses increase downward. Covariance only reached 26.68% and scaled basic reached 49.70%." fill="#0b163b" font-size="21"><defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#143dff" stop-opacity=".12"/><stop offset="1" stop-color="#143dff" stop-opacity=".01"/></linearGradient></defs><line data-from="1" x1="65.00" y1="15.00" x2="796.00" y2="15.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text data-from="1" x="54.00" y="22.00" text-anchor="end" fill="#485570" font-size="19" font-weight="400">0%</text><line data-from="1" x1="65.00" y1="69.20" x2="796.00" y2="69.20" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text data-from="1" x="54.00" y="76.20" text-anchor="end" fill="#485570" font-size="19" font-weight="400">10%</text><line data-from="1" x1="65.00" y1="123.40" x2="796.00" y2="123.40" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text data-from="1" x="54.00" y="130.40" text-anchor="end" fill="#485570" font-size="19" font-weight="400">20%</text><line data-from="1" x1="65.00" y1="177.60" x2="796.00" y2="177.60" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text data-from="1" x="54.00" y="184.60" text-anchor="end" fill="#485570" font-size="19" font-weight="400">30%</text><line data-from="1" x1="65.00" y1="231.80" x2="796.00" y2="231.80" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text data-from="1" x="54.00" y="238.80" text-anchor="end" fill="#485570" font-size="19" font-weight="400">40%</text><line data-from="1" x1="65.00" y1="286.00" x2="796.00" y2="286.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="none"/><text data-from="1" x="54.00" y="293.00" text-anchor="end" fill="#485570" font-size="19" font-weight="400">50%</text><text data-from="1" x="65.00" y="335.00" text-anchor="middle" fill="#485570" font-size="19" font-weight="400">2006</text><text data-from="1" x="165.33" y="335.00" text-anchor="middle" fill="#485570" font-size="19" font-weight="400">2009</text><text data-from="1" x="294.33" y="335.00" text-anchor="middle" fill="#485570" font-size="19" font-weight="400">2012</text><text data-from="1" x="423.33" y="335.00" text-anchor="middle" fill="#485570" font-size="19" font-weight="400">2015</text><text data-from="1" x="552.33" y="335.00" text-anchor="middle" fill="#485570" font-size="19" font-weight="400">2018</text><text data-from="1" x="681.33" y="335.00" text-anchor="middle" fill="#485570" font-size="19" font-weight="400">2021</text><text data-from="1" x="796.00" y="335.00" text-anchor="middle" fill="#485570" font-size="19" font-weight="400">2023</text><g data-from="2" class="wipe" style="--delay:0.00s"><path d="M65.00 20.14L68.58 31.24L72.17 52.16L75.75 52.57L79.33 57.57L82.92 57.42L86.50 55.62L90.08 61.54L93.67 65.45L97.25 72.01L100.83 106.23L104.42 144.05L108.00 153.54L111.58 158.85L115.17 152.07L118.75 154.06L122.33 159.63L125.92 148.76L129.50 152.32L133.08 134.66L136.67 133.31L140.25 142.99L143.83 133.09L147.42 128.85L151.00 130.99L154.58 81.69L158.17 61.73L161.75 24.62L165.33 27.98L168.92 30.27L172.50 23.33L176.08 28.58L179.67 27.85L183.25 25.55L186.83 26.70L190.42 29.17L194.00 36.09L197.58 29.73L201.17 20.14L204.75 22.26L208.33 28.99L211.92 27.11L215.50 27.36L219.08 41.48L222.67 51.87L226.25 58.76L229.83 62.02L233.42 61.50L237.00 70.12L240.58 74.75L244.17 76.53L247.75 92.22L251.33 91.88L254.92 82.09L258.50 77.66L262.08 65.35L265.67 71.02L269.25 74.62L272.83 77.25L276.42 84.11L280.00 73.08L283.58 75.08L287.17 53.84L290.75 45.15L294.33 44.56L297.92 33.04L301.50 31.59L305.08 46.14L308.67 60.20L312.25 59.20L315.83 36.57L319.42 19.33L323.00 18.29L326.58 18.72L330.17 24.51L333.75 27.68L337.33 36.50L340.92 53.85L344.50 47.76L348.08 41.77L351.67 23.55L355.25 25.08L358.83 30.41L362.42 35.62L366.00 29.92L369.58 42.02L373.17 22.83L376.75 21.42L380.33 25.63L383.92 21.01L387.50 22.48L391.08 27.52L394.67 31.42L398.25 32.10L401.83 52.83L405.42 55.44L409.00 47.38L412.58 47.30L416.17 45.26L419.75 47.45L423.33 48.16L426.92 21.00L430.50 23.84L434.08 22.58L437.67 28.05L441.25 35.08L444.83 36.92L448.42 30.65L452.00 25.42L455.58 19.33L459.17 26.85L462.75 43.47L466.33 43.46L469.92 54.53L473.50 45.49L477.08 43.42L480.67 37.90L484.25 37.53L487.83 36.77L491.42 29.30L495.00 27.51L498.58 26.18L502.17 25.56L505.75 30.62L509.33 20.42L512.92 25.11L516.50 22.22L520.08 24.63L523.67 20.68L527.25 32.08L530.83 31.71L534.42 22.68L538.00 30.92L541.58 28.62L545.17 19.96L548.75 19.29L552.33 23.43L555.92 20.80L559.50 34.78L563.08 21.39L566.67 40.59L570.25 39.48L573.83 30.31L577.42 22.26L581.00 28.34L584.58 33.71L588.17 35.89L591.75 29.99L595.33 23.31L598.92 30.97L602.50 32.29L606.08 39.08L609.67 24.84L613.25 25.32L616.83 30.08L620.42 30.72L624.00 29.56L627.58 34.08L631.17 45.52L634.75 50.61L638.33 43.03L641.92 32.82L645.50 46.09L649.08 43.31L652.67 30.42L656.25 21.80L659.83 24.10L663.42 17.33L667.00 21.85L670.58 26.87L674.17 31.83L677.75 30.58L681.33 32.91L684.92 30.76L688.50 29.15L692.08 30.44L695.67 26.59L699.25 33.44L702.83 26.36L706.42 20.30L710.00 17.66L713.58 32.95L717.17 39.52L720.75 28.44L724.33 22.95L727.92 23.97L731.50 21.60L735.08 32.49L738.67 25.36L742.25 24.19L745.83 30.07L749.42 29.77L753.00 29.28L756.58 25.00L760.17 19.56L763.75 23.92L767.33 21.95L770.92 27.54L774.50 27.63L778.08 19.07L781.67 17.82L785.25 22.11L788.83 21.64L792.42 23.35L796.00 16.52V15H65Z" fill="url(#shade)"/><path d="M65.00 20.14L68.58 31.24L72.17 52.16L75.75 52.57L79.33 57.57L82.92 57.42L86.50 55.62L90.08 61.54L93.67 65.45L97.25 72.01L100.83 106.23L104.42 144.05L108.00 153.54L111.58 158.85L115.17 152.07L118.75 154.06L122.33 159.63L125.92 148.76L129.50 152.32L133.08 134.66L136.67 133.31L140.25 142.99L143.83 133.09L147.42 128.85L151.00 130.99L154.58 81.69L158.17 61.73L161.75 24.62L165.33 27.98L168.92 30.27L172.50 23.33L176.08 28.58L179.67 27.85L183.25 25.55L186.83 26.70L190.42 29.17L194.00 36.09L197.58 29.73L201.17 20.14L204.75 22.26L208.33 28.99L211.92 27.11L215.50 27.36L219.08 41.48L222.67 51.87L226.25 58.76L229.83 62.02L233.42 61.50L237.00 70.12L240.58 74.75L244.17 76.53L247.75 92.22L251.33 91.88L254.92 82.09L258.50 77.66L262.08 65.35L265.67 71.02L269.25 74.62L272.83 77.25L276.42 84.11L280.00 73.08L283.58 75.08L287.17 53.84L290.75 45.15L294.33 44.56L297.92 33.04L301.50 31.59L305.08 46.14L308.67 60.20L312.25 59.20L315.83 36.57L319.42 19.33L323.00 18.29L326.58 18.72L330.17 24.51L333.75 27.68L337.33 36.50L340.92 53.85L344.50 47.76L348.08 41.77L351.67 23.55L355.25 25.08L358.83 30.41L362.42 35.62L366.00 29.92L369.58 42.02L373.17 22.83L376.75 21.42L380.33 25.63L383.92 21.01L387.50 22.48L391.08 27.52L394.67 31.42L398.25 32.10L401.83 52.83L405.42 55.44L409.00 47.38L412.58 47.30L416.17 45.26L419.75 47.45L423.33 48.16L426.92 21.00L430.50 23.84L434.08 22.58L437.67 28.05L441.25 35.08L444.83 36.92L448.42 30.65L452.00 25.42L455.58 19.33L459.17 26.85L462.75 43.47L466.33 43.46L469.92 54.53L473.50 45.49L477.08 43.42L480.67 37.90L484.25 37.53L487.83 36.77L491.42 29.30L495.00 27.51L498.58 26.18L502.17 25.56L505.75 30.62L509.33 20.42L512.92 25.11L516.50 22.22L520.08 24.63L523.67 20.68L527.25 32.08L530.83 31.71L534.42 22.68L538.00 30.92L541.58 28.62L545.17 19.96L548.75 19.29L552.33 23.43L555.92 20.80L559.50 34.78L563.08 21.39L566.67 40.59L570.25 39.48L573.83 30.31L577.42 22.26L581.00 28.34L584.58 33.71L588.17 35.89L591.75 29.99L595.33 23.31L598.92 30.97L602.50 32.29L606.08 39.08L609.67 24.84L613.25 25.32L616.83 30.08L620.42 30.72L624.00 29.56L627.58 34.08L631.17 45.52L634.75 50.61L638.33 43.03L641.92 32.82L645.50 46.09L649.08 43.31L652.67 30.42L656.25 21.80L659.83 24.10L663.42 17.33L667.00 21.85L670.58 26.87L674.17 31.83L677.75 30.58L681.33 32.91L684.92 30.76L688.50 29.15L692.08 30.44L695.67 26.59L699.25 33.44L702.83 26.36L706.42 20.30L710.00 17.66L713.58 32.95L717.17 39.52L720.75 28.44L724.33 22.95L727.92 23.97L731.50 21.60L735.08 32.49L738.67 25.36L742.25 24.19L745.83 30.07L749.42 29.77L753.00 29.28L756.58 25.00L760.17 19.56L763.75 23.92L767.33 21.95L770.92 27.54L774.50 27.63L778.08 19.07L781.67 17.82L785.25 22.11L788.83 21.64L792.42 23.35L796.00 16.52" fill="none" stroke="#143dff" stroke-width="3.1" stroke-linejoin="round" stroke-dasharray="none"/></g><line data-from="2" x1="562.00" y1="244.00" x2="615.00" y2="244.00" stroke="#143dff" stroke-width="3.5" stroke-dasharray="none"/><text data-from="2" x="629.00" y="251.00" text-anchor="start" fill="#0b163b" font-size="20" font-weight="400">Covariance only</text><g data-from="1" class="wipe" style="--delay:0.00s"><path d="M65.00 21.50L68.58 40.79L72.17 62.86L75.75 63.15L79.33 75.47L82.92 80.09L86.50 85.32L90.08 95.42L93.67 96.25L97.25 113.14L100.83 136.73L104.42 170.09L108.00 180.73L111.58 187.70L115.17 190.66L118.75 199.08L122.33 205.03L125.92 202.66L129.50 206.78L133.08 202.61L136.67 214.66L140.25 220.68L143.83 223.42L147.42 222.73L151.00 223.89L154.58 228.60L158.17 224.70L161.75 217.75L165.33 221.18L168.92 217.28L172.50 209.40L176.08 205.29L179.67 205.58L183.25 206.79L186.83 211.21L190.42 210.10L194.00 212.72L197.58 214.52L201.17 213.89L204.75 214.89L208.33 221.89L211.92 221.82L215.50 226.38L219.08 234.03L222.67 246.07L226.25 252.35L229.83 254.46L233.42 254.06L237.00 259.77L240.58 264.05L244.17 268.87L247.75 276.43L251.33 276.34L254.92 272.42L258.50 271.65L262.08 269.54L265.67 274.30L269.25 274.89L272.83 273.36L276.42 276.73L280.00 280.26L283.58 279.93L287.17 276.60L290.75 275.15L294.33 277.96L297.92 279.72L301.50 274.47L305.08 277.71L308.67 284.37L312.25 284.20L315.83 277.14L319.42 267.53L323.00 264.43L326.58 262.96L330.17 255.40L333.75 251.09L337.33 250.31L340.92 255.97L344.50 253.42L348.08 253.94L351.67 240.00L355.25 237.92L358.83 241.60L362.42 244.61L366.00 245.49L369.58 251.78L373.17 251.61L376.75 250.94L380.33 252.71L383.92 248.19L387.50 250.14L391.08 252.59L394.67 255.26L398.25 259.82L401.83 267.99L405.42 267.88L409.00 268.59L412.58 271.08L416.17 268.12L419.75 272.10L423.33 276.34L426.92 267.03L430.50 261.73L434.08 256.29L437.67 259.97L441.25 263.36L444.83 270.20L448.42 271.49L452.00 272.15L455.58 271.63L459.17 256.56L462.75 260.46L466.33 260.10L469.92 265.46L473.50 261.70L477.08 259.41L480.67 259.92L484.25 260.17L487.83 263.20L491.42 261.57L495.00 261.84L498.58 263.29L502.17 263.17L505.75 255.37L509.33 249.43L512.92 243.54L516.50 238.41L520.08 242.76L523.67 241.46L527.25 238.91L530.83 240.37L534.42 238.36L538.00 241.50L541.58 241.84L545.17 228.67L548.75 220.29L552.33 218.78L555.92 212.72L559.50 209.13L563.08 206.72L566.67 215.31L570.25 215.84L573.83 205.60L577.42 194.86L581.00 195.59L584.58 198.42L588.17 187.80L591.75 185.06L595.33 174.24L598.92 154.12L602.50 156.70L606.08 156.01L609.67 148.73L613.25 145.57L616.83 151.31L620.42 150.75L624.00 155.86L627.58 158.36L631.17 161.17L634.75 169.43L638.33 169.47L641.92 156.53L645.50 154.13L649.08 114.67L652.67 109.87L656.25 103.57L659.83 89.87L663.42 79.79L667.00 78.50L670.58 79.73L674.17 75.79L677.75 75.53L681.33 75.79L684.92 71.69L688.50 75.94L692.08 77.48L695.67 72.73L699.25 75.60L702.83 74.64L706.42 75.97L710.00 75.22L713.58 73.08L717.17 77.49L720.75 73.92L724.33 68.25L727.92 58.12L731.50 53.65L735.08 45.88L738.67 34.83L742.25 31.49L745.83 28.10L749.42 23.18L753.00 24.00L756.58 23.35L760.17 20.87L763.75 23.14L767.33 20.61L770.92 27.90L774.50 29.64L778.08 25.42L781.67 18.03L785.25 18.53L788.83 22.76L792.42 22.29L796.00 16.40" fill="none" stroke="#a32874" stroke-width="3.1" stroke-linejoin="round" stroke-dasharray="8 5"/></g><line data-from="1" x1="562.00" y1="277.00" x2="615.00" y2="277.00" stroke="#a32874" stroke-width="3.5" stroke-dasharray="8 5"/><text data-from="1" x="629.00" y="284.00" text-anchor="start" fill="#0b163b" font-size="20" font-weight="400">Scaled basic</text><g data-from="2" class="appear" style="--delay:0.68s"><line data-from="1" x1="122.33" y1="159.63" x2="155.33" y2="160.63" stroke="#143dff" stroke-width="1.5" stroke-dasharray="none"/><circle cx="122.33" cy="159.63" r="7" fill="#143dff" stroke="white" stroke-width="2"/><text data-from="1" x="161.33" y="166.63" text-anchor="start" fill="#143dff" font-size="23" font-weight="700">26.68%</text><text data-from="1" x="161.33" y="188.63" text-anchor="start" fill="#143dff" font-size="18" font-weight="400">Jan 2008</text></g><g data-from="1" class="appear" style="--delay:0.68s"><line data-from="1" x1="308.67" y1="284.37" x2="314.67" y2="187.37" stroke="#a32874" stroke-width="1.5" stroke-dasharray="none"/><circle cx="308.67" cy="284.37" r="7" fill="#a32874" stroke="white" stroke-width="2"/><text data-from="1" x="320.67" y="193.37" text-anchor="start" fill="#a32874" font-size="23" font-weight="700">49.70%</text><text data-from="1" x="320.67" y="215.37" text-anchor="start" fill="#a32874" font-size="18" font-weight="400">May 2012</text></g></svg></div>
+    <aside class="finding">
+      <div class="cue" data-cue="1" id="slide-12-step-1">
+        <strong class="expression">49.70%</strong>
+        <h3>Scaled basic</h3><p>Maximum drawdown in May 2012. No 252-return window exceeded 10% volatility.</p>
+      </div>
+      <div class="cue" data-cue="2" id="slide-12-step-2">
+        <strong class="expression">26.68%</strong>
+        <h3>Covariance only</h3><p>The optimizer can change relative stock weights while keeping the same stressed risk limit.</p>
+      </div>
+      <div class="result" data-cue="3" id="slide-12-step-3">  <strong class="stat">23.02 pp</strong><h3>smaller maximum drawdown</h3>
   <p>Realized volatility rose from 5.95% to 8.77%. More windows exceeded 10%.</p>
-</aside>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#tab:scaling" target="_blank" rel="noopener">Table 5 · 205 months <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 <section id="slide-13" class="slide" aria-roledescription="slide" aria-labelledby="title-13">
   <div class="heading">
-    <h2 id="title-13">Less leverage can allow more nominal risk</h2>
+    <h2 id="title-13">How does the optimizer use the risk budget?</h2>
     <p>Average daily shares of stressed variance · Seed 1</p>
   </div>
   <div class="body">
-    <div class="visual"><svg viewBox="0 0 820 350" role="img" aria-label="Variance shares and nominal risk" fill="#0b163b" font-size="21"><rect x="40.00" y="18.00" width="22.00" height="22" fill="#143dff"/><text x="73.00" y="37.00" text-anchor="start" fill="#0b163b" font-size="23" font-weight="400">Nominal variance</text><rect x="409.00" y="18.00" width="22.00" height="22" fill="#a32874"/><text x="442.00" y="37.00" text-anchor="start" fill="#0b163b" font-size="23" font-weight="400">Uncertainty</text><text x="39.00" y="101.00" text-anchor="start" fill="#0b163b" font-size="24" font-weight="600">Covariance only</text><text x="782.00" y="101.00" text-anchor="end" fill="#485570" font-size="22" font-weight="400">6.97% nominal risk</text><g class="wipe" style="--delay:0.00s"><rect x="39.00" y="116.00" width="362.19" height="61" fill="#143dff"/><text x="220.09" y="156.00" text-anchor="middle" fill="white" font-size="25" font-weight="700">48.81%</text></g><g class="wipe" style="--delay:0.29s"><rect x="401.19" y="116.00" width="379.81" height="61" fill="#a32874"/><text x="591.09" y="156.00" text-anchor="middle" fill="white" font-size="25" font-weight="700">51.19%</text></g><text x="39.00" y="237.00" text-anchor="start" fill="#0b163b" font-size="24" font-weight="600">Joint protection</text><text x="782.00" y="237.00" text-anchor="end" fill="#485570" font-size="22" font-weight="400">7.27% nominal risk</text><g class="wipe" style="--delay:0.42s"><rect x="39.00" y="252.00" width="393.30" height="61" fill="#143dff"/><text x="235.65" y="292.00" text-anchor="middle" fill="white" font-size="25" font-weight="700">53.01%</text></g><g class="wipe" style="--delay:0.71s"><rect x="432.30" y="252.00" width="348.70" height="61" fill="#a32874"/><text x="606.65" y="292.00" text-anchor="middle" fill="white" font-size="25" font-weight="700">46.99%</text></g></svg></div>
-    <aside class="finding">  <strong class="stat">44,359</strong><h3>of 44,360 comparisons</h3><p>Nominal risk rose in all but one. A smaller uncertainty term leaves more room for nominal variance when the risk limit binds.</p>
+    <div class="visual"><svg viewBox="0 0 820 350" role="img" aria-label="Variance shares and nominal risk" fill="#0b163b" font-size="21"><rect x="40.00" y="18.00" width="22.00" height="22" fill="#143dff"/><text data-from="1" x="73.00" y="37.00" text-anchor="start" fill="#0b163b" font-size="23" font-weight="400">Nominal variance</text><rect x="409.00" y="18.00" width="22.00" height="22" fill="#a32874"/><text data-from="1" x="442.00" y="37.00" text-anchor="start" fill="#0b163b" font-size="23" font-weight="400">Uncertainty</text><text data-from="1" x="39.00" y="101.00" text-anchor="start" fill="#0b163b" font-size="24" font-weight="600">Covariance only</text><text data-from="1" x="782.00" y="101.00" text-anchor="end" fill="#485570" font-size="22" font-weight="400">6.97% nominal risk</text><g data-from="1" class="wipe" style="--delay:0.00s"><rect x="39.00" y="116.00" width="362.19" height="61" fill="#143dff"/><text data-from="1" x="220.09" y="156.00" text-anchor="middle" fill="white" font-size="25" font-weight="700">48.81%</text></g><g data-from="1" class="wipe" style="--delay:0.22s"><rect x="401.19" y="116.00" width="379.81" height="61" fill="#a32874"/><text data-from="1" x="591.09" y="156.00" text-anchor="middle" fill="white" font-size="25" font-weight="700">51.19%</text></g><text data-from="2" x="39.00" y="237.00" text-anchor="start" fill="#0b163b" font-size="24" font-weight="600">Joint protection</text><text data-from="2" x="782.00" y="237.00" text-anchor="end" fill="#485570" font-size="22" font-weight="400">7.27% nominal risk</text><g data-from="2" class="wipe" style="--delay:0.00s"><rect x="39.00" y="252.00" width="393.30" height="61" fill="#143dff"/><text data-from="1" x="235.65" y="292.00" text-anchor="middle" fill="white" font-size="25" font-weight="700">53.01%</text></g><g data-from="2" class="wipe" style="--delay:0.22s"><rect x="432.30" y="252.00" width="348.70" height="61" fill="#a32874"/><text data-from="1" x="606.65" y="292.00" text-anchor="middle" fill="white" font-size="25" font-weight="700">46.99%</text></g></svg></div>
+    <aside class="finding">
+      <div class="cue" data-cue="1" id="slide-13-step-1">
+        <strong class="expression">51.19%</strong>
+        <h3>Uncertainty share</h3><p>On a day when the budget binds, nominal variance and the uncertainty charge sum to τ².</p>
+      </div>
+      <div class="cue" data-cue="2" id="slide-13-step-2">
+        <strong class="expression">τ² − η(sᵀ|w|)²</strong>
+        <h3>Nominal variance</h3><p>The amount freed depends on volatility-weighted exposure. Gross exposure alone does not determine it.</p>
+      </div>
+      <div class="result" data-cue="3" id="slide-13-step-3">  <strong class="stat">44,359</strong><h3>of 44,360 comparisons</h3><p>Nominal risk rose in all but one. A smaller uncertainty term leaves more room for nominal variance when the risk limit binds.</p>
 
-</aside>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#eq:balance" target="_blank" rel="noopener">Risk budget · Equations 9–10 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 <section id="slide-14" class="slide" aria-roledescription="slide" aria-labelledby="title-14">
   <div class="heading">
-    <h2 id="title-14">Tracking improves despite more overshoots</h2>
+    <h2 id="title-14">Can more overshoots mean better tracking?</h2>
     <p>Mean distance from 10% in percentage points · 4,184 overlapping windows of 252 returns · Seed 1</p>
   </div>
   <div class="body">
-    <div class="visual"><svg viewBox="0 0 820 350" role="img" aria-label="Mean shortfall and overshoot in percentage points" fill="#0b163b" font-size="21"><rect x="40.00" y="18.00" width="22.00" height="22" fill="#143dff"/><text x="73.00" y="37.00" text-anchor="start" fill="#0b163b" font-size="23" font-weight="400">Shortfall</text><rect x="409.00" y="18.00" width="22.00" height="22" fill="#a32874"/><text x="442.00" y="37.00" text-anchor="start" fill="#0b163b" font-size="23" font-weight="400">Overshoot</text><text x="39.00" y="101.00" text-anchor="start" fill="#0b163b" font-size="24" font-weight="600">Covariance only</text><text x="782.00" y="101.00" text-anchor="end" fill="#485570" font-size="22" font-weight="400">2.041 pp total</text><g class="wipe" style="--delay:0.00s"><rect x="39.00" y="116.00" width="606.60" height="61" fill="#143dff"/><text x="342.30" y="156.00" text-anchor="middle" fill="white" font-size="25" font-weight="700">1.717</text></g><g class="wipe" style="--delay:0.29s"><rect x="645.60" y="116.00" width="114.56" height="61" fill="#a32874"/><text x="702.88" y="156.00" text-anchor="middle" fill="white" font-size="25" font-weight="700">0.324</text></g><text x="39.00" y="237.00" text-anchor="start" fill="#0b163b" font-size="24" font-weight="600">Joint protection</text><text x="782.00" y="237.00" text-anchor="end" fill="#485570" font-size="22" font-weight="400">1.967 pp total</text><g class="wipe" style="--delay:0.42s"><rect x="39.00" y="252.00" width="548.98" height="61" fill="#143dff"/><text x="313.49" y="292.00" text-anchor="middle" fill="white" font-size="25" font-weight="700">1.554</text></g><g class="wipe" style="--delay:0.71s"><rect x="587.98" y="252.00" width="145.98" height="61" fill="#a32874"/><text x="660.97" y="292.00" text-anchor="middle" fill="white" font-size="25" font-weight="700">0.413</text></g></svg></div>
-    <aside class="finding">  <strong class="stat">77.84%</strong><h3>of windows closer to target</h3><p>Joint protection reduced shortfall by 0.163 points and added 0.089 to overshoot. Both averages include zeros.</p>
+    <div class="visual"><svg viewBox="0 0 820 350" role="img" aria-label="Mean shortfall and overshoot in percentage points" fill="#0b163b" font-size="21"><rect x="40.00" y="18.00" width="22.00" height="22" fill="#143dff"/><text data-from="1" x="73.00" y="37.00" text-anchor="start" fill="#0b163b" font-size="23" font-weight="400">Shortfall</text><rect x="409.00" y="18.00" width="22.00" height="22" fill="#a32874"/><text data-from="1" x="442.00" y="37.00" text-anchor="start" fill="#0b163b" font-size="23" font-weight="400">Overshoot</text><text data-from="1" x="39.00" y="101.00" text-anchor="start" fill="#0b163b" font-size="24" font-weight="600">Covariance only</text><text data-from="1" x="782.00" y="101.00" text-anchor="end" fill="#485570" font-size="22" font-weight="400">2.041 pp total</text><g data-from="1" class="wipe" style="--delay:0.00s"><rect x="39.00" y="116.00" width="606.60" height="61" fill="#143dff"/><text data-from="1" x="342.30" y="156.00" text-anchor="middle" fill="white" font-size="25" font-weight="700">1.717</text></g><g data-from="1" class="wipe" style="--delay:0.22s"><rect x="645.60" y="116.00" width="114.56" height="61" fill="#a32874"/><text data-from="1" x="702.88" y="156.00" text-anchor="middle" fill="white" font-size="25" font-weight="700">0.324</text></g><text data-from="2" x="39.00" y="237.00" text-anchor="start" fill="#0b163b" font-size="24" font-weight="600">Joint protection</text><text data-from="2" x="782.00" y="237.00" text-anchor="end" fill="#485570" font-size="22" font-weight="400">1.967 pp total</text><g data-from="2" class="wipe" style="--delay:0.00s"><rect x="39.00" y="252.00" width="548.98" height="61" fill="#143dff"/><text data-from="1" x="313.49" y="292.00" text-anchor="middle" fill="white" font-size="25" font-weight="700">1.554</text></g><g data-from="2" class="wipe" style="--delay:0.22s"><rect x="587.98" y="252.00" width="145.98" height="61" fill="#a32874"/><text data-from="1" x="660.97" y="292.00" text-anchor="middle" fill="white" font-size="25" font-weight="700">0.413</text></g></svg></div>
+    <aside class="finding">
+      <div class="cue" data-cue="1" id="slide-14-step-1">
+        <strong class="expression">U + O</strong>
+        <h3>Equal costs</h3><p>U is mean shortfall. O is mean overshoot. Both averages include zero contributions.</p>
+      </div>
+      <div class="cue" data-cue="2" id="slide-14-step-2">
+        <strong class="expression">−0.074 pp</strong>
+        <h3>Change in average error</h3><p>Shortfall falls by 0.163 points. Overshoot rises by 0.089 points.</p>
+      </div>
+      <div class="result" data-cue="3" id="slide-14-step-3">  <strong class="stat">77.84%</strong><h3>of windows closer to target</h3><p>Joint protection reduced shortfall by 0.163 points and added 0.089 to overshoot. Both averages include zeros.</p>
 
-</aside>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#tab:track" target="_blank" rel="noopener">Table 4 · Mean absolute deviations <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 <section id="slide-15" class="slide" aria-roledescription="slide" aria-labelledby="title-15">
@@ -524,8 +668,8 @@
 <text x="4" y="26" text-anchor="start" fill="#0b163b" font-weight="bold">Weighted loss (pp)</text>
 <path d="M336 19h42" stroke="#143dff" stroke-width="4"/>
 <text x="389" y="26" text-anchor="start" fill="#143dff">Covariance only</text>
-<path d="M590 19h42" stroke="#a32874" stroke-width="4" stroke-dasharray="10 6"/>
-<text x="643" y="26" text-anchor="start" fill="#a32874">Joint protection</text>
+<path data-from="2" d="M590 19h42" stroke="#a32874" stroke-width="4" stroke-dasharray="10 6"/>
+<text data-from="2" x="643" y="26" text-anchor="start" fill="#a32874">Joint protection</text>
 <path d="M64 278.0H800" stroke="#c6d1e6"/><text x="52" y="285.0" text-anchor="end">1.5</text>
 <path d="M64 216.0H800" stroke="#c6d1e6"/><text x="52" y="223.0" text-anchor="end">2.0</text>
 <path d="M64 154.0H800" stroke="#c6d1e6"/><text x="52" y="161.0" text-anchor="end">2.5</text>
@@ -541,27 +685,41 @@
 <path d="M708.0 278v6" stroke="#0b163b"/><text x="708.0" y="307">3.5</text>
 <path d="M800.0 278v6" stroke="#0b163b"/><text x="800.0" y="307">4</text>
 <path class="trace" pathLength="1" d="M64 251.119L800 90.299" stroke="#143dff" stroke-width="4" fill="none"/>
-<g class="wipe" style="--delay:0.12s"><path d="M64 271.337L800 66.416" stroke="#a32874" stroke-width="4" stroke-dasharray="12 7" fill="none"/></g>
-<g class="appear" style="--delay:0.65s">
+<g data-from="2" class="wipe" style="--delay:0.12s"><path d="M64 271.337L800 66.416" stroke="#a32874" stroke-width="4" stroke-dasharray="12 7" fill="none"/></g>
+<g data-from="4" class="appear" style="--delay:0.08s">
 <g id="loss-marker" transform="translate(432.0 0)" data-left="64" data-dx="184.0" data-origin="464.0" data-dy="124">
 <path d="M0 50V278" stroke="#485570" stroke-width="2" stroke-dasharray="4 5"/>
 <circle cy="170.709" r="7.5" stroke="#143dff" stroke-width="3" fill="white"/>
 <circle cy="168.877" r="4.5" stroke="white" stroke-width="1.5" fill="#a32874"/>
 </g></g>
-<g class="appear" style="--delay:0.5s" fill="#0b163b">
+<g data-from="3" class="appear" style="--delay:0.08s" fill="#0b163b">
 <path d="M401.421 177.391l-40 -54h-20" fill="none" stroke="#0b163b" stroke-width="1.5"/>
 <circle cx="401.421" cy="177.391" r="6" stroke="white" stroke-width="2"/>
 <text x="333.421" y="130.391" text-anchor="end" font-size="24" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="6">λ* = 1.834</text>
 </g></svg></div>
-    <aside class="finding">  <div class="control"><label for="cost-input">Overshoot cost</label>
+    <aside class="finding">
+      <div class="cue" data-cue="1" id="slide-15-step-1">
+        <strong class="expression">L = U + λO</strong>
+        <h3>Covariance only</h3><p>Keep the portfolios fixed. Only the cost of exceeding the target changes.</p>
+      </div>
+      <div class="cue" data-cue="2" id="slide-15-step-2">
+        <strong class="expression">ΔL = ΔU + λΔO</strong>
+        <h3>Compare losses</h3><p>The gap equals the change in shortfall plus λ times the change in overshoot.</p>
+      </div>
+      <div class="cue" data-cue="3" id="slide-15-step-3">
+        <strong class="expression">λ* = −ΔU / ΔO</strong>
+        <h3>Break-even cost</h3><p>Δ means joint minus covariance only. Use unrounded estimates to locate the crossing.</p>
+      </div>
+      <div class="result" data-cue="4" id="slide-15-step-4">  <div class="control"><label for="cost-input">Overshoot cost</label>
   <strong class="stat">λ = <output id="cost-value" for="cost-input">2.00</output></strong>
   <input id="cost-input" type="range" min="0" max="4" step="0.01" value="2"></div>
   <p id="cost-result" aria-live="polite">Covariance only wins by 0.01478 pp.</p>
-</aside>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#fig:asym" target="_blank" rel="noopener">Figure 4 · Fixed portfolio paths <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 <section id="slide-16" class="slide" aria-roledescription="slide" aria-labelledby="title-16">
@@ -585,26 +743,36 @@
 <path d="M64 202H800" stroke="#0b163b" stroke-width="2" stroke-dasharray="7 5"/>
 <text x="57" y="209" text-anchor="end" font-weight="bold" fill="#0b163b">λ = 2</text>
 <g id="seed-bars" data-base="278" data-dy="38">
-<g data-seed="1" fill="#143dff"><rect class="bar-y" style="--delay:0.04s" x="78.80" y="208.315" width="44" height="69.685"/><text class="appear" style="--delay:0.39s" x="100.80" y="193.000" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">1.834</text><text x="100.80" y="307" fill="#485570">1</text></g>
-<g data-seed="2" fill="#143dff"><rect class="bar-y" style="--delay:0.08s" x="152.40" y="205.776" width="44" height="72.224"/><text class="appear" style="--delay:0.43s" x="174.40" y="193.000" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">1.901</text><text x="174.40" y="307" fill="#485570">2</text></g>
-<g data-seed="3" fill="#143dff"><rect class="bar-y" style="--delay:0.12s" x="226.00" y="207.754" width="44" height="70.246"/><text class="appear" style="--delay:0.47s" x="248.00" y="193.000" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">1.849</text><text x="248.00" y="307" fill="#485570">3</text></g>
-<g data-seed="4" fill="#a32874"><rect class="bar-y" style="--delay:0.16s" x="299.60" y="179.032" width="44" height="98.968"/><text class="appear" style="--delay:0.51s" x="321.60" y="170.032" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">2.604</text><text x="321.60" y="307" fill="#485570">4</text></g>
-<g data-seed="5" fill="#a32874"><rect class="bar-y" style="--delay:0.20s" x="373.20" y="176.702" width="44" height="101.298"/><text class="appear" style="--delay:0.55s" x="395.20" y="167.702" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">2.666</text><text x="395.20" y="307" fill="#485570">5</text></g>
-<g data-seed="6" fill="#143dff"><rect class="bar-y" style="--delay:0.24s" x="446.80" y="209.625" width="44" height="68.375"/><text class="appear" style="--delay:0.59s" x="468.80" y="193.000" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">1.799</text><text x="468.80" y="307" fill="#485570">6</text></g>
-<g data-seed="7" fill="#a32874"><rect class="bar-y" style="--delay:0.28s" x="520.40" y="190.131" width="44" height="87.869"/><text class="appear" style="--delay:0.63s" x="542.40" y="181.131" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">2.312</text><text x="542.40" y="307" fill="#485570">7</text></g>
-<g data-seed="8" fill="#a32874"><rect class="bar-y" style="--delay:0.32s" x="594.00" y="108.816" width="44" height="169.184"/><text class="appear" style="--delay:0.67s" x="616.00" y="99.816" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">4.452</text><text x="616.00" y="307" fill="#485570">8</text></g>
-<g data-seed="9" fill="#a32874"><rect class="bar-y" style="--delay:0.36s" x="667.60" y="177.323" width="44" height="100.677"/><text class="appear" style="--delay:0.71s" x="689.60" y="168.323" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">2.649</text><text x="689.60" y="307" fill="#485570">9</text></g>
-<g data-seed="10" fill="#a32874"><rect class="bar-y" style="--delay:0.40s" x="741.20" y="198.779" width="44" height="79.221"/><text class="appear" style="--delay:0.75s" x="763.20" y="189.779" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">2.085</text><text x="763.20" y="307" fill="#485570">10</text></g>
+<g data-from="1" data-seed="1" fill="#143dff"><rect class="bar-y" style="--delay:0.04s" x="78.80" y="208.315" width="44" height="69.685"/><text class="appear" style="--delay:0.39s" x="100.80" y="193.000" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">1.834</text><text x="100.80" y="307" fill="#485570">1</text></g>
+<g data-from="2" data-seed="2" fill="#143dff"><rect class="bar-y" style="--delay:0.08s" x="152.40" y="205.776" width="44" height="72.224"/><text class="appear" style="--delay:0.43s" x="174.40" y="193.000" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">1.901</text><text x="174.40" y="307" fill="#485570">2</text></g>
+<g data-from="2" data-seed="3" fill="#143dff"><rect class="bar-y" style="--delay:0.12s" x="226.00" y="207.754" width="44" height="70.246"/><text class="appear" style="--delay:0.47s" x="248.00" y="193.000" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">1.849</text><text x="248.00" y="307" fill="#485570">3</text></g>
+<g data-from="2" data-seed="4" fill="#a32874"><rect class="bar-y" style="--delay:0.16s" x="299.60" y="179.032" width="44" height="98.968"/><text class="appear" style="--delay:0.51s" x="321.60" y="170.032" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">2.604</text><text x="321.60" y="307" fill="#485570">4</text></g>
+<g data-from="2" data-seed="5" fill="#a32874"><rect class="bar-y" style="--delay:0.20s" x="373.20" y="176.702" width="44" height="101.298"/><text class="appear" style="--delay:0.55s" x="395.20" y="167.702" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">2.666</text><text x="395.20" y="307" fill="#485570">5</text></g>
+<g data-from="2" data-seed="6" fill="#143dff"><rect class="bar-y" style="--delay:0.24s" x="446.80" y="209.625" width="44" height="68.375"/><text class="appear" style="--delay:0.59s" x="468.80" y="193.000" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">1.799</text><text x="468.80" y="307" fill="#485570">6</text></g>
+<g data-from="2" data-seed="7" fill="#a32874"><rect class="bar-y" style="--delay:0.28s" x="520.40" y="190.131" width="44" height="87.869"/><text class="appear" style="--delay:0.63s" x="542.40" y="181.131" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">2.312</text><text x="542.40" y="307" fill="#485570">7</text></g>
+<g data-from="2" data-seed="8" fill="#a32874"><rect class="bar-y" style="--delay:0.32s" x="594.00" y="108.816" width="44" height="169.184"/><text class="appear" style="--delay:0.67s" x="616.00" y="99.816" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">4.452</text><text x="616.00" y="307" fill="#485570">8</text></g>
+<g data-from="2" data-seed="9" fill="#a32874"><rect class="bar-y" style="--delay:0.36s" x="667.60" y="177.323" width="44" height="100.677"/><text class="appear" style="--delay:0.71s" x="689.60" y="168.323" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">2.649</text><text x="689.60" y="307" fill="#485570">9</text></g>
+<g data-from="2" data-seed="10" fill="#a32874"><rect class="bar-y" style="--delay:0.40s" x="741.20" y="198.779" width="44" height="79.221"/><text class="appear" style="--delay:0.75s" x="763.20" y="189.779" font-weight="bold" paint-order="stroke" stroke="white" stroke-width="5">2.085</text><text x="763.20" y="307" fill="#485570">10</text></g>
 </g></svg></div>
-    <aside class="finding">  <strong class="stat" id="seed-wins">6 / 10</strong><h3>joint wins at λ = 2</h3>
+    <aside class="finding">
+      <div class="cue" data-cue="1" id="slide-16-step-1">
+        <strong class="expression">λ = 2</strong>
+        <h3>Read the threshold</h3><p>A bar below the dashed line favors covariance only. A bar above it favors joint protection.</p>
+      </div>
+      <div class="cue" data-cue="2" id="slide-16-step-2">
+        <strong class="expression">6 of 10</strong>
+        <h3>Joint wins</h3><p>Changing the forecast noise changes the ranking, even with the same returns.</p>
+      </div>
+      <div class="result" data-cue="3" id="slide-16-step-3">  <strong class="stat" id="seed-wins">6 / 10</strong><h3>joint wins at λ = 2</h3>
   <div class="control"><label for="length-input">Window</label>
     <select id="length-input"><option value="126">126 returns</option><option value="252" selected>252 returns</option><option value="504">504 returns</option></select></div>
   <p id="seed-result" aria-live="polite">Break-even costs range from 1.799 to 4.452.</p>
-</aside>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#tab:seeds" target="_blank" rel="noopener">Table 6 · Paired comparisons <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 <section id="slide-17" class="slide" aria-roledescription="slide" aria-labelledby="title-17">
@@ -613,14 +781,24 @@
     <p>Break-even overshoot cost · Hold shares or trade on 157 repeated rows · Seed 1</p>
   </div>
   <div class="body">
-    <div class="visual"><svg viewBox="0 0 820 350" role="img" aria-label="Four break-even penalties below the double-cost threshold at two." fill="#0b163b" font-size="21"><line x1="303.00" y1="28.00" x2="303.00" y2="295.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="5 5"/><text x="303.00" y="329.00" text-anchor="middle" fill="#485570" font-size="21" font-weight="400">1.80</text><line x1="411.00" y1="28.00" x2="411.00" y2="295.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="5 5"/><text x="411.00" y="329.00" text-anchor="middle" fill="#485570" font-size="21" font-weight="400">1.85</text><line x1="519.00" y1="28.00" x2="519.00" y2="295.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="5 5"/><text x="519.00" y="329.00" text-anchor="middle" fill="#485570" font-size="21" font-weight="400">1.90</text><line x1="627.00" y1="28.00" x2="627.00" y2="295.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="5 5"/><text x="627.00" y="329.00" text-anchor="middle" fill="#485570" font-size="21" font-weight="400">1.95</text><line x1="735.00" y1="28.00" x2="735.00" y2="295.00" stroke="#143dff" stroke-width="2" stroke-dasharray="5 5"/><text x="735.00" y="329.00" text-anchor="middle" fill="#485570" font-size="21" font-weight="400">2.00</text><text x="278.00" y="65.00" text-anchor="end" fill="#0b163b" font-size="23" font-weight="400">Centered · Trade</text><g class="appear" style="--delay:0.00s"><line x1="376.03" y1="58.00" x2="735.00" y2="58.00" stroke="#b6c5ff" stroke-width="6" stroke-dasharray="none"/><circle cx="376.03" cy="58.00" r="7" fill="#143dff" stroke="white" stroke-width="2"/><text x="362.03" y="65.00" text-anchor="end" fill="#143dff" font-size="22" font-weight="700">1.834</text></g><text x="278.00" y="134.00" text-anchor="end" fill="#0b163b" font-size="23" font-weight="400">Centered · Hold</text><g class="appear" style="--delay:0.22s"><line x1="579.74" y1="127.00" x2="735.00" y2="127.00" stroke="#b6c5ff" stroke-width="6" stroke-dasharray="none"/><circle cx="579.74" cy="127.00" r="7" fill="#143dff" stroke="white" stroke-width="2"/><text x="565.74" y="134.00" text-anchor="end" fill="#143dff" font-size="22" font-weight="700">1.928</text></g><text x="278.00" y="203.00" text-anchor="end" fill="#0b163b" font-size="23" font-weight="400">Second moment · Trade</text><g class="appear" style="--delay:0.44s"><line x1="454.44" y1="196.00" x2="735.00" y2="196.00" stroke="#b6c5ff" stroke-width="6" stroke-dasharray="none"/><circle cx="454.44" cy="196.00" r="7" fill="#143dff" stroke="white" stroke-width="2"/><text x="440.44" y="203.00" text-anchor="end" fill="#143dff" font-size="22" font-weight="700">1.870</text></g><text x="278.00" y="272.00" text-anchor="end" fill="#0b163b" font-size="23" font-weight="400">Second moment · Hold</text><g class="appear" style="--delay:0.66s"><line x1="671.61" y1="265.00" x2="735.00" y2="265.00" stroke="#b6c5ff" stroke-width="6" stroke-dasharray="none"/><circle cx="671.61" cy="265.00" r="7" fill="#143dff" stroke="white" stroke-width="2"/><text x="657.61" y="272.00" text-anchor="end" fill="#143dff" font-size="22" font-weight="700">1.971</text></g></svg></div>
-    <aside class="finding">  <strong class="stat">0.00247 pp</strong><h3>smallest winning margin</h3><p>At twice the cost, covariance alone wins in all four cases. Financing continues even when shares stay fixed.</p>
+    <div class="visual"><svg viewBox="0 0 820 350" role="img" aria-label="Four break-even penalties below the double-cost threshold at two." fill="#0b163b" font-size="21"><line data-from="1" x1="303.00" y1="28.00" x2="303.00" y2="295.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="5 5"/><text data-from="1" x="303.00" y="329.00" text-anchor="middle" fill="#485570" font-size="21" font-weight="400">1.80</text><line data-from="1" x1="411.00" y1="28.00" x2="411.00" y2="295.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="5 5"/><text data-from="1" x="411.00" y="329.00" text-anchor="middle" fill="#485570" font-size="21" font-weight="400">1.85</text><line data-from="1" x1="519.00" y1="28.00" x2="519.00" y2="295.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="5 5"/><text data-from="1" x="519.00" y="329.00" text-anchor="middle" fill="#485570" font-size="21" font-weight="400">1.90</text><line data-from="1" x1="627.00" y1="28.00" x2="627.00" y2="295.00" stroke="#c6d1e6" stroke-width="1" stroke-dasharray="5 5"/><text data-from="1" x="627.00" y="329.00" text-anchor="middle" fill="#485570" font-size="21" font-weight="400">1.95</text><line data-from="1" x1="735.00" y1="28.00" x2="735.00" y2="295.00" stroke="#143dff" stroke-width="2" stroke-dasharray="5 5"/><text data-from="1" x="735.00" y="329.00" text-anchor="middle" fill="#485570" font-size="21" font-weight="400">2.00</text><text data-from="1" x="278.00" y="65.00" text-anchor="end" fill="#0b163b" font-size="23" font-weight="400">Centered · Trade</text><g data-from="1" class="appear" style="--delay:0.00s"><line data-from="1" x1="376.03" y1="58.00" x2="735.00" y2="58.00" stroke="#b6c5ff" stroke-width="6" stroke-dasharray="none"/><circle cx="376.03" cy="58.00" r="7" fill="#143dff" stroke="white" stroke-width="2"/><text data-from="1" x="362.03" y="65.00" text-anchor="end" fill="#143dff" font-size="22" font-weight="700">1.834</text></g><text data-from="1" x="278.00" y="134.00" text-anchor="end" fill="#0b163b" font-size="23" font-weight="400">Centered · Hold</text><g data-from="1" class="appear" style="--delay:0.22s"><line data-from="1" x1="579.74" y1="127.00" x2="735.00" y2="127.00" stroke="#b6c5ff" stroke-width="6" stroke-dasharray="none"/><circle cx="579.74" cy="127.00" r="7" fill="#143dff" stroke="white" stroke-width="2"/><text data-from="1" x="565.74" y="134.00" text-anchor="end" fill="#143dff" font-size="22" font-weight="700">1.928</text></g><text data-from="2" x="278.00" y="203.00" text-anchor="end" fill="#0b163b" font-size="23" font-weight="400">Second moment · Trade</text><g data-from="2" class="appear" style="--delay:0.00s"><line data-from="1" x1="454.44" y1="196.00" x2="735.00" y2="196.00" stroke="#b6c5ff" stroke-width="6" stroke-dasharray="none"/><circle cx="454.44" cy="196.00" r="7" fill="#143dff" stroke="white" stroke-width="2"/><text data-from="1" x="440.44" y="203.00" text-anchor="end" fill="#143dff" font-size="22" font-weight="700">1.870</text></g><text data-from="2" x="278.00" y="272.00" text-anchor="end" fill="#0b163b" font-size="23" font-weight="400">Second moment · Hold</text><g data-from="2" class="appear" style="--delay:0.22s"><line data-from="1" x1="671.61" y1="265.00" x2="735.00" y2="265.00" stroke="#b6c5ff" stroke-width="6" stroke-dasharray="none"/><circle cx="671.61" cy="265.00" r="7" fill="#143dff" stroke="white" stroke-width="2"/><text data-from="1" x="657.61" y="272.00" text-anchor="end" fill="#143dff" font-size="22" font-weight="700">1.971</text></g></svg></div>
+    <aside class="finding">
+      <div class="cue" data-cue="1" id="slide-17-step-1">
+        <strong class="expression">157 rows</strong>
+        <h3>Repeated observations</h3><p>The first two rows use centered covariance. Holding shares still incurs financing costs.</p>
+      </div>
+      <div class="cue" data-cue="2" id="slide-17-step-2">
+        <strong class="expression">1.971</strong>
+        <h3>Closest crossing</h3><p>The bottom row combines second moments with holding shares on repeated rows.</p>
+      </div>
+      <div class="result" data-cue="3" id="slide-17-step-3">  <strong class="stat">0.00247 pp</strong><h3>smallest winning margin</h3><p>At twice the cost, covariance alone wins in all four cases. Financing continues even when shares stay fixed.</p>
 
-</aside>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#tab:crossings" target="_blank" rel="noopener">Table D3 · 252-return windows <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+<button type="button" data-zoom title="Enlarge chart (Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg> <span>Enlarge</span></button>    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 
@@ -632,15 +810,25 @@
   <div class="body">
     <div class="visual"><div class="decisions">
   <div class="appear"><h3>Ceiling</h3><p>To avoid overshoots, scale the basic portfolio.</p><div class="dots" aria-hidden="true"><i class="appear" style="--delay:0ms"></i><i class="appear" style="--delay:66ms"></i><i class="appear" style="--delay:132ms"></i><i class="appear" style="--delay:198ms"></i><i class="appear" style="--delay:264ms"></i><i class="appear" style="--delay:330ms"></i><i class="appear" style="--delay:396ms"></i><i class="appear" style="--delay:462ms"></i><i class="appear" style="--delay:528ms"></i><i class="appear" style="--delay:594ms"></i></div><b>0 of 10 seeds had an overshoot</b></div>
-  <div class="appear" style="--delay:.56s"><h3>Target</h3><p>To stay close to 10%, reoptimize the weights.</p><div class="dots" aria-hidden="true"><i class="appear" style="--delay:560ms"></i><i class="appear" style="--delay:626ms"></i><i class="appear" style="--delay:692ms"></i><i class="appear" style="--delay:758ms"></i><i class="appear" style="--delay:824ms"></i><i class="appear" style="--delay:890ms"></i><i class="appear" style="--delay:956ms"></i><i class="appear" style="--delay:1022ms"></i><i class="appear" style="--delay:1088ms"></i><i class="appear" style="--delay:1154ms"></i></div><b>10 of 10 seeds tracked more closely</b></div>
+  <div data-from="2" class="appear"><h3>Target</h3><p>To stay close to 10%, reoptimize the weights.</p><div class="dots" aria-hidden="true"><i class="appear" style="--delay:0ms"></i><i class="appear" style="--delay:66ms"></i><i class="appear" style="--delay:132ms"></i><i class="appear" style="--delay:198ms"></i><i class="appear" style="--delay:264ms"></i><i class="appear" style="--delay:330ms"></i><i class="appear" style="--delay:396ms"></i><i class="appear" style="--delay:462ms"></i><i class="appear" style="--delay:528ms"></i><i class="appear" style="--delay:594ms"></i></div><b>10 of 10 seeds tracked more closely</b></div>
 </div>
 </div>
-    <aside class="finding">  <h3>The trade-off</h3><p>Reoptimization reduced drawdowns but overshot more often. Future information, survivor selection and omitted market impact limit the conclusion to this simulation.</p>
-</aside>
+    <aside class="finding">
+      <div class="cue" data-cue="1" id="slide-18-step-1">
+        <strong class="expression">Ceiling</strong>
+        <h3>Avoid overshoots</h3><p>Compare 252-return windows across the ten paired seeds.</p>
+      </div>
+      <div class="cue" data-cue="2" id="slide-18-step-2">
+        <strong class="expression">Target</strong>
+        <h3>Reduce tracking error</h3><p>The reoptimized portfolios also exceeded 10% more often.</p>
+      </div>
+      <div class="result" data-cue="3" id="slide-18-step-3">  <h3>The trade-off</h3><p>Reoptimization reduced drawdowns but overshot more often. Future information, survivor selection and omitted market impact limit the conclusion to this simulation.</p>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#discussion" target="_blank" rel="noopener">Discussion · Tables 3–6 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 
@@ -652,16 +840,26 @@
   <div class="body">
     <div class="visual"><ol class="proof">
   <li class="appear">At a positive optimum <i>w</i>, suppose <span class="math">g(w) &lt; τ</span>.</li>
-  <li class="appear" style="--delay:.42s">Scale by <span class="math">k = τ / g(w) &gt; 1</span>. Cash absorbs the change.</li>
-  <li class="appear" style="--delay:.84s">Then <span class="math">g(kw) = τ</span> and <span class="math">f(kw) = kf(w) &gt; f(w)</span>. This contradicts optimality.</li>
+  <li data-from="2" class="appear">Scale by <span class="math">k = τ / g(w) &gt; 1</span>. Cash absorbs the change.</li>
+  <li data-from="3" class="appear">Then <span class="math">g(kw) = τ</span> and <span class="math">f(kw) = kf(w) &gt; f(w)</span>. This contradicts optimality.</li>
 </ol>
 </div>
-    <aside class="finding">  <strong class="formula">g(w) = τ</strong><h3>at a positive optimum</h3><p>Both stressed risk <i>g</i> and net forecast return <i>f</i> scale in direct proportion to the weights.</p>
-</aside>
+    <aside class="finding">
+      <div class="cue" data-cue="1" id="slide-19-step-1">
+        <strong class="expression">0 &lt; g(w) &lt; τ</strong>
+        <h3>Assume slack</h3><p>Positive definite covariance gives positive risk for any nonzero portfolio.</p>
+      </div>
+      <div class="cue" data-cue="2" id="slide-19-step-2">
+        <strong class="expression">k = τ / g(w)</strong>
+        <h3>Scale up</h3><p>Both risk and net forecast return scale in direct proportion to k.</p>
+      </div>
+      <div class="result" data-cue="3" id="slide-19-step-3">  <strong class="formula">g(w) = τ</strong><h3>at a positive optimum</h3><p>Both stressed risk <i>g</i> and net forecast return <i>f</i> scale in direct proportion to the weights.</p>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#kkt" target="_blank" rel="noopener">Appendix B · KKT conditions <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 <section id="slide-20" class="slide" aria-roledescription="slide" aria-labelledby="title-20">
@@ -678,7 +876,8 @@
   <li class="appear" style="--delay:.6s"><a href="https://github.com/cvxgrp/markowitz-reference/tree/db09a5c9e36c5002e616517f1884a22756c2db20">Stanford CVX Group</a><span> · Reference implementation at <code>db09a5c9</code></span></li>
 </ol>
 </div>
-    <aside class="finding">  <div class="files">
+    <aside class="finding">
+      <div class="result" data-cue="1" id="slide-20-step-1">  <div class="files">
     <a href="report/Report.pdf">Report PDF <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
     <a href="presentation/Portfolio_Risk.pptx" download>Editable PowerPoint <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
     <a href="presentation/Portfolio_Risk.pdf">Slides PDF <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
@@ -686,11 +885,12 @@
     <a href="https://github.com/odsbaron/markowitz-repro">Data and code <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
     <a href="zh.html">Chinese edition <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
   </div>
-</aside>
+</div>
+    </aside>
   </div>
   <div class="source">
     <a href="article.html#references" target="_blank" rel="noopener">Full bibliography <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
-    <button type="button" data-replay title="Replay animation (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Replay</button>
+    <button type="button" data-replay title="Restart this slide (R)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg> Restart</button>
   </div>
 </section>
 </main>
@@ -701,10 +901,14 @@
       <button id="slides" aria-label="Slides" title="Slides (S)" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg><span>Slides</span></button>
       <button id="notes" aria-label="Notes" title="Speaker notes (N)" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-notes"/></svg><span>Notes</span></button>
     </div>
-    <span class="count" aria-live="polite" aria-atomic="true">01 / 20</span>
+    <div class="position" aria-live="polite" aria-atomic="true">
+      <span class="count">01 / 20</span>
+      <button id="finish" title="Show complete slide (A)">Step 1 / 1</button>
+    </div>
     <div class="arrows">
-      <button id="prev" aria-label="Previous slide" title="Previous slide (←)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-left"/></svg></button>
-      <button id="next" aria-label="Next slide" title="Next slide (→)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg></button>
+      <button id="advance" title="Advance one step (Space)"><kbd>Space</kbd><span>Next step</span></button>
+      <button id="prev" aria-label="Previous step" title="Previous step (Shift + Space)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-left"/></svg></button>
+      <button id="next" aria-label="Next step" title="Next step (Space)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg></button>
     </div>
   </div>
 </footer>
@@ -715,7 +919,7 @@
 <dialog id="chooser" aria-labelledby="list-title">
   <div class="dialog-head"><h2 id="list-title">Slides</h2><button data-close aria-label="Close slides"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <nav aria-label="Table of contents"></nav>
-  <p class="hint">← → Navigate &nbsp; · &nbsp; Space Advance &nbsp; · &nbsp; F Full screen &nbsp; · &nbsp; N Notes &nbsp; · &nbsp; R Replay &nbsp; · &nbsp; Z Enlarge</p>
+  <p class="hint">Space Step forward · Shift + Space Step back · ← → Change slide · A Reveal all &nbsp; · &nbsp; F Full screen &nbsp; · &nbsp; N Notes &nbsp; · &nbsp; R Restart slide &nbsp; · &nbsp; Z Enlarge</p>
 </dialog>
 <dialog id="speaker" aria-labelledby="script-title">
   <div class="dialog-head"><h2 id="script-title">Speaker notes</h2><button data-close aria-label="Close notes"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button></div>
@@ -723,6 +927,6 @@
   <div class="note-tools"><a id="original" target="_blank" rel="noopener">PDF slide <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
   <a href="presentation/Rehearsal.html" target="_blank" rel="noopener">Timed rehearsal <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a></div>
 </dialog>
-<script type="application/json" id="deck-data">{"months": [["2006-09", 1.1987, 0.9488], ["2006-10", 4.7585, 2.9967], ["2006-11", 8.8311, 6.8562], ["2006-12", 8.8843, 6.9312], ["2007-01", 11.156, 7.8551], ["2007-02", 12.0098, 7.8266], ["2007-03", 12.9733, 7.4936], ["2007-04", 14.8378, 8.5872], ["2007-05", 14.9916, 9.3072], ["2007-06", 18.107, 10.5181], ["2007-07", 22.4601, 16.8326], ["2007-08", 28.6139, 23.8101], ["2007-09", 30.5773, 25.5618], ["2007-10", 31.8626, 26.5414], ["2007-11", 32.4105, 25.2902], ["2007-12", 33.9639, 25.6566], ["2008-01", 35.0611, 26.6837], ["2008-02", 34.624, 24.6795], ["2008-03", 35.3839, 25.335], ["2008-04", 34.6138, 22.0768], ["2008-05", 36.838, 21.8293], ["2008-06", 37.9478, 23.6152], ["2008-07", 38.4534, 21.7875], ["2008-08", 38.3262, 21.0048], ["2008-09", 38.5409, 21.4003], ["2008-10", 39.4098, 12.3045], ["2008-11", 38.6907, 8.6226], ["2008-12", 37.4071, 1.7757], ["2009-01", 38.0412, 2.3957], ["2009-02", 37.3207, 2.8168], ["2009-03", 35.8666, 1.5375], ["2009-04", 35.108, 2.5053], ["2009-05", 35.163, 2.3701], ["2009-06", 35.3855, 1.9469], ["2009-07", 36.202, 2.1593], ["2009-08", 35.9966, 2.6148], ["2009-09", 36.4798, 3.8912], ["2009-10", 36.8127, 2.7176], ["2009-11", 36.6953, 0.9487], ["2009-12", 36.8805, 1.3394], ["2010-01", 38.1717, 2.5803], ["2010-02", 38.1588, 2.2349], ["2010-03", 39.0009, 2.2806], ["2010-04", 40.4121, 4.8849], ["2010-05", 42.6335, 6.8035], ["2010-06", 43.7912, 8.0734], ["2010-07", 44.1799, 8.676], ["2010-08", 44.1076, 8.5786], ["2010-09", 45.1602, 10.169], ["2010-10", 45.9496, 11.0234], ["2010-11", 46.8404, 11.353], ["2010-12", 48.2334, 14.2464], ["2011-01", 48.2171, 14.1848], ["2011-02", 47.4951, 12.3783], ["2011-03", 47.3526, 11.5613], ["2011-04", 46.9638, 9.2901], ["2011-05", 47.8419, 10.3366], ["2011-06", 47.9506, 10.9999], ["2011-07", 47.6678, 11.4846], ["2011-08", 48.2894, 12.751], ["2011-09", 48.9405, 10.7158], ["2011-10", 48.8799, 11.0856], ["2011-11", 48.2648, 7.1667], ["2011-12", 47.9982, 5.5624], ["2012-01", 48.5163, 5.4543], ["2012-02", 48.8421, 3.3289], ["2012-03", 47.8735, 3.0605], ["2012-04", 48.4709, 5.7463], ["2012-05", 49.6995, 8.339], ["2012-06", 49.6681, 8.155], ["2012-07", 48.3658, 3.9793], ["2012-08", 46.5924, 0.7997], ["2012-09", 46.0194, 0.6067], ["2012-10", 45.749, 0.6855], ["2012-11", 44.3542, 1.7551], ["2012-12", 43.559, 2.3389], ["2013-01", 43.4153, 3.9666], ["2013-02", 44.4585, 7.1673], ["2013-03", 43.9896, 6.0452], ["2013-04", 44.0844, 4.9383], ["2013-05", 41.5124, 1.5777], ["2013-06", 41.1289, 1.8607], ["2013-07", 41.8076, 2.843], ["2013-08", 42.3643, 3.8051], ["2013-09", 42.5255, 2.7533], ["2013-10", 43.6866, 4.9859], ["2013-11", 43.6542, 1.4442], ["2013-12", 43.5321, 1.1852], ["2014-01", 43.8579, 1.9619], ["2014-02", 43.0233, 1.1088], ["2014-03", 43.3836, 1.3805], ["2014-04", 43.8353, 2.3106], ["2014-05", 44.3281, 3.0297], ["2014-06", 45.17, 3.1543], ["2014-07", 46.6764, 6.9803], ["2014-08", 46.6574, 7.462], ["2014-09", 46.7872, 5.9742], ["2014-10", 47.248, 5.9587], ["2014-11", 46.7006, 5.5827], ["2014-12", 47.4355, 5.9876], ["2015-01", 48.217, 6.1187], ["2015-02", 46.5003, 1.1064], ["2015-03", 45.5222, 1.6315], ["2015-04", 44.5186, 1.3993], ["2015-05", 45.1983, 2.408], ["2015-06", 45.823, 3.7047], ["2015-07", 47.085, 4.0448], ["2015-08", 47.3235, 2.8874], ["2015-09", 47.4441, 1.9231], ["2015-10", 47.3489, 0.7996], ["2015-11", 44.5683, 2.1859], ["2015-12", 45.2875, 5.2534], ["2016-01", 45.2216, 5.2514], ["2016-02", 46.2111, 7.2934], ["2016-03", 45.5163, 5.6246], ["2016-04", 45.0943, 5.2435], ["2016-05", 45.1873, 4.2249], ["2016-06", 45.2348, 4.1571], ["2016-07", 45.7925, 4.0168], ["2016-08", 45.4926, 2.6385], ["2016-09", 45.5429, 2.3087], ["2016-10", 45.8098, 2.0621], ["2016-11", 45.7881, 1.9485], ["2016-12", 44.3489, 2.8826], ["2017-01", 43.2532, 0.9991], ["2017-02", 42.1656, 1.866], ["2017-03", 41.2199, 1.3313], ["2017-04", 42.0229, 1.7772], ["2017-05", 41.7822, 1.0487], ["2017-06", 41.3114, 3.151], ["2017-07", 41.5813, 3.0836], ["2017-08", 41.211, 1.4163], ["2017-09", 41.7888, 2.937], ["2017-10", 41.852, 2.5128], ["2017-11", 39.4232, 0.9154], ["2017-12", 37.876, 0.7922], ["2018-01", 37.5971, 1.556], ["2018-02", 36.4795, 1.0701], ["2018-03", 35.8168, 3.6491], ["2018-04", 35.3736, 1.1796], ["2018-05", 36.9568, 4.7217], ["2018-06", 37.0545, 4.5174], ["2018-07", 35.1654, 2.8255], ["2018-08", 33.184, 1.3404], ["2018-09", 33.32, 2.4607], ["2018-10", 33.8416, 3.4514], ["2018-11", 31.882, 3.8551], ["2018-12", 31.3758, 2.7662], ["2019-01", 29.3806, 1.5341], ["2019-02", 25.6675, 2.9473], ["2019-03", 26.1444, 3.1908], ["2019-04", 26.0157, 4.4428], ["2019-05", 24.6736, 1.8148], ["2019-06", 24.0909, 1.9037], ["2019-07", 25.1488, 2.7815], ["2019-08", 25.0459, 2.9012], ["2019-09", 25.9891, 2.6871], ["2019-10", 26.4501, 3.5194], ["2019-11", 26.9693, 5.6309], ["2019-12", 28.4923, 6.5709], ["2020-01", 28.4995, 5.1708], ["2020-02", 26.1123, 3.2878], ["2020-03", 25.6694, 5.7356], ["2020-04", 18.3899, 5.2237], ["2020-05", 17.5042, 2.8453], ["2020-06", 16.3409, 1.2552], ["2020-07", 13.8138, 1.6798], ["2020-08", 11.9543, 0.4308], ["2020-09", 11.7163, 1.2631], ["2020-10", 11.9428, 2.1909], ["2020-11", 11.2166, 3.1048], ["2020-12", 11.1684, 2.8754], ["2021-01", 11.2164, 3.3036], ["2021-02", 10.4592, 2.9083], ["2021-03", 11.2444, 2.6103], ["2021-04", 11.5269, 2.8488], ["2021-05", 10.6507, 2.1389], ["2021-06", 11.1813, 3.4016], ["2021-07", 11.0034, 2.0957], ["2021-08", 11.2496, 0.9787], ["2021-09", 11.1098, 0.4899], ["2021-10", 10.716, 3.3109], ["2021-11", 11.5301, 4.5249], ["2021-12", 10.871, 2.4801], ["2022-01", 9.8239, 1.4672], ["2022-02", 7.9559, 1.6549], ["2022-03", 7.1303, 1.2179], ["2022-04", 5.6977, 3.227], ["2022-05", 3.6581, 1.9115], ["2022-06", 3.0419, 1.6961], ["2022-07", 2.4172, 2.7796], ["2022-08", 1.5101, 2.7258], ["2022-09", 1.6598, 2.6347], ["2022-10", 1.5415, 1.8446], ["2022-11", 1.0833, 0.8409], ["2022-12", 1.5012, 1.6454], ["2023-01", 1.0348, 1.2824], ["2023-02", 2.3793, 2.313], ["2023-03", 2.7015, 2.3298], ["2023-04", 1.9232, 0.7516], ["2023-05", 0.5588, 0.52], ["2023-06", 0.6512, 1.3118], ["2023-07", 1.4314, 1.2249], ["2023-08", 1.3448, 1.541], ["2023-09", 0.2574, 0.2811]], "notes": [{"cue": "\u5f00\u573a\u53ea\u95ee\u4e00\u4e2a\u95ee\u9898\u3002\u9884\u6d4b\u98ce\u9669\u8d85\u9650\u65f6\uff0c\u7b49\u6bd4\u4f8b\u7f29\u4ed3\u80fd\u5426\u66ff\u4ee3\u91cd\u65b0\u4f18\u5316\uff1f", "seconds": 25, "speaker": "A", "text": "Suppose a portfolio exceeds its risk budget. We could shrink every position by the same fraction, or choose the weights again. Would those two portfolios behave alike?"}, {"cue": "\u5148\u6307 10% \u7684\u4e8b\u524d\u4e0a\u9650\uff0c\u518d\u8bfb 14.47% \u4e0e 9.03% \u7684\u5b9e\u73b0\u6ce2\u52a8\u7387\u3002", "seconds": 30, "speaker": "A", "text": "Ten percent is the forecast limit. The basic portfolio realized fourteen point four seven percent volatility. Protecting both means and covariances brought it down to nine point zero three. Which adjustment did most of the work?"}, {"cue": "\u6307\u692d\u5706\u5185\u7684\u53ef\u884c\u6743\u91cd\u548c\u7d2b\u8272\u5207\u70b9\u3002\u8bba\u6587\u539f\u5f0f\u8981\u6c42\u80a1\u7968\u6ee1\u4ed3\uff0c\u4ee3\u7801\u5141\u8bb8\u73b0\u91d1\u3002\u6cbf\u5f0f\uff081\uff09\u5230\uff082\uff09\u89e3\u91ca\u65b9\u5411\u4e0e\u89c4\u6a21\u3002", "seconds": 45, "speaker": "A", "text": "The ellipse contains feasible stock weights. As we move the purple line of equal return outward, its last point of contact gives the highest feasible forecast return. The paper starts with a fully invested portfolio. We allow cash, as in the code. Cauchy\u2013Schwarz fixes the optimal direction. The risk limit fixes the scale."}, {"cue": "\u5148\u6307\u76d2\u5b50\u5de6\u4e0a\u89d2\u3002\u7b2c\u4e00\u53ea\u80a1\u7968\u505a\u591a\uff0c\u7b2c\u4e8c\u53ea\u505a\u7a7a\uff0c\u6700\u574f\u8bef\u5dee\u6070\u597d\u53cd\u5411\u3002\u518d\u89e3\u91ca\u5f0f\uff083\uff09\u7684\u6760\u6746\u60e9\u7f5a\u3002", "seconds": 40, "speaker": "A", "text": "For a long position, the worst error is negative. For a short, it is positive. The box lets both happen at once. Add up the losses and we get Equation three. With the same radius for every stock, the penalty is proportional to gross exposure."}, {"cue": "\u4ece\u4e00\u591a\u4e00\u7a7a\u770b\u5916\u79ef\u77e9\u9635\u7684\u6b63\u8d1f\u53f7\u3002\u8bf4\u660e\u5f0f\uff084\uff09\u5404\u9879\u4e0a\u754c\u53ef\u540c\u65f6\u8fbe\u5230\uff0c\u6700\u540e\u4ee3\u5165\u5f0f\uff085\uff09\u3002", "seconds": 55, "speaker": "A", "text": "Equation four bounds the extra variance one term at a time. Can all those terms reach their bounds together? Give each stock\u2019s volatility the sign of its weight. Take the outer product of that vector and multiply by eta. This matrix is positive semidefinite and meets every entrywise limit. It attains the bound. Adding nominal variance and taking the square root gives Equation five."}, {"cue": "\u6307\u56fe\u4e2d 8%\u30016%\u300110% \u76f4\u89d2\u4e09\u89d2\u5f62\u3002\u4e24\u4e2a\u5206\u91cf\u6309\u5e73\u65b9\u548c\u5f00\u65b9\u5408\u6210\u3002\u8bf4\u660e\u8f85\u52a9\u53d8\u91cf\u6536\u7d27\u6761\u4ef6\uff0c\u7b2c 19 \u9875\u6709 KKT \u8bc1\u660e\u3002", "seconds": 45, "speaker": "A", "text": "Think of a right triangle. Eight percent nominal risk and a six percent uncertainty component give ten percent stressed risk by the Pythagorean theorem. Equation six stacks the components in one cone. Reducing the auxiliary variables to the absolute weights preserves feasibility. With unrestricted cash and a positive optimum, the risk budget binds."}, {"cue": "\u5148\u6307 60% \u548c 40% \u4e24\u6bb5\uff0c\u7b49\u6bd4\u4f8b\u7f29\u4ed3\u540e\u5404\u51cf\u534a\uff0c\u5269\u4e0b 50% \u8fdb\u5165\u73b0\u91d1\u3002\u8bf4\u660e\u8fd9\u662f\u4e24\u53ea\u80a1\u7968\u7684\u793a\u4f8b\u3002\u4ea4\u7ed9 B\u3002", "seconds": 60, "speaker": "A", "text": "Suppose stressed volatility is twenty percent and our limit is ten. Halving each position puts us right on budget. Why? Both variance terms scale with the square of k, so volatility scales with k. Each day, Equation seven keeps as much as possible of the original portfolio, up to one hundred percent. Cash takes the balance. Reoptimization can also change relative weights. Let\u2019s compare the two."}, {"cue": "\u6cbf\u65f6\u95f4\u8f74\u6307\u51fa\u540c\u4e00\u6536\u76d8\u65f6\u70b9 t\uff0c\u534f\u65b9\u5dee\u4f7f\u7528\u5de6\u4fa7\u5386\u53f2\uff0c\u9884\u6d4b\u4f7f\u7528\u53f3\u4fa7\u672a\u6765\u4e94\u671f\u30024,436 \u4e2a\u8c03\u4ed3\u65e5\u4e2d\u6709 157 \u884c\u884c\u60c5\u91cd\u590d\u3002", "seconds": 55, "speaker": "B", "text": "We have seventy-four stocks and four thousand four hundred and thirty-six rebalances. On one hundred and fifty-seven dates, all prices and volumes repeat. The code estimates centered covariance through the same close used for trading. The signal uses five future returns and a full-sample variance estimate. Within each seed, every rule sees the same noise. We include spreads, interest and short financing. Look-ahead and survivorship limit this to a simulation."}, {"cue": "\u6307\u77e9\u9635\u4e2d\u7684\u52fe\u548c\u53c9\u3002\u8054\u5408\u4fdd\u62a4\u53ea\u5728\u6362\u624b\u4e0a\u6709\u5dee\u5f02\u3002\u7136\u540e\u6307\u6362\u624b\u53d7\u9650\u884c\u6700\u53f3\u7aef\u7684\u56de\u64a4\u5dee\u5f02\uff0c\u4e5d\u9879\u660e\u7ec6\u89c1\u62a5\u544a\u9644\u5f55 C\u3002", "seconds": 45, "speaker": "B", "text": "Thirty-nine of forty-eight entries match at the paper\u2019s printed precision. For joint protection, only turnover differs. The biggest drawdown gap is under the turnover limit. We get twenty-four point four five percent against twenty-five in the paper. Tighter tolerances barely change it. Using second moments widens the gap. Appendix C lists all nine differences."}, {"cue": "\u4ece\u4e0a\u5411\u4e0b\u6253\u5f00\u5747\u503c\u4fdd\u62a4\uff0c\u4ece\u5de6\u5411\u53f3\u6253\u5f00\u534f\u65b9\u5dee\u4fdd\u62a4\u3002\u5de6\u5217\u4e24\u4e2a\u7b56\u7565\u5206\u522b\u7f29\u4ed3\uff0c\u4e0e\u53f3\u4fa7\u540c\u4e00\u884c\u7ec4\u5408\u6bd4\u8f83\u3002", "seconds": 55, "speaker": "B", "text": "Here we switch each protection on or off. For mean protection, we use the twentieth percentile of absolute forecasts. For covariance protection, we set eta to zero point zero two. All four rules have the same ten percent annual risk budget. We then add two controls. We scale the basic portfolio and the mean-only portfolio separately, so each comparison keeps the same mean penalty."}, {"cue": "\u4ece\u5de6\u81f3\u53f3\u8bfb\u56fe\u30025.70 \u4e0e 4.90 \u76f8\u5dee 0.80 \u4e2a\u767e\u5206\u70b9\u3002\u4ea4\u4e92\u9879\u7528\u672a\u820d\u5165\u503c\u8ba1\u7b97\u3002", "seconds": 60, "speaker": "B", "text": "Read the lines from left to right. Without mean protection, adding covariance protection lowers volatility by five point seven percentage points. With mean protection, it lowers volatility by four point nine. That difference of zero point eight is the interaction. Notice where the lines cross. Mean protection lowers volatility on the left and raises it on the right. Could a simple proportional cut do as well?"}, {"cue": "\u5148\u770b\u7d2b\u7ebf\u4e0e\u84dd\u7ebf\u7684\u6700\u5927\u56de\u64a4\uff0c\u518d\u770b\u8868\u4e2d\u4e0a\u9762\u4e00\u5bf9\u7684\u6ce2\u52a8\u7387\u3001\u56de\u64a4\u548c\u8d85\u6807\u7387\u3002\u56de\u64a4\u6309\u5168\u7a0b\u5386\u53f2\u9ad8\u70b9\u8ba1\u7b97\uff0c\u6bcf\u6708\u53d6\u6700\u6df1\u4e00\u5929\u3002\u4ea4\u7ed9 C\u3002", "seconds": 85, "speaker": "B", "text": "Both portfolios face the same stressed risk limit. The purple line shows the scaled portfolio, which kept about forty-two percent of each basic position on average. Its volatility was only five point nine five percent. No rolling window exceeded ten percent. Yet by May twenty twelve it had lost almost half its peak value. The blue line reached its worst drawdown earlier, in January two thousand eight, at about twenty-seven percent. In both pairs and across ten seeds, reoptimization reduced drawdowns and tracked the target more closely. It also exceeded the target more often. How did it use its risk budget?"}, {"cue": "\u6307\u7d2b\u8272\u90e8\u5206\uff0c\u79cd\u5b50 1 \u538b\u529b\u65b9\u5dee\u4e2d\u4e0d\u786e\u5b9a\u6027\u5360\u6bd4\u4ece 51.19% \u964d\u81f3 46.99%\u3002\u5f0f\uff089\uff09\u8981\u6c42\u76f8\u4e92\u53ef\u884c\uff0c\u5f0f\uff0810\uff09\u8981\u6c42\u98ce\u9669\u9884\u7b97\u90fd\u53d6\u7b49\u3002", "seconds": 65, "speaker": "C", "text": "Compare covariance protection alone, C, with joint protection, J. Each can choose the other\u2019s weights. C maximizes forecast return, so J can sacrifice return only if the penalty savings cover the difference. Gross exposure cannot rise. Equation ten weights positions by stock volatility. When that exposure falls, a binding risk budget leaves room for more nominal risk. Gross exposure fell in every comparison. Nominal risk rose in all but one, in December twenty ten."}, {"cue": "\u8bfb\u84dd\u8272\u7684\u98ce\u9669\u4e0d\u8db3\u4e0e\u7d2b\u8272\u7684\u8d85\u6807\u5e45\u5ea6\uff0c\u5206\u6bcd\u5747\u4e3a 4,184 \u4e2a\u7a97\u53e3\u3002\u518d\u5bf9\u7167\u8d85\u6807\u9891\u7387\uff0c\u6ce8\u610f\u76f8\u90bb\u7a97\u53e3\u5171\u4eab 251 \u671f\u3002", "seconds": 45, "speaker": "C", "text": "With joint protection, more windows exceed ten percent. Yet it gets closer to target in nearly seventy-eight percent of windows. Here\u2019s why. Across all windows, including zeros, average undershooting falls by about sixteen hundredths of a percentage point. Overshooting rises by about nine hundredths. The net gain is small."}, {"cue": "\u6307\u5f0f\uff0812\uff09\u7684\u622a\u8ddd\u548c\u659c\u7387\uff0c\u518d\u6307\u5f0f\uff0813\uff09\u7684\u4ea4\u70b9 1.834\u3002\u53ea\u6bd4\u8f83\u4e24\u6761\u5df2\u7ecf\u7b97\u597d\u7684\u8def\u5f84\u3002", "seconds": 50, "speaker": "C", "text": "Suppose one point below target costs one unit and one point above costs lambda units. Each line starts at average undershooting. Its slope is average overshooting. Joint protection starts lower but rises faster. The lines meet near one point eight three. At equal cost, J wins. At double cost, C wins for this seed."}, {"cue": "\u6bcf\u6839\u67f1\u662f\u4e00\u4e2a\u566a\u58f0\u79cd\u5b50\u7684\u4ea4\u70b9\u3002252 \u671f\u4e0b\u8303\u56f4 1.799\u20134.452\uff0c\u7b49\u6743\u65f6 J \u80dc 10 \u6b21\uff0c\u53cc\u500d\u65f6\u80dc 6 \u6b21\u3002\u79cd\u5b50 1 \u7684 504 \u671f\u4ea4\u70b9\u4e3a 2.499\u3002", "seconds": 45, "speaker": "C", "text": "Each bar shows the break-even cost for one noise seed, starting with windows of 252 returns. It ranges from 1.799 to 4.452. Joint protection wins all ten at equal cost and six at double cost. With 504 returns, the seed-one crossing rises to 2.499, reversing the double-cost choice."}, {"cue": "\u4e0a\u65b9\u793a\u610f\u56fe\u662f\u91cd\u590d\u884c\u4e0d\u4ea4\u6613\u7684\u60c5\u666f\u3002\u8868\u4e2d\u56fa\u5b9a\u79cd\u5b50 1\u3001252 \u671f\uff0c\u6b63\u6570\u5bf9\u8054\u5408\u4fdd\u62a4\u6709\u5229\u3002\u53cc\u500d\u6210\u672c\u4e0b\u534f\u65b9\u5dee\u4fdd\u62a4\u6700\u5c0f\u4f18\u52bf\u53ea\u6709 0.00247 \u4e2a\u767e\u5206\u70b9\u3002", "seconds": 55, "speaker": "C", "text": "We keep seed one and windows of 252 returns. We compare centered covariance with uncentered second moments. For each, we either rebalance every row or hold share counts fixed on the 157 rows with repeated prices and volumes. Financing continues. At double cost, covariance protection alone wins all four comparisons. Its smallest lead is only 0.00247 percentage points."}, {"cue": "\u5de6\u5206\u652f\u907f\u514d\u8d85\u6807\uff0c\u53f3\u5206\u652f\u8ffd\u8e2a\u76ee\u6807\u3002\u4e0b\u65b9\u6bcf\u4e2a\u5706\u70b9\u4ee3\u8868\u4e00\u4e2a\u79cd\u5b50\uff0c\u7d2b\u8272\u4e3a\u8054\u5408\u4fdd\u62a4\u80dc\u51fa\u3002\u603b\u7ed3\u5c40\u9650\u540e\u505c\u5728\u672c\u9875\u3002\u7b2c 19 \u9875\u8bc1\u660e\uff0c\u7b2c 20 \u9875\u6587\u732e\u3002", "seconds": 40, "speaker": "C", "text": "Is ten percent a ceiling or a target? Scaling the basic portfolio avoided all rolling exceedances. Reoptimization tracked the target more closely and reduced drawdowns. Adding mean protection improved tracking further at equal cost. Look-ahead, survivorship and omitted market impact limit our conclusions to this simulation. Thank you."}], "windows": {"126-1": {"both": [1.7547737242871675, 0.490919488187268], "cov": [1.9195870756211257, 0.4078515606899764]}, "126-10": {"both": [2.0526686510965115, 0.3850121833470713], "cov": [2.2438885245967937, 0.29496360365389657]}, "126-2": {"both": [1.9004432610909523, 0.35658839430663725], "cov": [2.0551089468962087, 0.27266901406284066]}, "126-3": {"both": [1.897352653358072, 0.37949297136025373], "cov": [2.0665470865417683, 0.2844547673330547]}, "126-4": {"both": [1.9465598171694138, 0.36962476488388274], "cov": [2.094715736533683, 0.2959596296131137]}, "126-5": {"both": [2.11198458682417, 0.38310505839114506], "cov": [2.2671844744113328, 0.332961675550385]}, "126-6": {"both": [1.9311408757147253, 0.4117792383002931], "cov": [2.1231433574590644, 0.32285555966107016]}, "126-7": {"both": [1.7047845918643152, 0.3628799925330386], "cov": [1.9186290723110597, 0.2864650919873485]}, "126-8": {"both": [2.0120504300130895, 0.2830722293230927], "cov": [2.183176009113582, 0.2157822728262242]}, "126-9": {"both": [1.9930579396209027, 0.3263580517612187], "cov": [2.1656596571242086, 0.26244067658312675]}, "252-1": {"both": [1.5537306536851192, 0.41314852701383004], "cov": [1.7167830280361631, 0.3242339639136493]}, "252-10": {"both": [1.8970813714836783, 0.3163817525260621], "cov": [2.095436544712947, 0.22123616650412825]}, "252-2": {"both": [1.7344858984130906, 0.27952095994097953], "cov": [1.8967124346266113, 0.19416732384900282]}, "252-3": {"both": [1.7050077244995865, 0.2878832413354517], "cov": [1.8821749899202447, 0.19204391463307285]}, "252-4": {"both": [1.865659489464462, 0.3062116939293817], "cov": [2.02701865810539, 0.24425600350058554]}, "252-5": {"both": [1.9924556805307916, 0.3424370552814995], "cov": [2.142054405887306, 0.2863179606869082]}, "252-6": {"both": [1.7275578565890763, 0.32403940900880157], "cov": [1.9171841497979905, 0.21865237041103178]}, "252-7": {"both": [1.572103806347051, 0.31208494303004336], "cov": [1.7773520199388346, 0.22332288556364405]}, "252-8": {"both": [1.8626669535024694, 0.20575106093547707], "cov": [2.0641569909708433, 0.1604949761127864]}, "252-9": {"both": [1.7675148378519228, 0.20453173796833632], "cov": [1.9455622853381267, 0.13732860401464983]}, "504-1": {"both": [1.3647653225150609, 0.2555018654738417], "cov": [1.5433493019280673, 0.18405383525018673]}, "504-10": {"both": [1.798153320475887, 0.2245424714646093], "cov": [2.0302981303005754, 0.15731214191056014]}, "504-2": {"both": [1.584756147973982, 0.15474711131088018], "cov": [1.7817669253464334, 0.09818776207914938]}, "504-3": {"both": [1.5496252001245165, 0.17018091745691344], "cov": [1.7516514815762743, 0.09848017419885262]}, "504-4": {"both": [1.8676446052276627, 0.2353657230402354], "cov": [2.0307175085792313, 0.17360403767445343]}, "504-5": {"both": [1.8748077030244261, 0.25182455270005544], "cov": [2.0250532280403624, 0.1958759306897592]}, "504-6": {"both": [1.5934481771424736, 0.19009968658925114], "cov": [1.8285778143457232, 0.11880610909166778]}, "504-7": {"both": [1.4388454762538863, 0.18823039888191795], "cov": [1.6759597201918703, 0.12635354066393947]}, "504-8": {"both": [1.765845143383308, 0.14307538830068114], "cov": [1.9853995892139016, 0.10527781669242804]}, "504-9": {"both": [1.6358931077665908, 0.11120938681208929], "cov": [1.8438637256723567, 0.07070295320799157]}}}</script>
+<script type="application/json" id="deck-data">{"months": [["2006-09", 1.1987, 0.9488], ["2006-10", 4.7585, 2.9967], ["2006-11", 8.8311, 6.8562], ["2006-12", 8.8843, 6.9312], ["2007-01", 11.156, 7.8551], ["2007-02", 12.0098, 7.8266], ["2007-03", 12.9733, 7.4936], ["2007-04", 14.8378, 8.5872], ["2007-05", 14.9916, 9.3072], ["2007-06", 18.107, 10.5181], ["2007-07", 22.4601, 16.8326], ["2007-08", 28.6139, 23.8101], ["2007-09", 30.5773, 25.5618], ["2007-10", 31.8626, 26.5414], ["2007-11", 32.4105, 25.2902], ["2007-12", 33.9639, 25.6566], ["2008-01", 35.0611, 26.6837], ["2008-02", 34.624, 24.6795], ["2008-03", 35.3839, 25.335], ["2008-04", 34.6138, 22.0768], ["2008-05", 36.838, 21.8293], ["2008-06", 37.9478, 23.6152], ["2008-07", 38.4534, 21.7875], ["2008-08", 38.3262, 21.0048], ["2008-09", 38.5409, 21.4003], ["2008-10", 39.4098, 12.3045], ["2008-11", 38.6907, 8.6226], ["2008-12", 37.4071, 1.7757], ["2009-01", 38.0412, 2.3957], ["2009-02", 37.3207, 2.8168], ["2009-03", 35.8666, 1.5375], ["2009-04", 35.108, 2.5053], ["2009-05", 35.163, 2.3701], ["2009-06", 35.3855, 1.9469], ["2009-07", 36.202, 2.1593], ["2009-08", 35.9966, 2.6148], ["2009-09", 36.4798, 3.8912], ["2009-10", 36.8127, 2.7176], ["2009-11", 36.6953, 0.9487], ["2009-12", 36.8805, 1.3394], ["2010-01", 38.1717, 2.5803], ["2010-02", 38.1588, 2.2349], ["2010-03", 39.0009, 2.2806], ["2010-04", 40.4121, 4.8849], ["2010-05", 42.6335, 6.8035], ["2010-06", 43.7912, 8.0734], ["2010-07", 44.1799, 8.676], ["2010-08", 44.1076, 8.5786], ["2010-09", 45.1602, 10.169], ["2010-10", 45.9496, 11.0234], ["2010-11", 46.8404, 11.353], ["2010-12", 48.2334, 14.2464], ["2011-01", 48.2171, 14.1848], ["2011-02", 47.4951, 12.3783], ["2011-03", 47.3526, 11.5613], ["2011-04", 46.9638, 9.2901], ["2011-05", 47.8419, 10.3366], ["2011-06", 47.9506, 10.9999], ["2011-07", 47.6678, 11.4846], ["2011-08", 48.2894, 12.751], ["2011-09", 48.9405, 10.7158], ["2011-10", 48.8799, 11.0856], ["2011-11", 48.2648, 7.1667], ["2011-12", 47.9982, 5.5624], ["2012-01", 48.5163, 5.4543], ["2012-02", 48.8421, 3.3289], ["2012-03", 47.8735, 3.0605], ["2012-04", 48.4709, 5.7463], ["2012-05", 49.6995, 8.339], ["2012-06", 49.6681, 8.155], ["2012-07", 48.3658, 3.9793], ["2012-08", 46.5924, 0.7997], ["2012-09", 46.0194, 0.6067], ["2012-10", 45.749, 0.6855], ["2012-11", 44.3542, 1.7551], ["2012-12", 43.559, 2.3389], ["2013-01", 43.4153, 3.9666], ["2013-02", 44.4585, 7.1673], ["2013-03", 43.9896, 6.0452], ["2013-04", 44.0844, 4.9383], ["2013-05", 41.5124, 1.5777], ["2013-06", 41.1289, 1.8607], ["2013-07", 41.8076, 2.843], ["2013-08", 42.3643, 3.8051], ["2013-09", 42.5255, 2.7533], ["2013-10", 43.6866, 4.9859], ["2013-11", 43.6542, 1.4442], ["2013-12", 43.5321, 1.1852], ["2014-01", 43.8579, 1.9619], ["2014-02", 43.0233, 1.1088], ["2014-03", 43.3836, 1.3805], ["2014-04", 43.8353, 2.3106], ["2014-05", 44.3281, 3.0297], ["2014-06", 45.17, 3.1543], ["2014-07", 46.6764, 6.9803], ["2014-08", 46.6574, 7.462], ["2014-09", 46.7872, 5.9742], ["2014-10", 47.248, 5.9587], ["2014-11", 46.7006, 5.5827], ["2014-12", 47.4355, 5.9876], ["2015-01", 48.217, 6.1187], ["2015-02", 46.5003, 1.1064], ["2015-03", 45.5222, 1.6315], ["2015-04", 44.5186, 1.3993], ["2015-05", 45.1983, 2.408], ["2015-06", 45.823, 3.7047], ["2015-07", 47.085, 4.0448], ["2015-08", 47.3235, 2.8874], ["2015-09", 47.4441, 1.9231], ["2015-10", 47.3489, 0.7996], ["2015-11", 44.5683, 2.1859], ["2015-12", 45.2875, 5.2534], ["2016-01", 45.2216, 5.2514], ["2016-02", 46.2111, 7.2934], ["2016-03", 45.5163, 5.6246], ["2016-04", 45.0943, 5.2435], ["2016-05", 45.1873, 4.2249], ["2016-06", 45.2348, 4.1571], ["2016-07", 45.7925, 4.0168], ["2016-08", 45.4926, 2.6385], ["2016-09", 45.5429, 2.3087], ["2016-10", 45.8098, 2.0621], ["2016-11", 45.7881, 1.9485], ["2016-12", 44.3489, 2.8826], ["2017-01", 43.2532, 0.9991], ["2017-02", 42.1656, 1.866], ["2017-03", 41.2199, 1.3313], ["2017-04", 42.0229, 1.7772], ["2017-05", 41.7822, 1.0487], ["2017-06", 41.3114, 3.151], ["2017-07", 41.5813, 3.0836], ["2017-08", 41.211, 1.4163], ["2017-09", 41.7888, 2.937], ["2017-10", 41.852, 2.5128], ["2017-11", 39.4232, 0.9154], ["2017-12", 37.876, 0.7922], ["2018-01", 37.5971, 1.556], ["2018-02", 36.4795, 1.0701], ["2018-03", 35.8168, 3.6491], ["2018-04", 35.3736, 1.1796], ["2018-05", 36.9568, 4.7217], ["2018-06", 37.0545, 4.5174], ["2018-07", 35.1654, 2.8255], ["2018-08", 33.184, 1.3404], ["2018-09", 33.32, 2.4607], ["2018-10", 33.8416, 3.4514], ["2018-11", 31.882, 3.8551], ["2018-12", 31.3758, 2.7662], ["2019-01", 29.3806, 1.5341], ["2019-02", 25.6675, 2.9473], ["2019-03", 26.1444, 3.1908], ["2019-04", 26.0157, 4.4428], ["2019-05", 24.6736, 1.8148], ["2019-06", 24.0909, 1.9037], ["2019-07", 25.1488, 2.7815], ["2019-08", 25.0459, 2.9012], ["2019-09", 25.9891, 2.6871], ["2019-10", 26.4501, 3.5194], ["2019-11", 26.9693, 5.6309], ["2019-12", 28.4923, 6.5709], ["2020-01", 28.4995, 5.1708], ["2020-02", 26.1123, 3.2878], ["2020-03", 25.6694, 5.7356], ["2020-04", 18.3899, 5.2237], ["2020-05", 17.5042, 2.8453], ["2020-06", 16.3409, 1.2552], ["2020-07", 13.8138, 1.6798], ["2020-08", 11.9543, 0.4308], ["2020-09", 11.7163, 1.2631], ["2020-10", 11.9428, 2.1909], ["2020-11", 11.2166, 3.1048], ["2020-12", 11.1684, 2.8754], ["2021-01", 11.2164, 3.3036], ["2021-02", 10.4592, 2.9083], ["2021-03", 11.2444, 2.6103], ["2021-04", 11.5269, 2.8488], ["2021-05", 10.6507, 2.1389], ["2021-06", 11.1813, 3.4016], ["2021-07", 11.0034, 2.0957], ["2021-08", 11.2496, 0.9787], ["2021-09", 11.1098, 0.4899], ["2021-10", 10.716, 3.3109], ["2021-11", 11.5301, 4.5249], ["2021-12", 10.871, 2.4801], ["2022-01", 9.8239, 1.4672], ["2022-02", 7.9559, 1.6549], ["2022-03", 7.1303, 1.2179], ["2022-04", 5.6977, 3.227], ["2022-05", 3.6581, 1.9115], ["2022-06", 3.0419, 1.6961], ["2022-07", 2.4172, 2.7796], ["2022-08", 1.5101, 2.7258], ["2022-09", 1.6598, 2.6347], ["2022-10", 1.5415, 1.8446], ["2022-11", 1.0833, 0.8409], ["2022-12", 1.5012, 1.6454], ["2023-01", 1.0348, 1.2824], ["2023-02", 2.3793, 2.313], ["2023-03", 2.7015, 2.3298], ["2023-04", 1.9232, 0.7516], ["2023-05", 0.5588, 0.52], ["2023-06", 0.6512, 1.3118], ["2023-07", 1.4314, 1.2249], ["2023-08", 1.3448, 1.541], ["2023-09", 0.2574, 0.2811]], "notes": [{"cue": "\u5f00\u573a\u53ea\u95ee\u4e00\u4e2a\u95ee\u9898\u3002\u9884\u6d4b\u98ce\u9669\u8d85\u9650\u65f6\uff0c\u7b49\u6bd4\u4f8b\u7f29\u4ed3\u80fd\u5426\u66ff\u4ee3\u91cd\u65b0\u4f18\u5316\uff1f", "seconds": 25, "speaker": "A", "text": "Suppose a portfolio exceeds its risk budget. We could shrink every position by the same fraction, or choose the weights again. Would those two portfolios behave alike?"}, {"cue": "\u5148\u6307 10% \u7684\u4e8b\u524d\u4e0a\u9650\uff0c\u518d\u8bfb 14.47% \u4e0e 9.03% \u7684\u5b9e\u73b0\u6ce2\u52a8\u7387\u3002", "seconds": 30, "speaker": "A", "text": "Ten percent is the forecast limit. The basic portfolio realized fourteen point four seven percent volatility. Protecting both means and covariances brought it down to nine point zero three. Which adjustment did most of the work?"}, {"cue": "\u6307\u692d\u5706\u5185\u7684\u53ef\u884c\u6743\u91cd\u548c\u7d2b\u8272\u5207\u70b9\u3002\u8bba\u6587\u539f\u5f0f\u8981\u6c42\u80a1\u7968\u6ee1\u4ed3\uff0c\u4ee3\u7801\u5141\u8bb8\u73b0\u91d1\u3002\u6cbf\u5f0f\uff081\uff09\u5230\uff082\uff09\u89e3\u91ca\u65b9\u5411\u4e0e\u89c4\u6a21\u3002", "seconds": 45, "speaker": "A", "text": "The ellipse contains feasible stock weights. As we move the purple line of equal return outward, its last point of contact gives the highest feasible forecast return. The paper starts with a fully invested portfolio. We allow cash, as in the code. Cauchy\u2013Schwarz fixes the optimal direction. The risk limit fixes the scale."}, {"cue": "\u5148\u6307\u76d2\u5b50\u5de6\u4e0a\u89d2\u3002\u7b2c\u4e00\u53ea\u80a1\u7968\u505a\u591a\uff0c\u7b2c\u4e8c\u53ea\u505a\u7a7a\uff0c\u6700\u574f\u8bef\u5dee\u6070\u597d\u53cd\u5411\u3002\u518d\u89e3\u91ca\u5f0f\uff083\uff09\u7684\u6760\u6746\u60e9\u7f5a\u3002", "seconds": 40, "speaker": "A", "text": "For a long position, the worst error is negative. For a short, it is positive. The box lets both happen at once. Add up the losses and we get Equation three. With the same radius for every stock, the penalty is proportional to gross exposure."}, {"cue": "\u4ece\u4e00\u591a\u4e00\u7a7a\u770b\u5916\u79ef\u77e9\u9635\u7684\u6b63\u8d1f\u53f7\u3002\u8bf4\u660e\u5f0f\uff084\uff09\u5404\u9879\u4e0a\u754c\u53ef\u540c\u65f6\u8fbe\u5230\uff0c\u6700\u540e\u4ee3\u5165\u5f0f\uff085\uff09\u3002", "seconds": 55, "speaker": "A", "text": "Equation four bounds the extra variance one term at a time. Can all those terms reach their bounds together? Give each stock\u2019s volatility the sign of its weight. Take the outer product of that vector and multiply by eta. This matrix is positive semidefinite and meets every entrywise limit. It attains the bound. Adding nominal variance and taking the square root gives Equation five."}, {"cue": "\u6307\u56fe\u4e2d 8%\u30016%\u300110% \u76f4\u89d2\u4e09\u89d2\u5f62\u3002\u4e24\u4e2a\u5206\u91cf\u6309\u5e73\u65b9\u548c\u5f00\u65b9\u5408\u6210\u3002\u8bf4\u660e\u8f85\u52a9\u53d8\u91cf\u6536\u7d27\u6761\u4ef6\uff0c\u7b2c 19 \u9875\u6709 KKT \u8bc1\u660e\u3002", "seconds": 45, "speaker": "A", "text": "Think of a right triangle. Eight percent nominal risk and a six percent uncertainty component give ten percent stressed risk by the Pythagorean theorem. Equation six stacks the components in one cone. Reducing the auxiliary variables to the absolute weights preserves feasibility. With unrestricted cash and a positive optimum, the risk budget binds."}, {"cue": "\u5148\u6307 60% \u548c 40% \u4e24\u6bb5\uff0c\u7b49\u6bd4\u4f8b\u7f29\u4ed3\u540e\u5404\u51cf\u534a\uff0c\u5269\u4e0b 50% \u8fdb\u5165\u73b0\u91d1\u3002\u8bf4\u660e\u8fd9\u662f\u4e24\u53ea\u80a1\u7968\u7684\u793a\u4f8b\u3002\u4ea4\u7ed9 B\u3002", "seconds": 60, "speaker": "A", "text": "Suppose stressed volatility is twenty percent and our limit is ten. Halving each position puts us right on budget. Why? Both variance terms scale with the square of k, so volatility scales with k. Each day, Equation seven keeps as much as possible of the original portfolio, up to one hundred percent. Cash takes the balance. Reoptimization can also change relative weights. Let\u2019s compare the two."}, {"cue": "\u6cbf\u65f6\u95f4\u8f74\u6307\u51fa\u540c\u4e00\u6536\u76d8\u65f6\u70b9 t\uff0c\u534f\u65b9\u5dee\u4f7f\u7528\u5de6\u4fa7\u5386\u53f2\uff0c\u9884\u6d4b\u4f7f\u7528\u53f3\u4fa7\u672a\u6765\u4e94\u671f\u30024,436 \u4e2a\u8c03\u4ed3\u65e5\u4e2d\u6709 157 \u884c\u884c\u60c5\u91cd\u590d\u3002", "seconds": 55, "speaker": "B", "text": "We have seventy-four stocks and four thousand four hundred and thirty-six rebalances. On one hundred and fifty-seven dates, all prices and volumes repeat. The code estimates centered covariance through the same close used for trading. The signal uses five future returns and a full-sample variance estimate. Within each seed, every rule sees the same noise. We include spreads, interest and short financing. Look-ahead and survivorship limit this to a simulation."}, {"cue": "\u6307\u77e9\u9635\u4e2d\u7684\u52fe\u548c\u53c9\u3002\u8054\u5408\u4fdd\u62a4\u53ea\u5728\u6362\u624b\u4e0a\u6709\u5dee\u5f02\u3002\u7136\u540e\u6307\u6362\u624b\u53d7\u9650\u884c\u6700\u53f3\u7aef\u7684\u56de\u64a4\u5dee\u5f02\uff0c\u4e5d\u9879\u660e\u7ec6\u89c1\u62a5\u544a\u9644\u5f55 C\u3002", "seconds": 45, "speaker": "B", "text": "Thirty-nine of forty-eight entries match at the paper\u2019s printed precision. For joint protection, only turnover differs. The biggest drawdown gap is under the turnover limit. We get twenty-four point four five percent against twenty-five in the paper. Tighter tolerances barely change it. Using second moments widens the gap. Appendix C lists all nine differences."}, {"cue": "\u4ece\u4e0a\u5411\u4e0b\u6253\u5f00\u5747\u503c\u4fdd\u62a4\uff0c\u4ece\u5de6\u5411\u53f3\u6253\u5f00\u534f\u65b9\u5dee\u4fdd\u62a4\u3002\u5de6\u5217\u4e24\u4e2a\u7b56\u7565\u5206\u522b\u7f29\u4ed3\uff0c\u4e0e\u53f3\u4fa7\u540c\u4e00\u884c\u7ec4\u5408\u6bd4\u8f83\u3002", "seconds": 55, "speaker": "B", "text": "Here we switch each protection on or off. For mean protection, we use the twentieth percentile of absolute forecasts. For covariance protection, we set eta to zero point zero two. All four rules have the same ten percent annual risk budget. We then add two controls. We scale the basic portfolio and the mean-only portfolio separately, so each comparison keeps the same mean penalty."}, {"cue": "\u4ece\u5de6\u81f3\u53f3\u8bfb\u56fe\u30025.70 \u4e0e 4.90 \u76f8\u5dee 0.80 \u4e2a\u767e\u5206\u70b9\u3002\u4ea4\u4e92\u9879\u7528\u672a\u820d\u5165\u503c\u8ba1\u7b97\u3002", "seconds": 60, "speaker": "B", "text": "Read the lines from left to right. Without mean protection, adding covariance protection lowers volatility by five point seven percentage points. With mean protection, it lowers volatility by four point nine. That difference of zero point eight is the interaction. Notice where the lines cross. Mean protection lowers volatility on the left and raises it on the right. Could a simple proportional cut do as well?"}, {"cue": "\u5148\u770b\u7d2b\u7ebf\u4e0e\u84dd\u7ebf\u7684\u6700\u5927\u56de\u64a4\uff0c\u518d\u770b\u8868\u4e2d\u4e0a\u9762\u4e00\u5bf9\u7684\u6ce2\u52a8\u7387\u3001\u56de\u64a4\u548c\u8d85\u6807\u7387\u3002\u56de\u64a4\u6309\u5168\u7a0b\u5386\u53f2\u9ad8\u70b9\u8ba1\u7b97\uff0c\u6bcf\u6708\u53d6\u6700\u6df1\u4e00\u5929\u3002\u4ea4\u7ed9 C\u3002", "seconds": 85, "speaker": "B", "text": "Both portfolios face the same stressed risk limit. The purple line shows the scaled portfolio, which kept about forty-two percent of each basic position on average. Its volatility was only five point nine five percent. No rolling window exceeded ten percent. Yet by May twenty twelve it had lost almost half its peak value. The blue line reached its worst drawdown earlier, in January two thousand eight, at about twenty-seven percent. In both pairs and across ten seeds, reoptimization reduced drawdowns and tracked the target more closely. It also exceeded the target more often. How did it use its risk budget?"}, {"cue": "\u6307\u7d2b\u8272\u90e8\u5206\uff0c\u79cd\u5b50 1 \u538b\u529b\u65b9\u5dee\u4e2d\u4e0d\u786e\u5b9a\u6027\u5360\u6bd4\u4ece 51.19% \u964d\u81f3 46.99%\u3002\u5f0f\uff089\uff09\u8981\u6c42\u76f8\u4e92\u53ef\u884c\uff0c\u5f0f\uff0810\uff09\u8981\u6c42\u98ce\u9669\u9884\u7b97\u90fd\u53d6\u7b49\u3002", "seconds": 65, "speaker": "C", "text": "Compare covariance protection alone, C, with joint protection, J. Each can choose the other\u2019s weights. C maximizes forecast return, so J can sacrifice return only if the penalty savings cover the difference. Gross exposure cannot rise. Equation ten weights positions by stock volatility. When that exposure falls, a binding risk budget leaves room for more nominal risk. Gross exposure fell in every comparison. Nominal risk rose in all but one, in December twenty ten."}, {"cue": "\u8bfb\u84dd\u8272\u7684\u98ce\u9669\u4e0d\u8db3\u4e0e\u7d2b\u8272\u7684\u8d85\u6807\u5e45\u5ea6\uff0c\u5206\u6bcd\u5747\u4e3a 4,184 \u4e2a\u7a97\u53e3\u3002\u518d\u5bf9\u7167\u8d85\u6807\u9891\u7387\uff0c\u6ce8\u610f\u76f8\u90bb\u7a97\u53e3\u5171\u4eab 251 \u671f\u3002", "seconds": 45, "speaker": "C", "text": "With joint protection, more windows exceed ten percent. Yet it gets closer to target in nearly seventy-eight percent of windows. Here\u2019s why. Across all windows, including zeros, average undershooting falls by about sixteen hundredths of a percentage point. Overshooting rises by about nine hundredths. The net gain is small."}, {"cue": "\u6307\u5f0f\uff0812\uff09\u7684\u622a\u8ddd\u548c\u659c\u7387\uff0c\u518d\u6307\u5f0f\uff0813\uff09\u7684\u4ea4\u70b9 1.834\u3002\u53ea\u6bd4\u8f83\u4e24\u6761\u5df2\u7ecf\u7b97\u597d\u7684\u8def\u5f84\u3002", "seconds": 50, "speaker": "C", "text": "Suppose one point below target costs one unit and one point above costs lambda units. Each line starts at average undershooting. Its slope is average overshooting. Joint protection starts lower but rises faster. The lines meet near one point eight three. At equal cost, J wins. At double cost, C wins for this seed."}, {"cue": "\u6bcf\u6839\u67f1\u662f\u4e00\u4e2a\u566a\u58f0\u79cd\u5b50\u7684\u4ea4\u70b9\u3002252 \u671f\u4e0b\u8303\u56f4 1.799\u20134.452\uff0c\u7b49\u6743\u65f6 J \u80dc 10 \u6b21\uff0c\u53cc\u500d\u65f6\u80dc 6 \u6b21\u3002\u79cd\u5b50 1 \u7684 504 \u671f\u4ea4\u70b9\u4e3a 2.499\u3002", "seconds": 45, "speaker": "C", "text": "Each bar shows the break-even cost for one noise seed, starting with windows of 252 returns. It ranges from 1.799 to 4.452. Joint protection wins all ten at equal cost and six at double cost. With 504 returns, the seed-one crossing rises to 2.499, reversing the double-cost choice."}, {"cue": "\u4e0a\u65b9\u793a\u610f\u56fe\u662f\u91cd\u590d\u884c\u4e0d\u4ea4\u6613\u7684\u60c5\u666f\u3002\u8868\u4e2d\u56fa\u5b9a\u79cd\u5b50 1\u3001252 \u671f\uff0c\u6b63\u6570\u5bf9\u8054\u5408\u4fdd\u62a4\u6709\u5229\u3002\u53cc\u500d\u6210\u672c\u4e0b\u534f\u65b9\u5dee\u4fdd\u62a4\u6700\u5c0f\u4f18\u52bf\u53ea\u6709 0.00247 \u4e2a\u767e\u5206\u70b9\u3002", "seconds": 55, "speaker": "C", "text": "We keep seed one and windows of 252 returns. We compare centered covariance with uncentered second moments. For each, we either rebalance every row or hold share counts fixed on the 157 rows with repeated prices and volumes. Financing continues. At double cost, covariance protection alone wins all four comparisons. Its smallest lead is only 0.00247 percentage points."}, {"cue": "\u5de6\u5206\u652f\u907f\u514d\u8d85\u6807\uff0c\u53f3\u5206\u652f\u8ffd\u8e2a\u76ee\u6807\u3002\u4e0b\u65b9\u6bcf\u4e2a\u5706\u70b9\u4ee3\u8868\u4e00\u4e2a\u79cd\u5b50\uff0c\u7d2b\u8272\u4e3a\u8054\u5408\u4fdd\u62a4\u80dc\u51fa\u3002\u603b\u7ed3\u5c40\u9650\u540e\u505c\u5728\u672c\u9875\u3002\u7b2c 19 \u9875\u8bc1\u660e\uff0c\u7b2c 20 \u9875\u6587\u732e\u3002", "seconds": 40, "speaker": "C", "text": "Is ten percent a ceiling or a target? Scaling the basic portfolio avoided all rolling exceedances. Reoptimization tracked the target more closely and reduced drawdowns. Adding mean protection improved tracking further at equal cost. Look-ahead, survivorship and omitted market impact limit our conclusions to this simulation. Thank you."}], "speech": [["Suppose a portfolio breaks its risk limit. Should we cut every position in half, or choose a different mix of stocks?"], ["Start with the gray bar. Ten percent is a limit on forecast volatility. What happened after the trades?", "The basic portfolio realized fourteen point four seven percent volatility. That\u2019s well above the forecast limit.", "Protecting both estimates brought volatility down to nine point zero three percent. Which adjustment did most of the work?"], ["Each point represents two stock weights. The blue ellipse contains all the choices that fit our risk budget, tau.", "Every portfolio on the purple line has the same expected return. Move that line out until it just touches the ellipse.", "At that point, the return gradient is parallel to the risk gradient. Multiply by the inverse covariance matrix to get the optimal direction.", "Now stretch the blue ray until it reaches the boundary. The risk budget determines how much to invest."], ["Consider a long position. A negative forecast error hurts us most, so we move left to the lower bound.", "For a short position the sign flips. The higher the stock return, the more the short loses.", "The box allows both errors at once. At the upper left corner, the penalty is the sum of the error bounds times the absolute positions."], ["Can one covariance shock make every term as bad as possible? Start by giving each stock\u2019s volatility the sign of its weight.", "Turn the column into a row. The inner product with our weights now adds up volatility times absolute exposure.", "Multiply the column by the row. The diagonal entries are positive, and the cross terms are negative for this pair.", "Multiply this matrix by eta. The shock meets the entrywise bounds and adds exactly the worst possible variance."], ["Picture the risk budget as a right triangle. The horizontal side measures nominal volatility, here eight percent.", "The vertical side comes from the covariance shock. Its contribution to variance is six percent squared.", "Add the two squares and take the square root. Eight squared plus six squared gives one hundred, so stressed volatility is ten percent."], ["The original portfolio holds sixty percent in stock A and forty percent in stock B. Its stressed risk is twenty percent.", "Divide the ten percent budget by twenty percent. Risk scales with the weights, so the multiplier is one half.", "We end up with thirty percent in A, twenty in B, and fifty in cash. Reoptimization can change the ratio between the stocks."], ["Our simulation covers seventy-four stocks. At each trading close, we estimate covariance using prices available through that close.", "Now look to the right of the trading date. We use the next five returns to construct a noisy forecast.", "Within a seed, every rule sees the same noise. The future returns and full-sample variance make this a controlled simulation."], ["We checked eight portfolio rules against six reported statistics each. A check mark means agreement at the paper\u2019s printed precision.", "For joint protection, only turnover differs. Across the whole table, nine estimates differ.", "Look at the turnover-limited row. Maximum drawdown was twenty-four point four five percent, against twenty-five percent in the paper."], ["We can isolate each adjustment by switching it on separately. Start in the upper left with both protections off.", "Move down the first column. The mean penalty alone lowers realized volatility slightly, to thirteen point nine four percent.", "Now read across the first row. Covariance protection alone takes volatility to eight point seven seven percent.", "With both adjustments on, volatility is just over nine percent. Let\u2019s compare the two rows directly."], ["Follow the solid blue line. Without a mean penalty, covariance protection cuts realized volatility by five point seven percentage points.", "On the dashed line, the decline is four point nine points. The two lines cross because the mean penalty changes direction.", "Subtract the two reductions. The interaction is about eight tenths of a percentage point, and it stays positive across all ten seeds."], ["The dashed line shows proportional scaling. Volatility was only five point nine five percent, yet by May twenty twelve the portfolio had lost nearly half its peak value.", "Now follow the solid blue line. With covariance protection, the portfolio reached its worst loss earlier, in January two thousand eight.", "That\u2019s a difference of twenty-three point zero two percentage points between the two maximum drawdowns. The trade-off was more frequent overshooting."], ["The blue portion is nominal variance. The purple portion is the uncertainty charge, which uses just over half the budget under covariance protection alone.", "With joint protection, the purple share falls to about forty-seven percent. This leaves more room for nominal risk.", "Across ten seeds, nominal risk rose in all but one daily comparison, even though gross exposure fell every time."], ["Measure the distance below and above ten percent separately. The blue and purple segments add up to the average absolute error.", "Adding mean protection cuts average shortfall by more than it increases average overshoot.", "The joint rule ends up closer to target in nearly seventy-eight percent of windows. What if exceeding the target costs more?"], ["Let lambda be the relative cost of overshooting. The blue line starts at mean shortfall and rises at the rate of mean overshoot.", "Joint protection starts lower but rises faster. Its smaller shortfall helps when the two errors cost the same.", "At the crossing, the shortfall saved exactly offsets the extra overshoot. Divide the saving by the increase to get about one point eight three.", "At twice the cost, covariance protection alone wins by less than two hundredths of a percentage point for this seed."], ["Does that choice hold for other forecasts? Each bar marks the break-even cost for one noise seed. The dashed line is twice the cost.", "The ten seeds share one market history. With two hundred and fifty-two returns per window, six bars clear the line.", "Window length matters too. With five hundred and four returns per window, joint protection wins for all ten seeds at double cost."], ["For seed one, we also varied execution. On dates with repeated prices and volumes, we either traded or held the number of shares fixed.", "The bottom pair uses uncentered second moments. Holding shares brings the crossing close to two.", "Covariance protection alone wins all four comparisons at double cost. Its narrowest lead is less than three thousandths of a percentage point."], ["So what does ten percent mean? If it is a ceiling, proportional scaling of the basic portfolio avoided every rolling exceedance in this simulation.", "If it is a target, reoptimization tracked it more closely and reduced maximum drawdown across all ten seeds.", "The objective changes the choice. Future information, survivor selection and omitted market impact limit how far we can generalize these results."], ["One final detail explains the risk budget. Suppose a portfolio maximizes net forecast return, earns a positive value, and leaves some risk unused.", "Scale every stock weight by the budget divided by current risk. The multiplier exceeds one, and unrestricted cash absorbs the change.", "We now meet the risk limit exactly and earn a higher objective value. That contradicts optimality, so a positive optimum uses the full budget."], ["The report gives all nine replication differences. The linked code and data let you check each comparison. Thank you."]], "times": [[0.0], [10.4, 19.08, 26.8], [36.08, 45.28, 55.12, 65.84], [74.92, 84.08, 92.4], [104.4, 114.6, 123.56, 133.08], [142.12, 150.48, 158.24], [169.4, 179.32, 188.4], [199.72, 208.48, 217.88], [227.8, 237.28, 244.04], [253.6, 262.68, 271.8, 279.96], [288.32, 297.92, 307.84], [318.6, 331.48, 341.52], [351.8, 363.04, 371.76], [381.32, 391.2, 397.6], [407.72, 418.44, 427.0, 438.16], [448.0, 459.12, 468.64], [479.4, 490.76, 498.12], [508.8, 519.92, 528.48], [538.88, 549.84, 559.76], [571.4]], "windows": {"126-1": {"both": [1.7547737242871675, 0.490919488187268], "cov": [1.9195870756211257, 0.4078515606899764]}, "126-10": {"both": [2.0526686510965115, 0.3850121833470713], "cov": [2.2438885245967937, 0.29496360365389657]}, "126-2": {"both": [1.9004432610909523, 0.35658839430663725], "cov": [2.0551089468962087, 0.27266901406284066]}, "126-3": {"both": [1.897352653358072, 0.37949297136025373], "cov": [2.0665470865417683, 0.2844547673330547]}, "126-4": {"both": [1.9465598171694138, 0.36962476488388274], "cov": [2.094715736533683, 0.2959596296131137]}, "126-5": {"both": [2.11198458682417, 0.38310505839114506], "cov": [2.2671844744113328, 0.332961675550385]}, "126-6": {"both": [1.9311408757147253, 0.4117792383002931], "cov": [2.1231433574590644, 0.32285555966107016]}, "126-7": {"both": [1.7047845918643152, 0.3628799925330386], "cov": [1.9186290723110597, 0.2864650919873485]}, "126-8": {"both": [2.0120504300130895, 0.2830722293230927], "cov": [2.183176009113582, 0.2157822728262242]}, "126-9": {"both": [1.9930579396209027, 0.3263580517612187], "cov": [2.1656596571242086, 0.26244067658312675]}, "252-1": {"both": [1.5537306536851192, 0.41314852701383004], "cov": [1.7167830280361631, 0.3242339639136493]}, "252-10": {"both": [1.8970813714836783, 0.3163817525260621], "cov": [2.095436544712947, 0.22123616650412825]}, "252-2": {"both": [1.7344858984130906, 0.27952095994097953], "cov": [1.8967124346266113, 0.19416732384900282]}, "252-3": {"both": [1.7050077244995865, 0.2878832413354517], "cov": [1.8821749899202447, 0.19204391463307285]}, "252-4": {"both": [1.865659489464462, 0.3062116939293817], "cov": [2.02701865810539, 0.24425600350058554]}, "252-5": {"both": [1.9924556805307916, 0.3424370552814995], "cov": [2.142054405887306, 0.2863179606869082]}, "252-6": {"both": [1.7275578565890763, 0.32403940900880157], "cov": [1.9171841497979905, 0.21865237041103178]}, "252-7": {"both": [1.572103806347051, 0.31208494303004336], "cov": [1.7773520199388346, 0.22332288556364405]}, "252-8": {"both": [1.8626669535024694, 0.20575106093547707], "cov": [2.0641569909708433, 0.1604949761127864]}, "252-9": {"both": [1.7675148378519228, 0.20453173796833632], "cov": [1.9455622853381267, 0.13732860401464983]}, "504-1": {"both": [1.3647653225150609, 0.2555018654738417], "cov": [1.5433493019280673, 0.18405383525018673]}, "504-10": {"both": [1.798153320475887, 0.2245424714646093], "cov": [2.0302981303005754, 0.15731214191056014]}, "504-2": {"both": [1.584756147973982, 0.15474711131088018], "cov": [1.7817669253464334, 0.09818776207914938]}, "504-3": {"both": [1.5496252001245165, 0.17018091745691344], "cov": [1.7516514815762743, 0.09848017419885262]}, "504-4": {"both": [1.8676446052276627, 0.2353657230402354], "cov": [2.0307175085792313, 0.17360403767445343]}, "504-5": {"both": [1.8748077030244261, 0.25182455270005544], "cov": [2.0250532280403624, 0.1958759306897592]}, "504-6": {"both": [1.5934481771424736, 0.19009968658925114], "cov": [1.8285778143457232, 0.11880610909166778]}, "504-7": {"both": [1.4388454762538863, 0.18823039888191795], "cov": [1.6759597201918703, 0.12635354066393947]}, "504-8": {"both": [1.765845143383308, 0.14307538830068114], "cov": [1.9853995892139016, 0.10527781669242804]}, "504-9": {"both": [1.6358931077665908, 0.11120938681208929], "cov": [1.8438637256723567, 0.07070295320799157]}}}</script>
 </body>
 </html>

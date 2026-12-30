@@ -180,7 +180,7 @@ dialog::backdrop{background:rgb(7 18 50 / 34%)}
 .note-tools{gap:1.5em;margin-top:1.35em;color:#1735c4}
 .note-tools .icon{width:.76em;height:.76em}
 
-/* Reveal the evidence once. Replay restarts the current slide only. */
+/* Each advance animates only the newly revealed evidence. */
 @keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -204,7 +204,6 @@ dialog::backdrop{background:rgb(7 18 50 / 34%)}
 #slide-12 .visual .appear text,#slide-2 .visual .appear text{paint-order:stroke;stroke:white;stroke-width:4px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .source button[data-replay]{display:none}
 }
 :root.focus-mode body{grid-template-rows:minmax(0,1fr) auto}
 @media(max-aspect-ratio:7/5) and (min-aspect-ratio:1001/1000) and (min-width:801px){
@@ -353,3 +352,48 @@ dialog::backdrop{background:rgb(7 18 50 / 34%)}
 .cursor.flip{transform:translateX(-100%);border-right:2px solid var(--blue);border-left:1px solid var(--rule)}
 :root.focus-mode header{display:flex;position:fixed;right:.3em;top:0;border:none;z-index:3;padding:0;background:white}
 :root.focus-mode header :is(.brand,.course,nav a){display:none}
+
+/* Reserve chart geometry between steps. The static and print editions stay complete. */
+.cue{display:none}
+.expression{font:400 calc(2.95 * var(--u))/1.12 var(--serif);color:var(--blue);letter-spacing:-.03em;text-wrap:balance}
+@media screen{
+  .ready .pending{visibility:hidden!important;pointer-events:none}
+  .ready [data-cue]:not(.shown){display:none}
+  .ready .cue.shown{display:block}
+}
+.position{display:flex;align-items:center;gap:1em;font-variant-numeric:tabular-nums}
+#finish{font-size:.88em;color:var(--blue);padding:0 .4em}
+#finish:not(:disabled):hover{text-decoration:underline}
+#finish:disabled{opacity:1;color:var(--slate)}
+.arrows #advance{border:0;aspect-ratio:auto;width:auto;font-size:.91em;white-space:nowrap}
+#advance kbd{font:inherit;padding:.2em .52em;border-radius:4px;border:1px solid var(--rule);border-bottom-width:2px}
+#advance span{min-width:4.8em;text-align:left}
+#script{min-height:5.25em}
+#slide-12.running .finding{animation-delay:.06s}
+@media(max-width:990px){
+  .arrows #advance{display:none}
+  header nav{gap:1em}
+  .course{display:none}
+}
+@media(max-width:800px) and (orientation:portrait), (max-aspect-ratio:1/1){
+  .expression{font-size:clamp(28px,7vw,46px)}
+  header nav a .icon:first-child{display:none}
+  .position{gap:.6em}
+}
+@media(max-width:560px){
+  .position{flex-direction:column;gap:.12em}
+  #finish{min-height:20px}
+  header nav{gap:.76em}
+  .brand{gap:.2em}
+}
+@media(max-width:410px){
+  .brand img,header .paper .icon{display:none}
+  header nav{font-size:.92em;gap:.7em}
+}
+@media(max-width:355px){
+  header .paper{display:none}
+}
+@media print{
+  .ready .cover:not([hidden]),.ready .cover[hidden]{display:flex!important}
+  .cursor{display:none}
+}

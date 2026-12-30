@@ -1,0 +1,736 @@
+{
+  "duration_ms": 582700,
+  "slides": [
+    [
+      {
+        "say": "Suppose a portfolio breaks its risk limit. Should we cut every position in half, or choose a different mix of stocks?",
+        "at_ms": 0,
+        "caption_ms": [
+          220,
+          5300,
+          10210
+        ]
+      }
+    ],
+    [
+      {
+        "say": "Start with the gray bar. Ten percent is a limit on forecast volatility. What happened after the trades?",
+        "formula": "10%",
+        "title": "The forecast limit",
+        "detail": "This limit applies when we choose the weights.",
+        "at_ms": 10400,
+        "caption_ms": [
+          220,
+          2490,
+          6220,
+          8490
+        ]
+      },
+      {
+        "say": "The basic portfolio realized fourteen point four seven percent volatility. That’s well above the forecast limit.",
+        "formula": "14.47%",
+        "title": "Basic Markowitz",
+        "detail": "The model treats the estimated means and covariances as given.",
+        "at_ms": 19080,
+        "caption_ms": [
+          220,
+          5230,
+          7530
+        ]
+      },
+      {
+        "say": "Protecting both estimates brought volatility down to nine point zero three percent. Which adjustment did most of the work?",
+        "at_ms": 26800,
+        "caption_ms": [
+          220,
+          2990,
+          6490,
+          9090
+        ]
+      }
+    ],
+    [
+      {
+        "say": "Each point represents two stock weights. The blue ellipse contains all the choices that fit our risk budget, tau.",
+        "formula": "wᵀΣw ≤ τ²",
+        "title": "Feasible portfolios",
+        "detail": "The covariance matrix Σ determines the shape of the ellipse. Cash takes the balance.",
+        "at_ms": 36080,
+        "caption_ms": [
+          220,
+          3690,
+          9010
+        ]
+      },
+      {
+        "say": "Every portfolio on the purple line has the same expected return. Move that line out until it just touches the ellipse.",
+        "formula": "μᵀw = c",
+        "title": "Equal return",
+        "detail": "Raise c until only one feasible portfolio remains on the line.",
+        "at_ms": 45280,
+        "caption_ms": [
+          220,
+          5660,
+          9650
+        ]
+      },
+      {
+        "say": "At that point, the return gradient is parallel to the risk gradient. Multiply by the inverse covariance matrix to get the optimal direction.",
+        "formula": "μ = αΣw",
+        "title": "Tangency",
+        "detail": "The two gradients are parallel. The multiplier α is positive for a nonzero forecast.",
+        "at_ms": 55120,
+        "caption_ms": [
+          220,
+          5430,
+          10530
+        ]
+      },
+      {
+        "say": "Now stretch the blue ray until it reaches the boundary. The risk budget determines how much to invest.",
+        "at_ms": 65840,
+        "caption_ms": [
+          220,
+          4490,
+          8890
+        ]
+      }
+    ],
+    [
+      {
+        "say": "Consider a long position. A negative forecast error hurts us most, so we move left to the lower bound.",
+        "formula": "δ₁ = −ρ₁",
+        "title": "Long position",
+        "detail": "When w₁ is positive, a lower return reduces the portfolio’s payoff.",
+        "at_ms": 74920,
+        "caption_ms": [
+          220,
+          2580,
+          4640,
+          8970
+        ]
+      },
+      {
+        "say": "For a short position the sign flips. The higher the stock return, the more the short loses.",
+        "formula": "δ₂ = +ρ₂",
+        "title": "Short position",
+        "detail": "When w₂ is negative, a higher return reduces the portfolio’s payoff.",
+        "at_ms": 84080,
+        "caption_ms": [
+          220,
+          4210,
+          8130
+        ]
+      },
+      {
+        "say": "The box allows both errors at once. At the upper left corner, the penalty is the sum of the error bounds times the absolute positions.",
+        "at_ms": 92400,
+        "caption_ms": [
+          220,
+          4250,
+          7155,
+          11810
+        ]
+      }
+    ],
+    [
+      {
+        "say": "Can one covariance shock make every term as bad as possible? Start by giving each stock’s volatility the sign of its weight.",
+        "formula": "vᵢ = sᵢ sign(wᵢ)",
+        "title": "Assign the signs",
+        "detail": "For this long–short pair, the first entry is positive and the second is negative.",
+        "at_ms": 104400,
+        "caption_ms": [
+          220,
+          5140,
+          10010
+        ]
+      },
+      {
+        "say": "Turn the column into a row. The inner product with our weights now adds up volatility times absolute exposure.",
+        "formula": "vᵀw = sᵀ|w|",
+        "title": "Remove cancellation",
+        "detail": "A negative weight times a negative entry contributes a positive amount.",
+        "at_ms": 114600,
+        "caption_ms": [
+          220,
+          2850,
+          6060,
+          8770
+        ]
+      },
+      {
+        "say": "Multiply the column by the row. The diagonal entries are positive, and the cross terms are negative for this pair.",
+        "formula": "wᵀvvᵀw = (vᵀw)²",
+        "title": "Form the outer product",
+        "detail": "The square is nonnegative for every w. That makes the matrix positive semidefinite.",
+        "at_ms": 123560,
+        "caption_ms": [
+          220,
+          3520,
+          6060,
+          9330
+        ]
+      },
+      {
+        "say": "Multiply this matrix by eta. The shock meets the entrywise bounds and adds exactly the worst possible variance.",
+        "at_ms": 133080,
+        "caption_ms": [
+          220,
+          2500,
+          5040,
+          8850
+        ]
+      }
+    ],
+    [
+      {
+        "say": "Picture the risk budget as a right triangle. The horizontal side measures nominal volatility, here eight percent.",
+        "formula": "√(wᵀΣw) = 8%",
+        "title": "Nominal risk",
+        "detail": "This component uses the estimated covariance matrix.",
+        "at_ms": 142120,
+        "caption_ms": [
+          220,
+          3370,
+          8170
+        ]
+      },
+      {
+        "say": "The vertical side comes from the covariance shock. Its contribution to variance is six percent squared.",
+        "formula": "√η sᵀ|w| = 6%",
+        "title": "Uncertainty",
+        "detail": "Square this term to get the extra variance under the worst shock.",
+        "at_ms": 150480,
+        "caption_ms": [
+          220,
+          3500,
+          7570
+        ]
+      },
+      {
+        "say": "Add the two squares and take the square root. Eight squared plus six squared gives one hundred, so stressed volatility is ten percent.",
+        "at_ms": 158240,
+        "caption_ms": [
+          220,
+          4790,
+          7390,
+          10970
+        ]
+      }
+    ],
+    [
+      {
+        "say": "The original portfolio holds sixty percent in stock A and forty percent in stock B. Its stressed risk is twenty percent.",
+        "formula": "g(w) = 20%",
+        "title": "Starting risk",
+        "detail": "Both stocks face the same proportional adjustment.",
+        "at_ms": 169400,
+        "caption_ms": [
+          220,
+          4080,
+          7000,
+          9730
+        ]
+      },
+      {
+        "say": "Divide the ten percent budget by twenty percent. Risk scales with the weights, so the multiplier is one half.",
+        "formula": "k = 10% / 20%",
+        "title": "Find the multiplier",
+        "detail": "Use k = min(1, τ / g(w)) for positive risk. This rule never scales a position up.",
+        "at_ms": 179320,
+        "caption_ms": [
+          220,
+          3840,
+          8890
+        ]
+      },
+      {
+        "say": "We end up with thirty percent in A, twenty in B, and fifty in cash. Reoptimization can change the ratio between the stocks.",
+        "at_ms": 188400,
+        "caption_ms": [
+          220,
+          6850,
+          11130
+        ]
+      }
+    ],
+    [
+      {
+        "say": "Our simulation covers seventy-four stocks. At each trading close, we estimate covariance using prices available through that close.",
+        "formula": "125 rows",
+        "title": "Covariance half-life",
+        "detail": "The estimate gives more weight to recent observations.",
+        "at_ms": 199720,
+        "caption_ms": [
+          220,
+          2695,
+          4965,
+          8570
+        ]
+      },
+      {
+        "say": "Now look to the right of the trading date. We use the next five returns to construct a noisy forecast.",
+        "formula": "t + 1 … t + 5",
+        "title": "Look-ahead",
+        "detail": "The return signal uses information from after the trade.",
+        "at_ms": 208480,
+        "caption_ms": [
+          220,
+          5100,
+          9210
+        ]
+      },
+      {
+        "say": "Within a seed, every rule sees the same noise. The future returns and full-sample variance make this a controlled simulation.",
+        "at_ms": 217880,
+        "caption_ms": [
+          220,
+          4100,
+          6930,
+          9730
+        ]
+      }
+    ],
+    [
+      {
+        "say": "We checked eight portfolio rules against six reported statistics each. A check mark means agreement at the paper’s printed precision.",
+        "formula": "8 × 6",
+        "title": "Replication check",
+        "detail": "We use the same rounding precision as the original table.",
+        "at_ms": 227800,
+        "caption_ms": [
+          220,
+          5500,
+          9290
+        ]
+      },
+      {
+        "say": "For joint protection, only turnover differs. Across the whole table, nine estimates differ.",
+        "formula": "9 gaps",
+        "title": "Printed precision",
+        "detail": "Appendix C lists each discrepancy and the corresponding estimate.",
+        "at_ms": 237280,
+        "caption_ms": [
+          220,
+          3270,
+          6570
+        ]
+      },
+      {
+        "say": "Look at the turnover-limited row. Maximum drawdown was twenty-four point four five percent, against twenty-five percent in the paper.",
+        "at_ms": 244040,
+        "caption_ms": [
+          220,
+          2400,
+          6360,
+          9370
+        ]
+      }
+    ],
+    [
+      {
+        "say": "We can isolate each adjustment by switching it on separately. Start in the upper left with both protections off.",
+        "formula": "14.47%",
+        "title": "Neither protection",
+        "detail": "Each rule uses the same forecast and a 10% annual risk budget.",
+        "at_ms": 253600,
+        "caption_ms": [
+          220,
+          4830,
+          8890
+        ]
+      },
+      {
+        "say": "Move down the first column. The mean penalty alone lowers realized volatility slightly, to thirteen point nine four percent.",
+        "formula": "13.94%",
+        "title": "Mean penalty only",
+        "detail": "The common error bound is the 20th percentile of absolute forecasts.",
+        "at_ms": 262680,
+        "caption_ms": [
+          220,
+          2050,
+          6460,
+          8930
+        ]
+      },
+      {
+        "say": "Now read across the first row. Covariance protection alone takes volatility to eight point seven seven percent.",
+        "formula": "8.77%",
+        "title": "Covariance only",
+        "detail": "Set the covariance uncertainty parameter η to 0.02.",
+        "at_ms": 271800,
+        "caption_ms": [
+          220,
+          2650,
+          5120,
+          7970
+        ]
+      },
+      {
+        "say": "With both adjustments on, volatility is just over nine percent. Let’s compare the two rows directly.",
+        "at_ms": 279960,
+        "caption_ms": [
+          220,
+          5340,
+          8170
+        ]
+      }
+    ],
+    [
+      {
+        "say": "Follow the solid blue line. Without a mean penalty, covariance protection cuts realized volatility by five point seven percentage points.",
+        "formula": "−5.70 pp",
+        "title": "No mean penalty",
+        "detail": "Compare the basic portfolio with covariance protection alone.",
+        "at_ms": 288320,
+        "caption_ms": [
+          220,
+          2240,
+          5980,
+          9410
+        ]
+      },
+      {
+        "say": "On the dashed line, the decline is four point nine points. The two lines cross because the mean penalty changes direction.",
+        "formula": "−4.90 pp",
+        "title": "With a mean penalty",
+        "detail": "Compare mean protection alone with joint protection.",
+        "at_ms": 297920,
+        "caption_ms": [
+          220,
+          5300,
+          9730
+        ]
+      },
+      {
+        "say": "Subtract the two reductions. The interaction is about eight tenths of a percentage point, and it stays positive across all ten seeds.",
+        "at_ms": 307840,
+        "caption_ms": [
+          220,
+          2570,
+          7000,
+          10570
+        ]
+      }
+    ],
+    [
+      {
+        "say": "The dashed line shows proportional scaling. Volatility was only five point nine five percent, yet by May twenty twelve the portfolio had lost nearly half its peak value.",
+        "formula": "49.70%",
+        "title": "Scaled basic",
+        "detail": "Maximum drawdown in May 2012. No 252-return window exceeded 10% volatility.",
+        "at_ms": 318600,
+        "caption_ms": [
+          220,
+          3420,
+          6860,
+          12690
+        ]
+      },
+      {
+        "say": "Now follow the solid blue line. With covariance protection, the portfolio reached its worst loss earlier, in January two thousand eight.",
+        "formula": "26.68%",
+        "title": "Covariance only",
+        "detail": "The optimizer can change relative stock weights while keeping the same stressed risk limit.",
+        "at_ms": 331480,
+        "caption_ms": [
+          220,
+          2640,
+          6620,
+          9850
+        ]
+      },
+      {
+        "say": "That’s a difference of twenty-three point zero two percentage points between the two maximum drawdowns. The trade-off was more frequent overshooting.",
+        "at_ms": 341520,
+        "caption_ms": [
+          220,
+          3885,
+          7605,
+          10090
+        ]
+      }
+    ],
+    [
+      {
+        "say": "The blue portion is nominal variance. The purple portion is the uncertainty charge, which uses just over half the budget under covariance protection alone.",
+        "formula": "51.19%",
+        "title": "Uncertainty share",
+        "detail": "On a day when the budget binds, nominal variance and the uncertainty charge sum to τ².",
+        "at_ms": 351800,
+        "caption_ms": [
+          220,
+          3110,
+          6200,
+          11050
+        ]
+      },
+      {
+        "say": "With joint protection, the purple share falls to about forty-seven percent. This leaves more room for nominal risk.",
+        "formula": "τ² − η(sᵀ|w|)²",
+        "title": "Nominal variance",
+        "detail": "The amount freed depends on volatility-weighted exposure. Gross exposure alone does not determine it.",
+        "at_ms": 363040,
+        "caption_ms": [
+          220,
+          1540,
+          5480,
+          8530
+        ]
+      },
+      {
+        "say": "Across ten seeds, nominal risk rose in all but one daily comparison, even though gross exposure fell every time.",
+        "at_ms": 371760,
+        "caption_ms": [
+          220,
+          5620,
+          9370
+        ]
+      }
+    ],
+    [
+      {
+        "say": "Measure the distance below and above ten percent separately. The blue and purple segments add up to the average absolute error.",
+        "formula": "U + O",
+        "title": "Equal costs",
+        "detail": "U is mean shortfall. O is mean overshoot. Both averages include zero contributions.",
+        "at_ms": 381320,
+        "caption_ms": [
+          220,
+          4530,
+          9690
+        ]
+      },
+      {
+        "say": "Adding mean protection cuts average shortfall by more than it increases average overshoot.",
+        "formula": "−0.074 pp",
+        "title": "Change in average error",
+        "detail": "Shortfall falls by 0.163 points. Overshoot rises by 0.089 points.",
+        "at_ms": 391200,
+        "caption_ms": [
+          220,
+          3285,
+          6210
+        ]
+      },
+      {
+        "say": "The joint rule ends up closer to target in nearly seventy-eight percent of windows. What if exceeding the target costs more?",
+        "at_ms": 397600,
+        "caption_ms": [
+          220,
+          3395,
+          6680,
+          9930
+        ]
+      }
+    ],
+    [
+      {
+        "say": "Let lambda be the relative cost of overshooting. The blue line starts at mean shortfall and rises at the rate of mean overshoot.",
+        "formula": "L = U + λO",
+        "title": "Covariance only",
+        "detail": "Keep the portfolios fixed. Only the cost of exceeding the target changes.",
+        "at_ms": 407720,
+        "caption_ms": [
+          220,
+          4550,
+          7690,
+          10530
+        ]
+      },
+      {
+        "say": "Joint protection starts lower but rises faster. Its smaller shortfall helps when the two errors cost the same.",
+        "formula": "ΔL = ΔU + λΔO",
+        "title": "Compare losses",
+        "detail": "The gap equals the change in shortfall plus λ times the change in overshoot.",
+        "at_ms": 418440,
+        "caption_ms": [
+          220,
+          3980,
+          8370
+        ]
+      },
+      {
+        "say": "At the crossing, the shortfall saved exactly offsets the extra overshoot. Divide the saving by the increase to get about one point eight three.",
+        "formula": "λ* = −ΔU / ΔO",
+        "title": "Break-even cost",
+        "detail": "Δ means joint minus covariance only. Use unrounded estimates to locate the crossing.",
+        "at_ms": 427000,
+        "caption_ms": [
+          220,
+          6110,
+          10970
+        ]
+      },
+      {
+        "say": "At twice the cost, covariance protection alone wins by less than two hundredths of a percentage point for this seed.",
+        "at_ms": 438160,
+        "caption_ms": [
+          220,
+          4445,
+          9650
+        ]
+      }
+    ],
+    [
+      {
+        "say": "Does that choice hold for other forecasts? Each bar marks the break-even cost for one noise seed. The dashed line is twice the cost.",
+        "formula": "λ = 2",
+        "title": "Read the threshold",
+        "detail": "A bar below the dashed line favors covariance only. A bar above it favors joint protection.",
+        "at_ms": 448000,
+        "caption_ms": [
+          220,
+          3720,
+          8480,
+          10930
+        ]
+      },
+      {
+        "say": "The ten seeds share one market history. With two hundred and fifty-two returns per window, six bars clear the line.",
+        "formula": "6 of 10",
+        "title": "Joint wins",
+        "detail": "Changing the forecast noise changes the ranking, even with the same returns.",
+        "at_ms": 459120,
+        "caption_ms": [
+          220,
+          3560,
+          7320,
+          9330
+        ]
+      },
+      {
+        "say": "Window length matters too. With five hundred and four returns per window, joint protection wins for all ten seeds at double cost.",
+        "at_ms": 468640,
+        "caption_ms": [
+          220,
+          2390,
+          6000,
+          10570
+        ]
+      }
+    ],
+    [
+      {
+        "say": "For seed one, we also varied execution. On dates with repeated prices and volumes, we either traded or held the number of shares fixed.",
+        "formula": "157 rows",
+        "title": "Repeated observations",
+        "detail": "The first two rows use centered covariance. Holding shares still incurs financing costs.",
+        "at_ms": 479400,
+        "caption_ms": [
+          220,
+          4290,
+          6515,
+          11170
+        ]
+      },
+      {
+        "say": "The bottom pair uses uncentered second moments. Holding shares brings the crossing close to two.",
+        "formula": "1.971",
+        "title": "Closest crossing",
+        "detail": "The bottom row combines second moments with holding shares on repeated rows.",
+        "at_ms": 490760,
+        "caption_ms": [
+          220,
+          3820,
+          7170
+        ]
+      },
+      {
+        "say": "Covariance protection alone wins all four comparisons at double cost. Its narrowest lead is less than three thousandths of a percentage point.",
+        "at_ms": 498120,
+        "caption_ms": [
+          220,
+          5460,
+          10490
+        ]
+      }
+    ],
+    [
+      {
+        "say": "So what does ten percent mean? If it is a ceiling, proportional scaling of the basic portfolio avoided every rolling exceedance in this simulation.",
+        "formula": "Ceiling",
+        "title": "Avoid overshoots",
+        "detail": "Compare 252-return windows across the ten paired seeds.",
+        "at_ms": 508800,
+        "caption_ms": [
+          220,
+          2830,
+          7360,
+          10930
+        ]
+      },
+      {
+        "say": "If it is a target, reoptimization tracked it more closely and reduced maximum drawdown across all ten seeds.",
+        "formula": "Target",
+        "title": "Reduce tracking error",
+        "detail": "The reoptimized portfolios also exceeded 10% more often.",
+        "at_ms": 519920,
+        "caption_ms": [
+          220,
+          4430,
+          8370
+        ]
+      },
+      {
+        "say": "The objective changes the choice. Future information, survivor selection and omitted market impact limit how far we can generalize these results.",
+        "at_ms": 528480,
+        "caption_ms": [
+          220,
+          2410,
+          6920,
+          10210
+        ]
+      }
+    ],
+    [
+      {
+        "say": "One final detail explains the risk budget. Suppose a portfolio maximizes net forecast return, earns a positive value, and leaves some risk unused.",
+        "formula": "0 < g(w) < τ",
+        "title": "Assume slack",
+        "detail": "Positive definite covariance gives positive risk for any nonzero portfolio.",
+        "at_ms": 538880,
+        "caption_ms": [
+          220,
+          3600,
+          7125,
+          10770
+        ]
+      },
+      {
+        "say": "Scale every stock weight by the budget divided by current risk. The multiplier exceeds one, and unrestricted cash absorbs the change.",
+        "formula": "k = τ / g(w)",
+        "title": "Scale up",
+        "detail": "Both risk and net forecast return scale in direct proportion to k.",
+        "at_ms": 549840,
+        "caption_ms": [
+          220,
+          4800,
+          9730
+        ]
+      },
+      {
+        "say": "We now meet the risk limit exactly and earn a higher objective value. That contradicts optimality, so a positive optimum uses the full budget.",
+        "at_ms": 559760,
+        "caption_ms": [
+          220,
+          7150,
+          11450
+        ]
+      }
+    ],
+    [
+      {
+        "say": "The report gives all nine replication differences. The linked code and data let you check each comparison. Thank you.",
+        "at_ms": 571400,
+        "caption_ms": [
+          280,
+          4940,
+          8450,
+          9590
+        ]
+      }
+    ]
+  ]
+}
