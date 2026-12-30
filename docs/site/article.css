@@ -1,0 +1,187 @@
+:root {
+  --ink: #181f35; --navy: #151e47; --link: #273789; --muted: #505b73;
+  --rule: #a4adc1; --light: #d6dce8; --plum: #8b386f;
+  --kai: "Kaiti SC", STKaiti, KaiTi, "楷体", "Songti SC", serif;
+  --serif: "Times New Roman", Georgia, var(--kai);
+  --head: 62px;
+  scroll-padding-top: calc(var(--head) + 16px);
+}
+* {box-sizing: border-box}
+body {margin: 0; background: white; color: var(--ink); font: 20px/1.65 var(--serif); overflow-wrap: break-word}
+a {color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .2em}
+a:hover,button:hover {color: var(--plum)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible {outline: 2px solid var(--link); outline-offset: 3px}
+.skip {position: absolute; top: -100px; background: white; z-index: 4}
+.skip:focus {top: 5px}
+main,footer,.masthead {max-width: 1152px; width: 93%; margin: auto}
+header {position: sticky; top: 0; z-index: 3; border-top: 4px solid var(--navy); background: white}
+.masthead,footer,.links,.byline,.parameters,.masthead nav {display: flex; align-items: center; flex-wrap: wrap}
+.masthead,footer {justify-content: space-between; line-height: 1.35}
+.masthead {height: calc(var(--head) - 4px); border-bottom: 1px solid var(--rule); font-weight: 600}
+.brand {font-size: 22px; letter-spacing: .3px}
+.brand i {margin: 0 .42em; color: var(--rule); font-weight: normal}
+.masthead nav {gap: clamp(12px,2.5vw,34px); font-size: 17px}
+.masthead a,aside a {text-decoration: none; color: var(--navy)}
+.masthead a:hover,aside a:hover {color: var(--plum)}
+.title {text-align: center; margin: 0 0 20px; padding: 24px 0 20px; line-height: 1.36; border-bottom: 1px solid var(--rule)}
+h1,h2,h3,.title,.figure-head,caption,aside,.files dt {color: var(--navy)}
+h1 {font-size: clamp(29px,3.3vw,42px); line-height: 1.27; letter-spacing: .014em; margin: 0 auto; text-wrap: balance}
+.en h1 {max-width: 880px; letter-spacing: -.02em}
+.subtitle {font-size: clamp(18px,2.1vw,24px); margin: 3px 0 0; font-style: italic; text-wrap: balance}
+.byline,.links {justify-content: center; column-gap: 2em; row-gap: 6px; font-weight: 600}
+.byline {margin: 13px 0 4px; font-size: 18px}
+.affiliation {margin: 0; font-size: 17px}
+.links {margin: 17px 0 0; font-size: 18px}
+.layout {display: grid; grid-template-columns: 168px minmax(0,1fr); column-gap: 32px}
+.en .layout {grid-template-columns: 218px minmax(0,1fr); column-gap: 42px}
+aside {border-right: 1px solid var(--rule); padding-right: 18px}
+aside nav {position: sticky; top: calc(var(--head) + 20px); max-height: calc(100vh - var(--head) - 42px); overflow-y: auto}
+aside strong {font-size: 23px; line-height: 1.45; display: block; margin-bottom: 10px}
+aside a {display: flex; font-size: 18px; line-height: 1.35; padding: 7px 0}
+aside a[aria-current] {color: var(--link); font-weight: bold}
+aside a span {font-variant-numeric: tabular-nums; min-width: 1.7em; color: var(--muted)}
+.en aside a {font-size: 17px}
+article {min-width: 0}
+.en article {font-size: 19px; line-height: 1.62; max-width: 830px}
+section+section {border-top: 1px solid var(--rule); margin-top: 24px; padding-top: 17px}
+h2,h3 {line-height: 1.28; margin: 0 0 7px; text-wrap: balance}
+h2 {font-size: 29px}
+h2 span {margin-right: .6em; font-size: .93em}
+h3 {font-size: 22px; margin-top: 23px}
+p {margin: 8px 0 13px}
+p:last-child {margin-bottom: 0}
+.note,figcaption {font-size: 16.5px; line-height: 1.52; color: var(--muted)}
+.plum {color: var(--plum)}
+.blue {color: var(--link)}
+figure {margin: 17px 0}
+.figure-head,caption {font-size: 18px; line-height: 1.33; font-weight: 600; text-align: left; padding: 8px 0}
+.figure-head {border-block: 1px solid var(--rule)}
+.figure-head strong {margin-right: .9em; white-space: nowrap}
+.figure-head a {float: right; font-size: 16px}
+.en .figure-head {font-weight: 400; font-style: italic}
+.en .figure-head strong {font-style: normal}
+.en figure {margin: 26px 0}
+figure img,figure svg {width: 100%; height: auto; display: block}
+#plot {position: relative; cursor: crosshair; margin: 7px 0 10px; touch-action: pan-y}
+.cursor {position: absolute; top: 7.48%; height: 70%; border-left: 1px dashed var(--navy); pointer-events: none}
+.cursor output {position: absolute; top: 14%; left: 9px; width: max-content; font-size: 16px; padding: 8px 12px; color: var(--navy); border: 1px solid var(--rule); line-height: 1.35; background: #fff}
+.cursor.flip output {left: auto; right: 9px}
+.zoom {display: block; margin: 18px 0 8px; text-align: right; font: 14px Arial, sans-serif}
+.zoom img {margin-bottom: 4px}
+.scroll,.equation>div {max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain}
+.scroll {margin: 12px 0 8px}
+table {border-collapse: collapse; width: 100%; font-size: 17px; line-height: 1.35; font-variant-numeric: tabular-nums; border-block: 1.5px solid var(--navy)}
+td,th {padding: 7px 10px; text-align: right; white-space: nowrap}
+td:first-child,th:first-child,#gaps :is(td,th):nth-child(2) {text-align: left}
+th {color: var(--navy); border-bottom: 1px solid var(--navy)}
+tr+tr {border-top: 1px solid var(--light)}
+#scaling tr:nth-child(3) {border-color: var(--navy)}
+.en table {font-size: 16px}
+.en th {white-space: normal}
+.en td,.en th {padding-inline: 6px}
+.en .scroll {margin-top: 9px}
+#references p {padding-left: 1.4em; text-indent: -1.4em; overflow-wrap: anywhere}
+.equation {display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 15px 0}
+.equation>div {flex: 1; padding: 5px 0}
+.equation a {text-decoration: none}
+math {font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math}
+math[display=block] {min-width: max-content}
+math[display=inline] {max-width: 100%; overflow-x: auto; overflow-y: hidden}
+.equation>div:focus-visible,.scroll:focus-visible {outline-offset: -2px}
+code {font-size: .82em; overflow-wrap: anywhere}
+.parameters {gap: 10px 26px; margin-top: 16px; font-size: 17px}
+.parameters label {display: flex; align-items: center; gap: 8px}
+select,button {font: inherit; color: var(--link); background: white; border: none; border-bottom: 1px solid var(--rule); border-radius: 0; cursor: pointer; padding: 3px}
+.range {flex: 1; min-width: 220px}
+.range output {font-variant-numeric: tabular-nums; min-width: 2em}
+input[type=range] {accent-color: var(--link); flex: 1; min-width: 80px; cursor: pointer}
+#loss-figure {margin: 12px 0}
+#outcome {font-size: 18px; color: var(--navy)}
+.files {display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; margin: 18px 0}
+.files dt {font-weight: bold}
+.files dd {display: flex; flex-wrap: wrap; gap: 4px 1.4em; margin: 0; font-size: 18px}
+footer {margin: 36px auto 0; padding: 18px 0 32px; border-top: 1px solid var(--rule); font-size: 17px}
+[hidden] {display: none !important}
+@media (max-width: 980px) {
+  .layout,.en .layout {grid-template-columns: minmax(0,1fr)}
+  aside {border: none; padding: 0; margin-bottom: 20px}
+  aside nav {position: static; display: flex; gap: 22px; overflow-x: auto; align-items: center; white-space: nowrap; border-bottom: 1px solid var(--light)}
+  aside strong {display:none}
+  aside a {font-size: 16px}
+  aside a span {min-width: 1.45em}
+  .title {margin-bottom: 6px}
+  .en article {margin: auto; width: 100%}
+  .zh-CN aside nav {flex-wrap: wrap; gap: 0 14px}
+}
+@media (max-width: 660px) {
+  :root {--head: 83px}
+  body,.en article {font-size: 18px; line-height: 1.59}
+  .masthead {justify-content: center; padding: 5px 0}
+  .masthead nav {width: 100%; justify-content: space-between; font-size: 15px; gap: 4px}
+  .brand {font-size: 19px}
+  .title {padding: 21px 0 16px}
+  h1 {font-size: 27px}
+  .en h1 {font-size: 29px}
+  .subtitle {font-size: 17px; margin-top: 8px}
+  .byline,.links {font-size: 16px; column-gap: 13px}
+  .affiliation {font-size: 15px}
+  .links {margin-top: 13px}
+  .zh-CN aside nav {display:grid; grid-template-columns:repeat(3,1fr);gap:0 5px}
+  .zh-CN aside a {font-size:15px;padding:5px 0}
+  h2 {font-size: 24px}
+  h3 {font-size: 20px}
+  .note,figcaption,.files dd,#outcome {font-size: 16px}
+  .figure-head,caption {font-size: 16px}
+  .figure-head strong {margin-right: .36em}
+  .figure-head a {font-size: 14px}
+  .zh-CN .figure-head {display:flex;align-items:baseline;gap:4px}
+  .figure-head a {margin-left:auto;white-space:nowrap}
+  .en aside nav {flex-wrap:wrap;gap:0 14px}
+  .en aside a {font-size:15px}
+  .files {gap: 12px}
+  .parameters {gap: 10px 16px}
+  .range {order: 3}
+  .cursor output {font-size: 14px; padding: 4px 6px}
+  table {font-size: 16px}
+  td,th {padding: 6px}
+  math[display=block] {font-size: 95%}
+}
+@media print {
+  @page {margin: 17mm 18mm}
+  :root {--head: 0}
+  body,.en article {font-size: 11pt; line-height: 1.4; max-width: 100%}
+  main,.en article {width: 100%; max-width: 100%}
+  .layout,.en .layout {display: block}
+  aside,header,footer,.links,.parameters,.cursor,.figure-head a,.zoom span {display: none}
+  h2,h3,caption {break-after: avoid}
+  figure,table,.equation {break-inside: avoid}
+  .scroll {overflow: visible}
+  .note,figcaption {font-size: 10pt}
+  table,.en table {font-size: 9pt}
+  td,th,.en td,.en th {padding-inline: 3px; white-space: normal}
+  a {color: inherit; text-decoration: none}
+  math {font-size: 92%}
+  .title {padding-top: 0}
+  .equation>div {overflow: visible}
+}
+@media screen and (max-width: 825px) and (min-width:661px) {
+  .en .brand {font-size:17px}
+  .en .masthead nav {font-size:16px;gap:12px}
+}
+@media screen and (max-width: 400px) {
+  .en .brand {font-size:clamp(14px,4.6vw,18px)}
+  .en .links {gap: 5px 10px;font-size: 15px}
+}
+@media screen and (max-width: 590px) {
+  #scaling,#gaps,#scaling tbody,#gaps tbody {display:block}
+  :is(#scaling,#gaps) thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  :is(#scaling,#gaps) tr {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-block:6px}
+  :is(#scaling,#gaps) td {text-align:left;padding:3px 1px;white-space:normal;font-size:15px}
+  :is(#scaling,#gaps) td:first-child {grid-column:1/-1;color:var(--navy);font-weight:bold;font-size:17px}
+  :is(#scaling,#gaps) td[data-label]::before {content:attr(data-label);display:block;color:var(--muted);font-size:13px}
+  :is(#scaling,#gaps) caption {display:block}
+  #gaps tr {grid-template-columns:1.35fr repeat(3,1fr)}
+  .en .figure-head {display:flex;gap:6px;align-items:baseline}
+  .en .figure-head a {order:3}
+  .en .figure-head strong {margin:0}
+}

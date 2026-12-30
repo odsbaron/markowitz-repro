@@ -27,10 +27,10 @@ aside{margin:4mm 0 0;padding:3mm 4mm;background:#f2f3fb;border-left:3pt solid #6
 <h2>在相同的均值惩罚下逐对比较</h2>
 <table class="pair"><thead><tr><th>种子 1</th><th>年化波动率</th><th>最大回撤</th><th>平均偏差¹</th><th>超标窗口占比</th></tr></thead><tbody><tr><td>基础组合缩仓</td><td>5.95%</td><td>49.70%</td><td>4.205</td><td>0.00%</td></tr><tr><td>协方差保护</td><td>8.77%</td><td>26.68%</td><td>2.041</td><td>20.75%</td></tr><tr><td>均值组合缩仓</td><td>6.57%</td><td>38.89%</td><td>3.588</td><td>0.26%</td></tr><tr><td>联合保护</td><td>9.03%</td><td>24.68%</td><td>1.967</td><td>22.63%</td></tr></tbody></table>
 <small>¹ 每个窗口含 252 期收益。计算实现年化波动率与 10% 之差的绝对值，再对全部 4,184 个窗口取平均，单位为百分点。表中回撤均按损失幅度列示。</small>
-<p>上两行都不惩罚均值误差，下两行都保留均值惩罚。每对的第一行只改变仓位大小，第二行还可以调整持股比例。两对组合使用相同的压力风险预算，各自承担融资和交易成本。</p>
+<p>前两行不惩罚均值误差，后两行保留均值惩罚。每对的第一行只改变仓位大小，第二行还可以调整持股比例。两对组合使用相同的压力风险预算，各自承担融资和交易成本。</p>
 <aside><b>如何解读</b>　若目标是尽量少超标，基础组合缩仓在十个种子中均未出现滚动超标。若目标是贴近 10%，重新优化在两组配对的十个种子中均缩小了偏差和最大回撤，也带来更频繁的超标。</aside>
 
-<footer><span>英文报告第 2、13–15 页　·　汇报第 7、12、18 页</span><span>2026.12.30　·　d02d214</span></footer></section><section><header><span>金融优化　/　鲁棒投资组合</span><span>MARKOWITZ　 · 　原文对照　 /　02</span></header>
+<footer><span>英文报告第 2、13–15 页　·　汇报第 7、12、18 页</span><span>2026.12.30　·　金融优化</span></footer></section><section><header><span>金融优化　/　鲁棒投资组合</span><span>MARKOWITZ　 · 　原文对照　 /　02</span></header>
 <h1>原论文的 48 项结果，复现了多少？</h1>
 <p class="lead">按原文显示精度逐项比较，<b>39 项一致，9 项有差异</b>。对照对象为 Boyd 等人 2024 年 1 月 5 日稿的表 1，对应本组英文报告表 2。报告自己的表 1 列的是四组实验设计。</p>
 <figure><img style="width:94%;margin:auto" src="replication.svg"><figcaption>每行一种组合规则，每列一项指标。蓝色勾表示按原文精度匹配，紫色叉对应下表九项。</figcaption></figure>
@@ -39,7 +39,7 @@ aside{margin:4mm 0 0;padding:3mm 4mm;background:#f2f3fb;border-left:3pt solid #6
 <small>收益率和回撤的差值用百分点表示。换手与杠杆用倍数，夏普比率无量纲。差值用舍入前的本地值计算。年度参数回放使用已存参数，独立调参另行比较。</small>
 <aside><b>最大的回撤差异出在换手受限组合。</b> 收紧求解器容差后，回撤仍约为 24.45%。改用未中心化二阶矩后，回撤变为 23.41%，离原文的 25.0% 更远。两项对照都没有解释这处差异。</aside>
 
-<footer><span>原论文第 33 页　·　英文报告第 10、23–24 页　·　汇报第 9 页</span><span>2026.12.30　·　d02d214</span></footer></section><section><header><span>金融优化　/　鲁棒投资组合</span><span>MARKOWITZ　 · 　策略选择　 /　03</span></header>
+<footer><span>原论文第 33 页　·　英文报告第 10、23–24 页　·　汇报第 9 页</span><span>2026.12.30　·　金融优化</span></footer></section><section><header><span>金融优化　/　鲁棒投资组合</span><span>MARKOWITZ　 · 　策略选择　 /　03</span></header>
 <h1>超标的代价加倍，结论会变吗？</h1>
 <p class="lead">基准设定下，单独保护协方差把实现波动率从 14.47% 降至 8.77%。再加入均值保护后，波动率回升到 9.03%。联合保护更接近 10%，但它的超标幅度也更大。</p>
 <figure><img src="risk-choice.svg"><figcaption>上半图比较缩仓与重新优化。下半图仅比较联合保护和单独保护协方差。每个编号代表一个预测噪声种子，窗口为 252 期。紫色表示联合保护损失更小。</figcaption></figure>
@@ -49,16 +49,16 @@ aside{margin:4mm 0 0;padding:3mm 4mm;background:#f2f3fb;border-left:3pt solid #6
 <small>表中成本调整只对既有路径重新计分。没有使用不同的成本系数重新求解权重。</small>
 <aside><b>交点取决于窗口和执行假设。</b> 固定种子 1 和 252 期窗口，仅在 157 个行情重复日停止交易，交点升到 1.928。若同时改用未中心化二阶矩，交点升到 1.971，双倍成本下协方差保护的优势只剩 0.00247 个百分点。</aside>
 
-<footer><span>英文报告第 9、13–17、25 页　·　汇报第 11、13–18 页</span><span>2026.12.30　·　d02d214</span></footer></section><section><header><span>金融优化　/　鲁棒投资组合</span><span>MARKOWITZ　 · 　阅读索引　 /　04</span></header>
+<footer><span>英文报告第 9、13–17、25 页　·　汇报第 11、13–18 页</span><span>2026.12.30　·　金融优化</span></footer></section><section><header><span>金融优化　/　鲁棒投资组合</span><span>MARKOWITZ　 · 　阅读索引　 /　04</span></header>
 <h1>从问题找到公式、图表和证据</h1>
 <p>表中页码均按各自原稿标示。在合订本中，点击表内页码可跳转到相应章节。</p>
-<table class="map"><thead><tr><th>要查的问题</th><th>英文报告</th><th>汇报</th><th>定位线索</th></tr></thead><tbody><tr><td>均值与协方差的最坏情形</td><td>3–5</td><td>3–6</td><td>式（1）–（6）</td></tr><tr><td>缩仓系数与最优性证明</td><td>5、22</td><td>7、19</td><td>式（7）、图 B1</td></tr><tr><td>数据、人工预测与时点</td><td>6–8、19</td><td>8</td><td>sources.json</td></tr><tr><td>原论文 48 项核对</td><td>10、23</td><td>9</td><td>replication.csv</td></tr><tr><td>四组策略与交互效应</td><td>11–12、16–17</td><td>10–11</td><td>paths.csv</td></tr><tr><td>配对、波动率与最大回撤</td><td>13–15</td><td>12</td><td>scaling.csv</td></tr><tr><td>总杠杆与名义风险</td><td>7、15</td><td>13</td><td>scaling_mechanism.csv</td></tr><tr><td>超标损失与临界成本</td><td>9、15–17</td><td>14–16</td><td>contrasts.csv</td></tr><tr><td>风险估计与重复行情</td><td>24–25</td><td>17</td><td>execution.csv</td></tr><tr><td>年化换手为何超过 25 倍</td><td>26</td><td>仅报告</td><td>turnover.csv</td></tr></tbody></table>
+<table class="map"><thead><tr><th>要查的问题</th><th>英文报告</th><th>汇报</th><th>定位线索</th></tr></thead><tbody><tr><td>均值与协方差的最坏情形</td><td>3–5</td><td>3–6</td><td>式（1）–（6）</td></tr><tr><td>缩仓系数与 KKT 条件</td><td>5、22</td><td>7、19</td><td>式（7）、（15）</td></tr><tr><td>数据、人工预测与时点</td><td>6–8、19</td><td>8</td><td>sources.json</td></tr><tr><td>原论文 48 项核对</td><td>10、23</td><td>9</td><td>replication.csv</td></tr><tr><td>四组策略与交互效应</td><td>11–12、16–17</td><td>10–11</td><td>paths.csv</td></tr><tr><td>配对、波动率与最大回撤</td><td>13–15</td><td>12</td><td>scaling.csv</td></tr><tr><td>总杠杆与名义风险</td><td>7、15</td><td>13</td><td>scaling_mechanism.csv</td></tr><tr><td>超标损失与临界成本</td><td>9、15–17</td><td>14–16</td><td>contrasts.csv</td></tr><tr><td>风险估计与重复行情</td><td>24–25</td><td>17</td><td>execution.csv</td></tr><tr><td>年化换手为何超过 25 倍</td><td>26</td><td>仅报告</td><td>turnover.csv</td></tr></tbody></table>
 <h2>三人排练顺序</h2>
 <table class="team"><thead><tr><th>讲者</th><th>投影片</th><th>讲解主线</th></tr></thead><tbody><tr><td>OuDaisong</td><td>1–7</td><td>风险上限、最坏情形与等比例缩仓</td></tr><tr><td>WangYiming</td><td>8–12</td><td>预测、论文核对与配对实验</td></tr><tr><td>Guoyuhong</td><td>13–18</td><td>风险分解、超标成本与结论</td></tr></tbody></table>
 <small>每人预留 5 分钟。第 19–20 页为证明和参考文献。计划用时为排练安排，实际要求以课程通知为准。</small>
 <h2>读数时要注意什么</h2>
-<p>① 74 只股票、4,436 次调仓产生 4,435 个收益观测值。预测使用未来五期收益与全样本方差，股票池有幸存者偏差，模拟未计市场冲击。<br>
+<p>① 74 只股票、4,436 个调仓日产生 4,435 个收益观测值。预测使用未来五期收益与全样本方差，股票池有幸存者偏差，模拟未计市场冲击。<br>
 ② 十个种子只改变预测噪声，共用一段历史。相邻的 252 期窗口共享 251 期收益，不能将窗口数当作独立样本数。<br>
 ③ 52 条优化路径加 20 条缩仓路径，共 72 条主研究路径。附录 D 的估计与执行对照单列。年度调参与大规模计时沿用存档。</p>
 
-<footer><span>研究材料索引　·　合订本保留英文原稿页码与署名</span><span>2026.12.30　·　d02d214</span></footer></section></body></html>
+<footer><span>研究材料索引　·　合订本保留英文原稿页码与署名</span><span>2026.12.30　·　金融优化</span></footer></section></body></html>

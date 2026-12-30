@@ -4,6 +4,8 @@
 
 ## 阅读与排练
 
+[中文交互导读](https://odsbaron.github.io/markowitz-repro/zh.html) · [英文全文与矢量图](https://odsbaron.github.io/markowitz-repro/article.html)
+
 | 资料 | 合订本页码 | 主要内容 |
 | --- | --- | --- |
 | [中文导读](../report/Guide-zh.pdf) | 1–4 | 缩仓与回撤、九项复现差异、超标成本、页码索引 |
@@ -12,7 +14,7 @@
 
 下载合订本后，点击第 4 页的页码可跳到对应的公式、图表和附录。以下页码均按各自原稿标示。
 
-[下载仓库 ZIP](https://github.com/odsbaron/markowitz-repro/archive/refs/heads/main.zip) 并解压。用浏览器打开 [`docs/index.html`](index.html)，即可按问题查找报告、汇报和结果表。[排练页](../presentation/Rehearsal.html)支持三人计时，包含全部投影片、逐页讲稿和 26 道答辩题，也可单独下载使用。
+[下载仓库 ZIP](https://github.com/odsbaron/markowitz-repro/archive/refs/heads/main.zip) 并解压。从根目录打开 [`zh.html`](../zh.html) 阅读中文版，或从 [`article.html`](../article.html) 阅读英文全文。原[资料索引](index.html)仍可按问题查找报告、汇报和结果表。[排练页](../presentation/Rehearsal-zh.html)支持三人计时，包含全部投影片、逐页讲稿和 26 道答辩题，也可单独下载使用。
 
 [论文精读](history/reading.html)、[逐项对照](history/compare.html)和[缩仓与超标成本](history/scaling.html)保留了早期实验记录。其 [20 张附表](history/tables/)单列在历史资料中，未计入 `bash run.sh check` 的 12 张结果表。原论文和上游代码通过外链查阅。[报告资料清单](collection.csv)列出文件来源、大小及 SHA-256。
 
@@ -60,6 +62,7 @@ cp report/asymmetric.pdf presentation/
 uv run --frozen python presentation/visuals.py
 (cd presentation && latexmk -pdf Portfolio_Risk.tex)
 uv run --no-project --python 3.12 --with python-pptx==1.0.2 python presentation/build_pptx.py
+uv run --frozen python presentation/build_rehearsal.py
 ```
 
 两版共用 TeX 中的公式和表格。[配图脚本](../presentation/visuals.py)读取仓库内的 CSV，生成投影用的矢量图与文档插图。PowerPoint 包含 5 张原生图表、2 张表格和可编辑的组合图形。
@@ -68,6 +71,12 @@ uv run --no-project --python 3.12 --with python-pptx==1.0.2 python presentation/
 
 [发布测试](../tests/test_presentation.py)核对页码、讲稿、可编辑对象及复现矩阵、205 个月回撤、十个交点和四组执行对照与证据表的一致性。
 
-数据发生变化时，同步核对正文、中文导读、合订本、排练页和文件清单。使用 `uv run --frozen python -m unittest discover -s tests` 运行仓库测试。
+### 更新网页与合订本
+
+网页由 GitHub Pages 从 `main` 根目录发布。请保留 `.nojekyll`。英文全文从报告的 LaTeX 源文件生成，公式使用浏览器原生 MathML。中文版从 [导读正文](site/overview.inc) 和 [实验数据](../evidence/) 生成，图表无需远程脚本。
+
+在仓库根目录运行 `uv run --frozen python scripts/build_site.py`。除项目锁定的依赖外，还需要 Pandoc、XeLaTeX、TikZ、standalone 和报告字体。先更新报告的六幅独立 PDF 图，网页构建会把它们与三幅行内插图导出为 SVG。使用 `uv run --frozen python -m http.server 8000 --bind 127.0.0.1` 在本地预览。
+
+在已安装 Chrome 和楷体简的 macOS 上，用 `uv run --frozen --with playwright python scripts/build_collection.py` 可更新中文导读和合订本。数据发生变化时，同步核对正文、中文导读、合订本、排练页和文件清单。使用 `uv run --frozen python -m unittest discover -s tests` 运行仓库测试。
 
 [返回首页](../README.md) · [复现实验](reproduction.md)

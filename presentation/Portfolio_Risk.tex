@@ -13,9 +13,9 @@
 \begin{frame}\titlepage\end{frame}
 \section{Portfolio choice}
 \begin{frame}
-\Head{1}{What does a 10\% risk limit buy?}{Boyd et al. (2024, Table 1). Local replication, report Table 2.}
+\Head{1}{What does a 10\% risk limit buy?}{Boyd et al. (2024, Table 1). Report, Table 2. Realized annualized volatility at seed 1.}
 \Point{The optimizer caps forecast volatility at 10\% a year. Realized volatility can exceed that limit.}
-\Bars{20}{5}{\%}{3.56/10.00/Risk target/Muted,2.38/14.47/Basic portfolio/Blue,1.2/9.03/Joint protection/Violet}
+\Bars{20}{5}{\%}{3.56/10.00/Forecast limit/Muted,2.38/14.47/Basic portfolio/Blue,1.2/9.03/Joint protection/Violet}
 \Point{Which change accounts for most of the decline from 14.47\% to 9.03\%?}
 \Point{Could we get the same result by cutting every position in proportion?}
 \CiteLine
@@ -77,13 +77,13 @@
 \end{frame}
 \section{Replication}
 \begin{frame}
-\Head{2}{A controlled simulation with synthetic forecasts}{Boyd et al. (2024, Section 5.1). Centered EWMA through the close. Prices and volumes repeat on 157 rebalance dates.}
+\Head{2}{A controlled simulation with synthetic forecasts}{Boyd et al. (2024, Section 5.1) specify uncentered second moments. The code uses centered EWMA through the trading close.}
 \Point{The panel covers 74 stocks over 6,191 dates. We skip the first 1,250 rows, allow 500 for estimation and reserve five for the forecast.}
 \Derive{6{,}191-1{,}250-500-5=4{,}436\quad\text{rebalances}.}
 \Visual{4}
 \Derive{\bar r_{i,t+1:t+5}=\frac{1}{5}\sum_{j=1}^5 r_{i,t+j},\qquad a=0.15^2.}
 \Eq{\mu_{it}=a(\bar r_{i,t+1:t+5}+\varepsilon_{it}),\quad \operatorname{Var}(\varepsilon_{it})=\operatorname{Var}(\bar r_i)(1-a)/a .}{forecast}
-\Point{The signal uses future returns and full-sample variance. We pair portfolios by seed on the same survivor sample.}
+\Point{The signal uses future returns and full-sample variance. All prices and volumes repeat on 157 rebalance dates.}
 \CiteLine
 \end{frame}
 \begin{frame}
@@ -98,21 +98,21 @@
 \Head{3}{Separating mean and covariance protection}{Report, Table 1 and Equation 6. All four models use the same CVXPY formulation.}
 \Caption{Realized annual volatility at seed 1, with a 10\% forecast limit}
 \Visual{6}
-\Point{Mean protection uses the 20th percentile of absolute forecasts. Covariance protection sets the uncertainty coefficient to 0.02.}
-\Point{All 17,744 solves were optimal. We also scale the two left-hand portfolios to the stressed limit.}
+\Point{Each day, the mean penalty uses the 20th percentile of absolute forecasts across stocks. Covariance protection sets the uncertainty coefficient to 0.02.}
+\Point{All 17,744 solves at seed 1 were optimal. We also scale both left-hand portfolios to the stressed limit.}
 \CiteLine
 \end{frame}
 \begin{frame}
 \Head{3}{Covariance protection drives the decline}{Report, Table 3, Figure 1 and Equation 14. Differences use unrounded volatility estimates.}
-\Caption{Annualized volatility with and without mean protection}
+\Caption{Realized annualized volatility at seed 1}
 \Interaction{14.47}{8.77}{13.94}{9.03}
 \Point{Covariance protection cuts annualized volatility by 5.70 percentage points without mean protection and by 4.90 with it.}
 \Point{The interaction is positive at 0.80 points. It stays positive in all 16 complete years at seed 1 and in all ten simulations over the full period.}
 \CiteLine
 \end{frame}
 \begin{frame}
-\Head{3}{Scaling undershoots the target}{Report, Table 5. Shared 10\% stressed limit. Gap is mean absolute deviation over 252 returns.}
-\Caption{Worst daily drawdown in each month, seed 1}
+\Head{3}{Scaling undershoots the target}{Report, Table 5. At a 10\% stressed limit, we average the absolute gap from 10\% and count the share above 10\% across 4,184 windows of 252 returns.}
+\Caption{Deepest daily drawdown from the running peak each month, seed 1}
 \Visual{7}
 \Data{1.19}{lrrrr}{
 \bld{Portfolio} & \bld{Volatility} & \bld{Max drawdown} & \bld{Gap (pp)} & \bld{Above target}\\\midrule
@@ -121,19 +121,19 @@ Covariance only & 8.77\% & 26.68\% & 2.041 & 20.75\%\\\midrule
 Scaled mean only & 6.57\% & 38.89\% & 3.588 & 0.26\%\\
 Joint protection & 9.03\% & 24.68\% & 1.967 & 22.63\%\\
 }
-\Point{Reoptimization cut drawdown by 23.02 points in the first pair. In both pairs, gaps shrank and overshoots rose in all ten seeds.}
+\Point{Reoptimization cut drawdown by 23.02 points in the first pair. In both pairs it improved tracking but exceeded 10\% more often in all ten seeds.}
 \CiteLine
 \end{frame}
 \begin{frame}
-\Head{3}{How can less leverage allow more risk?}{Bars show mean shares of stressed variance at seed 1. Nominal risk fell once, by 0.0044 points on December 27, 2010 (seed 2).}
+\Head{3}{How can less leverage allow more risk?}{The chart averages daily variance shares and nominal risk at seed 1. Nominal risk fell once, by 0.0044 points on December 27, 2010 (seed 2).}
 \Point{On the same feasible set, joint protection (J) adds a gross exposure penalty to the covariance-only objective (C).}
 \Derive{L(w)=\|w\|_1,\qquad r>0,\qquad \mu^\top w_J-rL(w_J)\geq\mu^\top w_C-rL(w_C).}
 \Eq{0\leq\mu^\top(w_C-w_J)\leq r\left[L(w_C)-L(w_J)\right].}{gross}
-\Point{When both limits bind, less uncertainty leaves more room for nominal risk.}
+\Point{When both limits bind, lower volatility-weighted exposure raises nominal risk.}
 \Derive{V(w)=w^\top\Sigma w,\qquad H_s(w)=s^\top|w|.}
 \Eq{V(w_J)-V(w_C)=\eta\left[H_s(w_C)^2-H_s(w_J)^2\right].}{balance}
 \Visual{8}
-\Point{Gross exposure fell in all 44,360 pairs. Nominal risk rose in 44,359.}
+\Point{Gross exposure fell in all 44,360 seed-date pairs. Nominal risk rose in 44,359.}
 \CiteLine
 \end{frame}
 \begin{frame}
@@ -146,8 +146,8 @@ Joint protection & 9.03\% & 24.68\% & 1.967 & 22.63\%\\
 \CiteLine
 \end{frame}
 \begin{frame}
-\Head{3}{When does the preferred rule change?}{Report, Equations 12--13 and Figure 4. The crossing compares two fixed portfolios at seed 1.}
-\Point{Let \(x_t\) be volatility minus 10\% and \(\lambda\) the relative cost of excess risk (\(\lambda\geq0\)).}
+\Head{3}{When does the preferred rule change?}{Report, Equations 12--13 and Figure 4. Fixed paths at seed 1. 4,184 windows of 252 returns.}
+\Point{Let \(x_t\) be rolling volatility minus 10\% and \(\lambda\) the excess cost multiplier (\(\lambda\geq0\)).}
 \setcounter{equation}{11}
 \Eq{U=\frac{1}{N}\sum_t[-x_t]_+,\quad O=\frac{1}{N}\sum_t[x_t]_+,\quad \mathcal L_\lambda=U+\lambda O.}{loss}
 \Research{asymmetric}
@@ -157,7 +157,7 @@ Joint protection & 9.03\% & 24.68\% & 1.967 & 22.63\%\\
 \end{frame}
 \section{Sensitivity and discussion}
 \begin{frame}
-\Head{4}{How stable is the break-even cost?}{Report, Table 6. The seeds vary forecast noise on one market history. A threshold above two favors joint protection at double cost.}
+\Head{4}{How stable is the break-even cost?}{Report, Table 6. The seeds vary forecast noise on one history. At double cost, purple favors joint protection and blue favors covariance only.}
 \Caption{Break-even cost by forecast seed, 252-return windows}
 \Crossings{1.834,1.901,1.849,2.604,2.666,1.799,2.312,4.452,2.649,2.085}
 \Point{Joint protection has lower loss in all ten seeds at equal cost and in six at double cost. The thresholds range from 1.799 to 4.452.}
@@ -165,7 +165,7 @@ Joint protection & 9.03\% & 24.68\% & 1.967 & 22.63\%\\
 \CiteLine
 \end{frame}
 \begin{frame}
-\Head{4}{What if we skip trades on repeated rows?}{Appendix D, seed 1. Gain in percentage points is covariance-only loss minus joint loss. Positive values favor joint protection.}
+\Head{4}{What if we skip trades on repeated rows?}{Appendix D, seed 1, 252-return windows. Gain (pp) is covariance-only loss minus joint loss. Positive values favor joint protection.}
 \Visual{10}
 \Data{1.32}{llrrr}{
 \bld{Risk estimate} & \bld{Execution} & \bld{Break-even} & \bld{Gain at 1\(\times\)} & \bld{Gain at 2\(\times\)}\\\midrule
@@ -174,7 +174,7 @@ Centered EWMA & Hold on repeats & 1.928 & +0.07904 & \(-0.00612\)\\\midrule
 Second moment & Trade all rows & 1.870 & +0.07653 & \(-0.01142\)\\
 Second moment & Hold on repeats & 1.971 & +0.08160 & \(-0.00247\)\\
 }
-\Point{On 157 repeated rows, we hold shares fixed and accrue financing. Under centered EWMA, joint turnover falls from 458.71 to 442.50 times NAV.}
+\Point{We hold shares and accrue financing on 157 repeats. With centered EWMA, joint annual turnover falls from 458.712 to 442.505 times NAV.}
 \Point{At double cost, covariance alone wins all four comparisons. Its lead shrinks to 0.00247 points when both assumptions change.}
 \CiteLine
 \end{frame}

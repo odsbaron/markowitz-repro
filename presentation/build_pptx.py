@@ -14,7 +14,7 @@ from pathlib import Path
 from concepts import draw_concept
 from lxml import etree as ET
 from pptx import Presentation
-from pptx.chart.data import CategoryChartData
+from pptx.chart.data import CategoryChartData, XyChartData
 from pptx.dml.color import RGBColor
 from pptx.enum.chart import (
     XL_CHART_TYPE,
@@ -30,7 +30,7 @@ from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
 from pptx.oxml.ns import qn
 from pptx.oxml.xmlchemy import OxmlElement
 from pptx.util import Inches, Pt
-from visuals import PANELS, data
+from visuals import BLUE, PANELS, data, month_ticks
 
 root = Path(__file__).resolve().parent
 tex = (root / "Portfolio_Risk.tex").read_text()
@@ -52,7 +52,7 @@ pale = "DFE7FF"
 gray = "44516B"
 lt = "D4D8E9"
 white = "FFFFFF"
-palette = {"Muted": gray, "Indigo": indigo, "Blue": "23609C", "Violet": violet}
+palette = {"Muted": gray, "Indigo": indigo, "Blue": BLUE, "Violet": violet}
 serif = "Calibri"
 sans = "Arial"
 left = PP_ALIGN.LEFT
@@ -330,7 +330,7 @@ def table(f, page):
                 tc.insert(0, line)
             p = cell.text_frame.paragraphs[0]
             p.alignment = {"l": left, "c": center, "r": right}[alignments[j]]
-            run(p, t, 19 if page == 12 else 20, indigo if not k else ink, not k)
+            run(p, t, 21, indigo if not k else ink, not k)
 
 
 def plot(f, i):
@@ -346,7 +346,7 @@ def plot(f, i):
         values = [float(v) for v in commands(f, "Crossings")[0][0].split(",")]
         d.categories = [str(seed) for seed in range(1, len(values) + 1)]
         d.add_series("Break-even cost", values)
-        colors = [violet if v > 2 else indigo for v in values]
+        colors = [violet if v > 2 else BLUE for v in values]
         top, step, unit = 5, 1, ""
     else:
         top, step, unit, bars = commands(f, "Bars")[0]
@@ -362,9 +362,9 @@ def plot(f, i):
             16: XL_CHART_TYPE.COLUMN_CLUSTERED,
         }[i],
         Pt(43),
-        Pt(166 if i != 2 else 195),
+        Pt(146 if i != 2 else 176),
         Pt(871),
-        Pt(222),
+        Pt(248),
         d,
     )
     chart = shape.chart
@@ -383,7 +383,7 @@ def plot(f, i):
     ax.major_gridlines.format.line.width = Pt(0.7)
     for axis in [ax, chart.category_axis]:
         axis.tick_labels.font.name = sans
-        axis.tick_labels.font.size = Pt(16)
+        axis.tick_labels.font.size = Pt(18)
         axis.tick_labels.font.color.rgb = C(ink)
         axis.major_tick_mark = axis.minor_tick_mark = XL_TICK_MARK.NONE
         axis.format.line.fill.background()
@@ -391,11 +391,11 @@ def plot(f, i):
         chart.legend.position = XL_LEGEND_POSITION.TOP
         chart.legend.include_in_layout = False
         chart.legend.font.name = sans
-        chart.legend.font.size = Pt(16)
+        chart.legend.font.size = Pt(18)
         for j, ser in enumerate(chart.series):
-            col = violet if j else indigo
+            col = violet if j else BLUE
             ser.format.line.color.rgb = C(col)
-            ser.format.line.width = Pt(2.3)
+            ser.format.line.width = Pt(2.8)
             ser.smooth = False
             ser.marker.style = XL_MARKER_STYLE.SQUARE if j else XL_MARKER_STYLE.CIRCLE
             ser.marker.size = 8
@@ -407,7 +407,8 @@ def plot(f, i):
             labels = ser.data_labels
             labels.show_value = True
             labels.number_format = '0.00"%"'
-            labels.font.size = Pt(16)
+            labels.font.size = Pt(18)
+            labels.font.bold = True
             labels.font.color.rgb = C(col)
             for k, point in enumerate(ser.points):
                 point.data_label.position = (
@@ -420,7 +421,7 @@ def plot(f, i):
         dl = pl.data_labels
         dl.position = XL_LABEL_POSITION.OUTSIDE_END
         dl.number_format = '0.00"%"' if unit else "0.000"
-        dl.font.size = Pt(17)
+        dl.font.size = Pt(18 if i == 16 else 20)
         dl.font.bold = True
         dl.font.name = sans
         dl.font.color.rgb = C(ink)
@@ -506,52 +507,69 @@ math_boxes = {
 
 def research(f):
     key = commands(f, "Research")[0][0]
-    data = json.loads((root / "series.json").read_text())[key]
-    d = CategoryChartData()
-    d.categories = data["categories"]
-    for label, values in data["series"].items():
-        d.add_series(label + " · loss (pp)", values)
+    table = json.loads((root / "series.json").read_text())[key]
+    costs = list(map(float, table["categories"]))
+    d = XyChartData()
+    for label, values in table["series"].items():
+        series = d.add_series(label + " · loss (pp)")
+        for x, y in zip(costs, values, strict=True):
+            series.add_data_point(x, y)
+    # An XY series locates the crossing between the 1.5 and 2.0 samples.
+    # A category chart would place the marker on the wrong x-coordinate.
+    cov, joint = (table["series"][name] for name in ("Covariance only", "Both"))
+    du = cov[0] - joint[0]
+    do = (joint[-1] - cov[-1] + du) / costs[-1]
+    crossing = du / do
+    loss = cov[0] + crossing * (cov[-1] - cov[0]) / costs[-1]
+    d.add_series(f"Break-even at {crossing:.3f}").add_data_point(crossing, loss)
     shape = s.shapes.add_chart(
-        XL_CHART_TYPE.LINE,
-        Pt(53),
-        Pt(242),
-        Pt(850),
-        Pt(208),
+        XL_CHART_TYPE.XY_SCATTER_LINES,
+        Pt(43),
+        Pt(236),
+        Pt(874),
+        Pt(218),
         d,
     )
     chart = shape.chart
     chart.has_title = False
     chart.has_legend = True
     chart.legend.position = XL_LEGEND_POSITION.TOP
-    chart.legend.font.size = Pt(15)
+    chart.legend.include_in_layout = False
+    chart.legend.font.size = Pt(18)
+    chart.legend.font.bold = True
     ax = chart.value_axis
     chart.category_axis.has_title = True
+    chart.category_axis.minimum_scale = costs[0]
+    chart.category_axis.maximum_scale = costs[-1]
+    chart.category_axis.major_unit = 0.5
+    chart.category_axis.tick_labels.number_format = "0.0"
     title = chart.category_axis.axis_title.text_frame
     title.text = "Relative cost of excess risk (λ)"
-    title.paragraphs[0].font.size = Pt(14)
-    ax.minimum_scale = 1.4
-    ax.maximum_scale = 3.4
+    title.paragraphs[0].font.size = Pt(16)
+    ax.minimum_scale = 1.5
+    ax.maximum_scale = 3.5
     ax.major_unit = 0.5
     ax.tick_labels.number_format = "0.0"
     ax.has_major_gridlines = True
     ax.major_gridlines.format.line.color.rgb = C(lt)
     for axis in (ax, chart.category_axis):
-        axis.tick_labels.font.size = Pt(14)
+        axis.tick_labels.font.size = Pt(16)
         axis.tick_labels.font.color.rgb = C(ink)
         axis.major_tick_mark = axis.minor_tick_mark = XL_TICK_MARK.NONE
         axis.format.line.fill.background()
     for j, ser in enumerate(chart.series):
-        color = [indigo, violet][j]
+        color = [BLUE, violet, ink][j]
         ser.format.line.color.rgb = C(color)
-        ser.format.line.width = Pt(2.3)
+        ser.format.line.width = Pt(3)
         ser.smooth = False
         if j == 1:
             ser.format.line.dash_style = MSO_LINE_DASH_STYLE.DASH
-        ser.marker.style = [
-            XL_MARKER_STYLE.CIRCLE,
-            XL_MARKER_STYLE.SQUARE,
-        ][j]
-        ser.marker.size = 6
+        if j < 2:
+            ser.marker.style = XL_MARKER_STYLE.NONE
+            continue
+        ser.format.line.fill.background()
+        ser.marker.style = XL_MARKER_STYLE.CIRCLE
+        ser.marker.size = 10
         fill(ser.marker.format.fill, color)
         ser.marker.format.line.color.rgb = C(color)
     shape._element.find(".//" + qn("p:cNvPr")).set("descr", commands(f, "Head")[0][1])
@@ -638,7 +656,7 @@ def drawdown_chart(y):
         values = [float(r[field]) for r in rows]
         peak = max(values)
         chart_data.add_series(
-            f"{name}    {peak:.2f}%  ({rows[values.index(peak)]['month']})",
+            f"{name}   {peak:.2f}% ({rows[values.index(peak)]['month']})",
             [-v for v in values],
         )
     shape = s.shapes.add_chart(
@@ -653,7 +671,7 @@ def drawdown_chart(y):
     chart.has_legend = True
     chart.legend.position = XL_LEGEND_POSITION.TOP
     chart.legend.include_in_layout = False
-    chart.legend.font.size = Pt(16)
+    chart.legend.font.size = Pt(19)
     chart.legend.font.bold = True
     axis = chart.value_axis
     axis.minimum_scale = -50
@@ -663,25 +681,27 @@ def drawdown_chart(y):
     axis.has_major_gridlines = True
     axis.major_gridlines.format.line.color.rgb = C(lt)
     cat = chart.category_axis
-    # Keep every observation in the embedded workbook and label every third year.
+    # All 205 observations stay in the workbook. Include both boundary months.
     cat.tick_label_position = XL_TICK_LABEL_POSITION.NONE
-    for idx in range(0, len(rows), 36):
-        x = 92 + 801 * idx / (len(rows) - 1)
-        box(x - 34, y + 172, 68, 22, rows[idx]["month"][:4], 16, gray, align=center)
+    for fraction, date in month_ticks(rows):
+        x = 103 + 790 * fraction
+        box(x - 45, y + 172, 90, 22, date, 17, ink, align=center)
     for ax in (cat, axis):
-        ax.tick_labels.font.size = Pt(14)
+        ax.tick_labels.font.size = Pt(17)
         ax.tick_labels.font.color.rgb = C(ink)
         ax.major_tick_mark = ax.minor_tick_mark = XL_TICK_MARK.NONE
         ax.format.line.fill.background()
-    for ser, col in zip(chart.series, [violet, indigo], strict=True):
+    for ser, col in zip(chart.series, [violet, BLUE], strict=True):
         ser.format.line.color.rgb = C(col)
-        ser.format.line.width = Pt(2.3)
+        ser.format.line.width = Pt(3.1)
+        if col == BLUE:
+            ser.format.line.dash_style = MSO_LINE_DASH_STYLE.DASH
         ser.smooth = False
         ser.marker.style = XL_MARKER_STYLE.NONE
         values = list(ser.values)
         point = ser.points[values.index(min(values))]
         point.marker.style = XL_MARKER_STYLE.CIRCLE
-        point.marker.size = 6
+        point.marker.size = 10
         fill(point.marker.format.fill, col)
         point.marker.format.line.color.rgb = C(col)
 
@@ -727,7 +747,16 @@ def lecture(f, i):
     if commands(f, "Research"):
         research(f)
     if commands(f, "Caption"):
-        box(28, 94, 904, 48, commands(f, "Caption")[0][0], 25, indigo, align=center)
+        box(
+            28,
+            94,
+            904,
+            48,
+            commands(f, "Caption")[0][0],
+            24 if i == 12 else 25,
+            indigo,
+            align=center,
+        )
     if r"\Data{" in f:
         table(f, i)
     if r"\Bars{" in f or r"\Crossings{" in f or r"\Interaction{" in f:

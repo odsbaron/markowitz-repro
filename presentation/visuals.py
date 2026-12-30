@@ -154,25 +154,25 @@ def replication(c):
         (r["strategy"], r["metric"]): r["display_match"] == "True" for r in table
     }
     for col, metric in enumerate(columns):
-        c.label(260 + col * 115, 18, metric, 17, GRAY, True)
+        c.label(260 + col * 115, 18, metric, 18, INK, True)
     for i, (key, title) in enumerate(rows.items()):
         y = 52 + i * 32
-        c.label(5, y, title, 19, INK, False, "left")
+        c.label(5, y, title, 20, INK, False, "left")
         for col, metric in enumerate(columns):
             x = 260 + col * 115
             ok = matches[key, metric]
             c.rect(x - 55, y - 14, 110, 28, PALE if ok else VIOLET)
             if ok:
-                c.line([(x - 7, y), (x - 2, y + 5), (x + 7, y - 5)], BLUE, 2.5)
+                c.line([(x - 8, y), (x - 2, y + 6), (x + 8, y - 6)], BLUE, 3.4)
             else:
-                c.line([(x - 5, y - 5), (x + 5, y + 5)], WHITE, 2.5)
-                c.line([(x - 5, y + 5), (x + 5, y - 5)], WHITE, 2.5)
-    c.label(245, 315, f"{sum(matches.values())} match after rounding", 19, INDIGO, True)
+                c.line([(x - 6, y - 6), (x + 6, y + 6)], WHITE, 3.5)
+                c.line([(x - 6, y + 6), (x + 6, y - 6)], WHITE, 3.5)
+    c.label(245, 315, f"{sum(matches.values())} match after rounding", 20, INDIGO, True)
     c.label(
         665,
         315,
         f"{len(matches) - sum(matches.values())} differ at printed precision",
-        19,
+        20,
         VIOLET,
         True,
     )
@@ -194,8 +194,8 @@ def design(c):
         c.label(6, y + 16, amount, 18, GRAY, False, "left")
     for x, y, key, title, col in [
         (365, 126, "none", "Neither", GRAY),
-        (726, 126, "cov", "Covariance only", INDIGO),
-        (365, 249, "mean", "Mean only", BLUE),
+        (726, 126, "cov", "Covariance only", BLUE),
+        (365, 249, "mean", "Mean only", INDIGO),
         (726, 249, "both", "Both", VIOLET),
     ]:
         c.rect(x - 170, y - 54, 340, 108, LILAC if key == "both" else PALE)
@@ -204,39 +204,43 @@ def design(c):
         c.label(x, y + 16, f"{float(rows[key]['vol_pct']):.2f}%", 34, INK, True)
 
 
+def month_ticks(rows):
+    """Date anchors for both formats, including the end of the sample."""
+    for idx in [*range(0, len(rows) - 1, 36), len(rows) - 1]:
+        yield idx / (len(rows) - 1), rows[idx]["month"]
+
+
 def drawdown(c):
     rows = data("drawdown")
-    x0, x1 = 67, 874
+    x0, x1 = 66, 854
     for loss in (0, 25, 50):
-        y = 42 + loss * 2.28
+        y = 45 + loss * 2.16
         c.line([(x0, y), (x1, y)], LIGHT, 1.6)
-        c.label(x0 - 10, y, f"{loss}%", 16, GRAY, False, "right")
-    for idx in range(0, len(rows), 36):
-        c.label(
-            x0 + (x1 - x0) * idx / (len(rows) - 1),
-            178,
-            rows[idx]["month"][:4],
-            16,
-            GRAY,
-        )
+        c.label(x0 - 10, y, f"{loss}%", 18, INK, False, "right")
+    for fraction, date in month_ticks(rows):
+        x = x0 + (x1 - x0) * fraction
+        c.line([(x, 153), (x, 160)], GRAY, 1.5)
+        c.label(x, 178, date, 18, INK)
     for key, label, col, x in (
-        ("scaled_none", "Scaled basic", VIOLET, 58),
-        ("cov", "Covariance only", INDIGO, 466),
+        ("scaled_none", "Scaled basic", VIOLET, 45),
+        ("cov", "Covariance only", BLUE, 450),
     ):
         values = [float(r[key]) for r in rows]
         j = values.index(max(values))
         pts = [
-            (x0 + (x1 - x0) * k / (len(rows) - 1), 42 + v * 2.28)
+            (x0 + (x1 - x0) * k / (len(rows) - 1), 45 + v * 2.16)
             for k, v in enumerate(values)
         ]
-        c.line(pts, col, 2.5)
-        c.dot(*pts[j], 5, col)
-        c.rect(x, 14, 31, 4, col)
+        dashed = key == "cov"
+        c.line(pts, col, 3.1, dashed=dashed)
+        c.dot(*pts[j], 7, WHITE)
+        c.dot(*pts[j], 5.6, col)
+        c.line([(x, 16), (x + 36, 16)], col, 4, dashed=dashed)
         c.label(
-            x + 42,
+            x + 46,
             16,
-            f"{label}    {values[j]:.2f}%  ({rows[j]['month']})",
-            18,
+            f"{label}   {values[j]:.2f}% ({rows[j]['month']})",
+            19,
             col,
             True,
             "left",
@@ -251,7 +255,7 @@ def split_bars(c, *, budget):
         if budget
         else ("Below target (U)", "Above target (O)")
     )
-    for x, label, col in [(189, name1, INDIGO), (480, name2, VIOLET)]:
+    for x, label, col in [(189, name1, BLUE), (480, name2, VIOLET)]:
         c.rect(x, 9, 19, 16, col)
         c.label(x + 28, 17, label, 18, col, True, "left")
     c.label(813, 17, "Nominal risk" if budget else "Total gap", 18, GRAY, True)
@@ -267,7 +271,7 @@ def split_bars(c, *, budget):
             else ["under_pp", "over_pp"]
         )
         x = start
-        for field, color in zip(values, [INDIGO, VIOLET], strict=True):
+        for field, color in zip(values, [BLUE, VIOLET], strict=True):
             v = float(r[field])
             width = span * v / (100 if budget else 2.1)
             c.rect(x, y - 21, width, 42, color)
@@ -320,16 +324,20 @@ def choice(c):
         c.label(x, 197, detail, 19, GRAY)
     c.line([(15, 227), (885, 227)], LIGHT, 2)
     c.label(15, 255, "Joint protection vs. covariance only", 21, INK, True, "left")
-    c.dot(512, 255, 7, VIOLET)
-    c.label(529, 255, "Joint wins", 18, VIOLET, True, "left")
-    c.dot(671, 255, 7, INDIGO)
-    c.label(688, 255, "Covariance wins", 18, INDIGO, True, "left")
+    c.dot(512, 255, 9, VIOLET)
+    c.label(529, 255, "Joint wins", 19, VIOLET, True, "left")
+    c.dot(671, 255, 9, BLUE)
+    c.dot(671, 255, 5.5, WHITE)
+    c.label(688, 255, "Covariance wins", 19, BLUE, True, "left")
     for y, weight, label in [(300, 1, "Equal cost"), (349, 2, "Double excess cost")]:
         c.label(15, y, label, 21, INK, False, "left")
         wins = [float(row[f"net_saving_lambda{weight}_pp"]) > 0 for row in seeds]
         for j, winner in enumerate(wins):
-            c.dot(287 + j * 41, y, 14, VIOLET if winner else INDIGO)
-            c.label(287 + j * 41, y, str(j + 1), 14, WHITE, True)
+            x = 287 + j * 41
+            c.dot(x, y, 17, VIOLET if winner else BLUE)
+            if not winner:
+                c.dot(x, y, 13.5, WHITE)
+            c.label(x, y, str(j + 1), 17, WHITE if winner else BLUE, True)
         c.label(891, y, f"Joint wins {sum(wins)}/10", 19, VIOLET, True, "right")
 
 
@@ -368,10 +376,16 @@ class PdfCanvas:
             zorder=4,
         )
 
-    def line(self, points, color, width):
+    def line(self, points, color, width, *, dashed=False):
         x, y = zip(*points, strict=True)
         self.ax.plot(
-            x, y, color="#" + color, lw=width, solid_capstyle="round", zorder=2
+            x,
+            y,
+            color="#" + color,
+            lw=width,
+            solid_capstyle="round",
+            zorder=2,
+            linestyle=(0, (3, 1.1)) if dashed else "-",
         )
 
     def dot(self, x, y, r, color):

@@ -55,7 +55,7 @@ Professor Xianhua Peng\par
 \ifx\duedate\empty\else\duedate\par\fi}
 \clearpage
 \levelone{Abstract}{abs}
-\noindent Can a proportional cut in every stock position substitute for reoptimization under the same 10\% annualized risk limit? We replicated eight portfolio rules and matched 39 of 48 published estimates at their reported precision. We then varied protection against mean and covariance errors separately, holding synthetic forecasts fixed for 74 stocks on 4,436 dates. Scaling the basic portfolio yielded 5.95\% realized volatility and a 49.70\% maximum drawdown. Reoptimization under covariance uncertainty raised volatility to 8.77\% and reduced drawdown to 26.68\%. The mean absolute deviation of trailing volatility from the target fell from 4.205 to 2.041 percentage points. The share of windows above target rose from 0\% to 20.75\%. Reoptimization reduced both drawdown and mean absolute deviation in all ten paired noise draws. Adding mean protection lowered gross exposure on every date and raised nominal risk in 44,359 of 44,360 paired observations. The choice between covariance protection alone and joint protection depended on the cost of excess risk. All simulations use future returns to construct forecasts and share one market history. These results describe how allocation rules respond to controlled inputs.
+\noindent Can a proportional cut in every stock position substitute for reoptimization under the same 10\% annualized risk limit? We replicated eight portfolio rules and matched 39 of 48 published estimates at their reported precision. We then varied protection against mean and covariance errors separately, holding synthetic forecasts fixed for 74 stocks on 4,436 dates. At seed 1, scaling the basic portfolio yielded 5.95\% realized volatility and a 49.70\% maximum drawdown. Reoptimization under covariance uncertainty raised volatility to 8.77\% and reduced drawdown to 26.68\%. The mean absolute deviation of trailing volatility from the target fell from 4.205 to 2.041 percentage points. The share of windows above target rose from 0\% to 20.75\%. Reoptimization reduced both drawdown and mean absolute deviation in all ten paired noise draws. Relative to covariance protection alone, joint protection lowered gross exposure in all 44,360 pairs and raised nominal risk in 44,359. The choice between covariance protection alone and joint protection depended on the cost of excess risk. The forecasts use future returns. All simulations share one market history. These results describe how allocation rules respond to controlled inputs.
 
 \textit{Keywords:} portfolio selection, robust optimization, covariance estimation, volatility targeting, replication
 
@@ -96,7 +96,7 @@ Following Boyd et al. (2024, Equation 16), suppose the error in the expected ret
 =\mu^\top w-\sum_i\rho_i|w_i| .
 \label{eq:mean}
 \end{equation}
-When all assets have the same radius, the adjustment is proportional to gross exposure, \(\|w\|_1\). In a fully invested portfolio with no short positions or cash, this exposure equals one, so the adjustment cannot change the optimum. In the present experiment, the availability of cash and short positions allows gross exposure to vary.
+When all assets have the same radius, the adjustment is proportional to gross exposure, \(\|w\|_1\). In a fully invested portfolio with no short positions or cash, this exposure equals one, so the penalty leaves optimal weights unchanged. In the present experiment, the availability of cash and short positions allows gross exposure to vary.
 
 \leveltwo{Uncertainty in the Covariance Matrix}
 Let \(s_i=\sqrt{\Sigma_{ii}}\) denote the forecast volatility of asset \(i\). Consider symmetric perturbations \(\Delta\) satisfying \(|\Delta_{ij}|\leq\eta s_i s_j\) and \(\Sigma+\Delta\succeq0\), where \(\eta\geq0\). For any fixed portfolio, the increase in variance satisfies
@@ -147,12 +147,12 @@ The manuscript specifies uncentered second moments. We followed the public code,
  \operatorname{Var}(\varepsilon_{it})=\operatorname{Var}(\bar r_i)(1-a)/a .
 \label{eq:forecast}
 \end{equation}
-The code estimates each stock's variance from all observations after the first 1,250. We shared zero-mean Gaussian draws across conditions (baseline seed 1). Both the variance estimate and the signal use future data.
+The code estimates \(\operatorname{Var}(\bar r_i)\) from all five-return averages after the first 1,250 dates. Both the noise scale and the signal use future data. All four conditions share zero-mean Gaussian draws (baseline seed 1).
 
 \leveltwo{Experimental Design}
-We ran the authors' eight rules with Clarabel, replaying the saved annual parameters and evaluating independent tuning separately. We compared estimates at the printed precision of Boyd et al. (2024, Table 1), two decimals for Sharpe ratios and one for all other measures.
+Equal weighting assigns \(1/75\) to each stock and to cash. We used Clarabel for the other seven rules. The annual replay used the authors' saved parameters. We assessed independent tuning separately. We compared estimates at the precision of Boyd et al. (2024, Table 1), two decimals for Sharpe ratios and one for all other measures.
 
-The baseline extension used a \(2\times2\) design. We independently varied the mean uncertainty radius and the covariance uncertainty coefficient in Equation~\ref{eq:joint}. Table~\ref{tab:design} identifies the four conditions. We used the same optimization routine for all four, including the two conditions already present in the original comparison. We retained the reference routine's loose bounds of 1,000 on position and trade magnitudes, leverage, and turnover.
+In the \(2\times2\) extension, we varied the mean radius and covariance coefficient independently in Equation~\ref{eq:joint} (Table~\ref{tab:design}). We used one optimization routine for all four conditions, including the two in the original comparison. We retained the reference routine's loose bounds of 1,000 on position and trade magnitudes, leverage, and turnover.
 \begin{table}[!htbp]\begin{apafloat}
 \tbl{tab:design}{Uncertainty Parameters in the Four Portfolio Conditions}
 \begin{values}{lccc}
@@ -179,9 +179,10 @@ Hence \(L(w_J)\leq L(w_C)\). This comparison requires mutual feasibility, which 
 For \(\eta>0\), a fall in volatility-weighted exposure \(H_s\) raises nominal variance. Stocks have different volatilities, so a reduction in \(L\) alone leaves the sign of this change undetermined.
 
 \leveltwo{Trading Costs and Outcome Measures}
-Each account began with 1 million currency units. Cash accrued interest at the reference rate. Short positions incurred that rate plus 5 percentage points per year over the actual calendar interval. Each trade incurred half the quoted spread on its absolute value. The simulator omitted market impact. Realized returns include these charges even though the four objectives omit explicit costs.
+Each account began with 1 million currency units. Over each calendar interval, cash earned the prior observation's rate and short positions cost that rate plus 5 percentage points per year. Each trade cost half the quoted spread times its absolute value. We applied these charges to all four accounts. The objectives omitted costs and the simulator omitted market impact.
 
-The 4,436 posttrade portfolio values yielded 4,435 returns. The annualization factor \(A=4{,}436\times365.25/D\), with \(D\) elapsed calendar days, was about 260.95. The hard risk limit was \(0.10/\sqrt{A}\) per observation. We multiplied mean return by \(A\) and the sample standard deviation by \(\sqrt{A}\). For the Sharpe ratio, we subtracted each observation's reference rate, then scaled the ratio of the excess mean to its standard deviation by \(\sqrt{A}\).
+\clearpage
+The 4,436 posttrade values yielded 4,435 returns. The first value already reflects the opening spread, so the return series excludes this initial charge. The annualization factor \(A=4{,}436\times365.25/D\), with \(D\) elapsed calendar days, was about 260.95. The hard risk limit was \(0.10/\sqrt{A}\) per observation. We multiplied mean return by \(A\) and the sample standard deviation by \(\sqrt{A}\). For the Sharpe ratio, we subtracted each observation's reference rate, then scaled the ratio of the excess mean to its standard deviation by \(\sqrt{A}\).
 
 We defined gross leverage as the sum of absolute stock weights. Turnover averaged half the absolute traded value divided by posttrade net asset value (NAV) across all 4,436 dates, with zero recorded on the first date, then scaled by \(A\). Maximum drawdown measured the largest proportional decline in NAV from its previous peak. We report drawdown magnitudes as positive losses in tables.
 
@@ -198,12 +199,13 @@ In Markowitz++ (Boyd et al., 2024), let \(z=w-w_{\mathrm{pre}}\), \(L=\|w\|_1\),
 \end{equation}
 The nonnegative penalty coefficients preserve concavity. Hard bounds on stocks, trades, and cash remain in force. The soft risk target is \(0.10/\sqrt{252}\) per day. To examine the sensitivity of realized trading to the turnover penalty, we held the remaining parameters fixed and compared the coefficient in the manuscript with the coefficient in the public implementation.
 
+\clearpage
 \leveltwo{Paired Simulations and Alternative Risk Criteria}
 We repeated the four hard-budget rules with seeds 1 through 10, sharing forecasts within each seed. At seed 1 we also crossed the 10th, 20th, and 30th percentiles of absolute forecasts with \(\eta\in\{0.01,0.02,0.04\}\). Reusing common controls required 12 additional optimized paths, for 52 in all. We evaluated 126-, 252-, and 504-return windows.
 
 For each seed we applied Equation~\ref{eq:scale} daily to the basic and mean-only weights using \(\eta=0.02\). We compared the first control with covariance protection alone and the second with joint protection. Each pair uses the same mean penalty and stressed limit. We reconstructed the target weights before spread costs and traded each scaled account from its own previous holdings. We recomputed cash interest, short charges and spreads on each path. These 20 extra paths bring the total to 72. We use 252 returns for the scaling comparison. All paths share one market history.
 
-Let \(x_t=\hat\sigma_t-10\%\) be the annualized volatility gap in percentage points for window \(t\). For \(N\) windows, let \(U\) and \(O\) denote average undershooting and overshooting. Both averages include zeros. We evaluate the fixed portfolios using
+For annualized volatility \(\hat\sigma_t\) in decimal form, the gap in percentage points is \(x_t=100(\hat\sigma_t-0.10)\). Mean undershooting \(U\) and overshooting \(O\) include zeros across all \(N\) windows. We evaluate the fixed portfolios using
 \begin{equation}
  U=\frac{1}{N}\sum_t[-x_t]_+,\quad O=\frac{1}{N}\sum_t[x_t]_+,\quad \mathcal L_\lambda=U+\lambda O,\quad \lambda\geq0 .
 \label{eq:loss}
@@ -222,6 +224,7 @@ Let \(\sigma_{ij}\) denote realized volatility with indicators \(i\) for mean pr
 \end{equation}
 A positive interaction means that adding mean protection raises volatility more, or reduces it less, when covariance protection is active.
 
+\clearpage
 \levelone{Results}{results}
 \leveltwo{Replication of the Published Portfolios}
 Table~\ref{tab:bench} reports the local estimates. Of the 48 entries, 39 matched the printed values in Boyd et al. (2024, Table 1) after rounding. All six matched for both the basic and equal-weighted portfolios. For the jointly protected portfolio, the only discrepancy concerned annual turnover, which was 458.7 locally and 458.8 in the manuscript. Appendix C lists the nine differences.
@@ -356,14 +359,14 @@ Coefficient & Turnover & Volatility & Peak leverage & Sharpe ratio\\\midrule
 \tnote{Turnover and volatility are annualized. Both simulations use half the sum of absolute trade weights to define turnover. All other coefficients are fixed.}
 \end{apafloat}\end{table}
 
-Independent parameter selection also produced a different search path. At the third trial in the example underlying Figure 2 of Boyd et al. (2024), lowering the holding-cost multiplier from 1 to 0.8 raised the saved training score from 4.895 to 4.907. In the CVXPY run, the candidate scored 4.852 against 4.921. The local algorithm consequently rejected that candidate. Replaying the saved selection gave a test score of 5.985, close to the plotted value of 5.986. The local search selected trial 26 (test Sharpe ratio 4.516) and stopped at trial 34.
+The tuning code scores training and test windows using the annualized ratio of mean portfolio return to its standard deviation, without deducting the risk-free rate. In trial 3 of Boyd et al. (2024, Figure 2), cutting the holding-cost multiplier from 1 to 0.8 raised the saved training score from 4.895 to 4.907. Our CVXPY run rejected the change (4.852 vs. 4.921). Replaying the saved choice yielded a test score of 5.985, close to the plotted 5.986. Our search selected trial 26 (test score 4.516) and stopped at trial 34.
 
-Annual calibration involved 667 trials across 21 windows. Independent annual selection produced a full-period Sharpe ratio of 4.826, compared with 4.646 for the replay. These full-period estimates cover a different evaluation sample from the single-window example.
+Annual calibration involved 667 trials across 21 windows. Over the full evaluation period, Sharpe ratios based on excess returns were 4.826 for independent annual selection and 4.646 for the replay. Both the sample and the return definition differ from the tuning example.
 
 \levelone{Discussion}{discussion}
 Covariance protection changed the feasible set by charging for absolute positions weighted by individual stock volatilities. Mean protection discouraged large positions but still allowed the portfolio to exhaust its nominal risk budget. The first mechanism reduced realized volatility more at the tested parameters.
 
-A proportional cut is a viable alternative for an investor concerned only with exceeding the limit. Scaling and reoptimization match the stressed budget while allowing different gross exposures, nominal risks and trading costs. The comparison measures the overall effect of the two policies. It cannot isolate the contribution of changing direction at fixed leverage.
+Scaling exceeded the target less often in both comparisons. Scaling and reoptimization match the stressed budget while allowing different gross exposures, nominal risks and trading costs. The comparison measures the overall effect of the two policies. It cannot isolate the contribution of changing direction at fixed leverage.
 
 The leverage cap also limited losses. Jagannathan and Ma (2003) restricted short positions in minimum-variance portfolios. Our results show that a gross leverage limit merits consideration even when the investor maximizes expected return.
 
@@ -463,7 +466,7 @@ For the manuscript's second moment (Boyd et al., 2024, pp. 31--32), let \(r_t\) 
 \[
 Q_t=\beta Q_{t-1}+r_t r_t^\top,\qquad m_t=\beta m_{t-1}+1,\qquad M_t=Q_t/m_t .
 \]
-We obtained stock volatilities from the diagonal of \(M_t\) and verified the matrix by adding the weighted mean's outer product to the uncorrected weighted covariance. The substitution removes both centering and the finite-sample correction in the public code.
+Stock volatilities are the square roots of the diagonal entries of \(M_t\). We verified the matrix by adding the weighted mean's outer product to the uncorrected weighted covariance. The substitution removes both centering and the finite-sample correction in the public code.
 
 \begin{apafloat}
 \tbl{tab:estimators}{Realized Outcomes After Reoptimization With Each Risk Estimate}
@@ -536,7 +539,7 @@ After spreads & \(\|V_1 w_t-x_t\|_1/(2V_2)\) & 26.149787 & 26.149239\\
 \tnote{The annualization factor is 260.95168 for all 4,436 observations. The initial trade incurs spread charges and faces the cap. All three measures record zero turnover on that date.}
 \end{apafloat}
 
-With the public code's risk estimate, the largest planned ratio was 0.0992063485, just below \(25/252\). Annualizing at the observed frequency instead of 252 put planned turnover 0.882197 above 25. Financing added 0.265890 and the final denominator added 0.001700. On 4,432 of 4,435 subsequent dates, executed turnover before spreads exceeded \(25/252\) by more than \(10^{-6}\). The optimizer met its constraint on planned trades.
+With the public code's risk estimate, the largest planned ratio was 0.0992063485, just below \(25/252\). With the opening trade recorded as zero, the same daily average gives 24.994335 at 252 observations per year and 25.882197 at the observed frequency. The latter exceeds 25 by 0.882197. Financing added 0.265890 and the final denominator added 0.001700. On 4,432 of 4,435 subsequent dates, executed turnover before spreads exceeded \(25/252\) by more than \(10^{-6}\). The optimizer met its constraint on planned trades.
 
 \leveltwo{Forecast Disagreement at Fixed Weights}
 We also kept the joint weights from the public code and evaluated Equation~\ref{eq:risk} with \(M_t\). Stressed risk exceeded 10.0001\% on 1,638 dates and peaked at 10.1223\%. This compares two forecasts of the same positions. Each optimizer met its own risk limit within 0.0001 percentage points. The rolling exceedances in Table~\ref{tab:execution} measure realized volatility.

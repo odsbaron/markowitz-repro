@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>论文逐项对照 · 2026.12.23</title><style>body{max-width:1040px;margin:0 auto;padding:30px clamp(14px,4vw,52px);font:19px/1.75 Arial,"Kaiti SC","STKaiti",KaiTi,serif;color:#182340;background:#fff}a{color:#353589;text-underline-offset:4px}h1,h2,h3{color:#303479;line-height:1.35}h1{font-size:1.68em;margin:1em 0 .6em}h2{margin-top:2em;font-size:1.32em}nav{font-size:16px;border-bottom:1px solid #d3d8e9;padding:12px 0}table{border-collapse:collapse;font-size:.91em;width:100%;line-height:1.5}td,th{padding:.45em .72em;min-width:6em;border-bottom:1px solid #d7dcec}th{background:#eff1fa;color:#323979}img{width:100%;height:auto}figure{margin:20px 0}figcaption{font-size:.88em;color:#545d72}section{overflow-x:auto}code{font-size:.8em;overflow-wrap:anywhere}math[display=block]{font-size:.98em;overflow:auto}a:focus{outline:2px solid #91428e}@media print{body{font-size:11pt}nav{display:none}h2,h3{break-after:avoid}table,figure{break-inside:avoid}}</style><body><nav><a href="../index.html">返回报告目录</a>　 /　论文逐项对照 · 2026.12.23</nav><h1 id="markowitz-portfolio-construction-at-seventy逐格核对">Markowitz Portfolio Construction at Seventy｜逐格核对</h1>
 <p><a href="reading.html">精读与四幅交互图</a> · <a href="../index.html#evidence">复跑说明</a> · <a href="https://web.stanford.edu/~boyd/papers/pdf/markowitz.pdf">论文</a> · <a href="https://github.com/cvxgrp/markowitz-reference/tree/db09a5c9e36c5002e616517f1884a22756c2db20">作者代码</a></p>
 <h2 id="表-1-论文--本地-clarabel">表 1　论文 → 本地 Clarabel</h2>
-<p>按论文精度有 39/48 格相同。粗体表示舍入后有差异。本地显示四位小数，实际比较用未截断值。回撤为损失幅度，换手和杠杆为倍数。最后一行采用作者保存的年度参数。</p>
+<p>按论文精度有 39/48 格相同。粗体表示舍入后有差异。本地显示四位小数，实际比较用未截断值。回撤为损失幅度。年化换手以净值倍数计，首行记零后按全部 4,436 行取均值再年化。杠杆为成交后的最大股票总杠杆。最后一行采用作者保存的年度参数。</p>
 <section><table>
 <thead>
 <tr>
@@ -89,12 +89,12 @@
 </tr>
 </tbody>
 </table></section>
-<p>独立重调使用等价锥搜索 21 个窗口，再以作者 CVXPY 模型回测。六项依次为 43.320、8.799、4.826、41.826、1.870、6.468。预测信号使用未来收益加噪，股票池存在幸存者偏差。这些指标仅用于比较模型。</p>
+<p>独立重调使用等价锥搜索 21 个窗口，再以作者 CVXPY 模型回测。六项依次为 43.320、8.799、4.826、41.826、1.870、6.468。预测信号使用未来五期收益和全样本方差，股票池存在幸存者偏差，模拟未计市场冲击。这些指标仅用于比较模型。</p>
 <h2 id="图-1-至图-4">图 1 至图 4</h2>
 <ul>
-<li><a href="tables/F1.csv">图 1</a> 中 100 个可比系数有 79 个与参数文件一致。独立搜索与文件之间有 80/105 个相同。</li>
-<li><a href="tables/F2.csv">图 2</a> 全部 360 点均可按参数重算。原图、CVXPY 回放和 CVXPY 重调的最终测试值为 5.986、5.985 和 4.516。后者第 34 步停止。</li>
-<li><a href="tables/F3.csv">图 3</a> 的 162 点按原作图口径核对。调参版年度收益最大偏差约 0.2924 个百分点，独立重调最大偏差约 11.85 个百分点。</li>
+<li><a href="tables/F1.csv">图 1</a> 中 100 个可比系数有 79 个在读图容差内与参数文件一致。独立搜索与参数文件的 105 个系数中有 80 个通过数值容差检查。</li>
+<li><a href="tables/F2.csv">图 2</a> 按已存参数回放 45 步，每步核对 8 项指标，共 360 点。训练和测试均用未扣无风险利率的收益波动比，表 1 的夏普比率则用超额收益。原图、CVXPY 回放和 CVXPY 独立重调的最终测试值分别为 5.986、5.985 和 4.516。独立重调选中第 26 步，在第 34 步停止。两种回放模型的逐步误差见<a href="reading.html#f2">图 2 精读</a>。</li>
+<li><a href="tables/F3.csv">图 3</a> 的 162 点按原作图口径核对。两条基准在年内计算收益，调参版将全期收益按年分组，保留跨年收益。调参版年度收益最大偏差约 0.2924 个百分点，独立重调最大偏差约 11.85 个百分点。</li>
 <li><a href="tables/F4_summary.csv">图 4</a> 原图约 104.236 秒，本机统一计时 115.427 秒，分别有 62.52% 和 83.51% 用于求解。计时接口与负载不同。</li>
 </ul>
 <h2 id="表-2-跨求解器计时">表 2　跨求解器计时</h2>

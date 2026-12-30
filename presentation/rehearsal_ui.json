@@ -1,0 +1,106 @@
+{
+  "LANG": {
+    "zh": "zh-CN",
+    "en": "en"
+  },
+  "TITLE": {
+    "zh": "鲁棒投资组合优化",
+    "en": "Robust Portfolio Optimization"
+  },
+  "PAGE": {
+    "zh": "排练与答辩",
+    "en": "Rehearsal and Q&A"
+  },
+  "TALK": {
+    "zh": "逐页排练",
+    "en": "Rehearse"
+  },
+  "QA_TAB": {
+    "zh": "答辩准备",
+    "en": "Q&A"
+  },
+  "SELECT": {
+    "zh": "选择讲者或页码",
+    "en": "Choose a speaker or slide"
+  },
+  "TIME": {
+    "zh": "本页剩余时间",
+    "en": "Time left on this slide"
+  },
+  "START": {
+    "zh": "开始计时",
+    "en": "Start"
+  },
+  "RESET": {
+    "zh": "重置",
+    "en": "Reset"
+  },
+  "HELP": {
+    "zh": "← → 翻页　空格计时　点击投影放大",
+    "en": "← → Change slide · Space Start or pause · Click to zoom"
+  },
+  "PREV": {
+    "zh": "上一页",
+    "en": "Previous"
+  },
+  "NEXT": {
+    "zh": "下一页",
+    "en": "Next"
+  },
+  "SEARCH": {
+    "zh": "搜索题目、答案或数字",
+    "en": "Search questions, answers or numbers"
+  },
+  "SEARCH_QA": {
+    "zh": "搜索答辩内容",
+    "en": "Search the Q&A"
+  },
+  "EXPAND": {
+    "zh": "全部展开",
+    "en": "Expand all"
+  },
+  "EMPTY": {
+    "zh": "未找到匹配的题目",
+    "en": "No matching questions"
+  },
+  "VIEW": {
+    "zh": "查看投影，可按 Esc 关闭",
+    "en": "Slide preview. Press Esc to close."
+  },
+  "ZOOM": {
+    "zh": "放大 2×",
+    "en": "Zoom 2×"
+  },
+  "CLOSE": {
+    "zh": "关闭",
+    "en": "Close"
+  },
+  "PREVIEW": {
+    "zh": "投影预览",
+    "en": "Slide preview"
+  },
+  "PAUSE": {
+    "zh": "暂停",
+    "en": "Pause"
+  },
+  "RESUME": {
+    "zh": "继续",
+    "en": "Resume"
+  },
+  "FIT": {
+    "zh": "适合窗口",
+    "en": "Fit slide"
+  },
+  "COLLAPSE": {
+    "zh": "全部收起",
+    "en": "Collapse all"
+  },
+  "OTHER": {
+    "zh": "English",
+    "en": "Chinese"
+  },
+  "OTHER_PAGE": {
+    "zh": "Rehearsal.html",
+    "en": "Rehearsal-zh.html"
+  }
+}

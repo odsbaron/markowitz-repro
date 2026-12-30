@@ -120,7 +120,7 @@ Is ten percent a ceiling or a target? Scaling the basic portfolio avoided all ro
 
 The constraint acts on the forecast covariance at each decision. Realized returns can depart from that estimate. The basic portfolio reached 9.33 times gross leverage, making those errors costly.
 
-报告式（1）与表 4。区分当日预测与事后收益序列。
+报告式（1）、表 3 与表 4。表 3 给出峰值杠杆与实现波动率，表 4 给出事前风险与滚动超标率。
 
 ## 2　最坏协方差能达到上界吗？
 
@@ -166,9 +166,9 @@ The paper and fixed-parameter script give different coefficients. Keeping the sa
 
 ## 9　为何独立调参和回放不同？
 
-Trial three changes the sign of the training improvement. The CVXPY run selects trial 26 and stops at trial 34. The selected test Sharpe ratio is 4.516, compared with 5.985 for the replay.
+At trial three, the saved training score rose but our candidate scored lower. The CVXPY run selects trial 26 and stops at trial 34. The test score is 4.516, compared with 5.985 for the replay. Tuning uses the annualized ratio of mean portfolio return to its standard deviation. The full-period Sharpe ratio uses excess returns.
 
-报告表 7 后的调参分析。单窗口分数和全期夏普比率分开讲。
+报告表 7 后的调参分析。单窗口调参分数使用组合收益，未扣无风险利率。全期夏普比率使用超额收益，独立年度调参为 4.826，年度参数回放为 4.646。
 
 ## 10　这些收益能用来实盘吗？
 
@@ -178,9 +178,9 @@ No. The signal uses future returns, the stock universe has survivorship bias and
 
 ## 11　为何有 252 和 260.95 两种年化口径？
 
-The four hard-budget runs and the reported performance use observed rows per elapsed year. The soft model sets daily penalties using 252. The rolling diagnostic uses 252 observations for window length and the observed factor for annualization.
+The four hard risk budgets and full-period results use the observed number of rows per year. The soft model converts its risk and turnover targets using 252. The hard turnover cap is also 25 divided by 252 per row. Our rolling comparison uses 252 returns per window and the observed factor for annualization.
 
-报告方法小节。区分窗口长度、目标和绩效折算。若追问硬换手上限为何是 25 倍而报表却是 26.15 倍，先按数据频率年化得到计划值 25.882 倍，计息与融券扣费后成交换手为 26.148 倍，价差后为 26.150 倍。见[换手分解](../evidence/turnover.csv)。
+报告方法小节与附录 D。首日建仓受换手上限约束并支付价差，统计换手时首日记零，分母仍为 4,436。按实际频率年化，计划换手为 25.882 倍，计息与融券扣费后为 26.148 倍，价差后为 26.150 倍。见[换手分解](../evidence/turnover.csv)。
 
 ## 12　滚动窗口这么多，能说差异显著吗？
 
@@ -222,7 +222,7 @@ They resample artificial forecast noise while all policies face the same market 
 
 The first averages daily worst-case risk forecasts for the basic holdings under a specified uncertainty set. The second is the annualized standard deviation of realized daily portfolio returns.
 
-报告表 4。压力情景给出指定扰动集合内的最坏风险。
+报告表 3 与表 4。表 3 中 14.47% 来自实际收益序列，表 4 中 24.13% 是指定扰动集合下逐日最坏风险预测的均值。
 
 ## 19　为什么每天乘一个系数就能满足压力风险约束？
 

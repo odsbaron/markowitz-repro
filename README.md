@@ -1,28 +1,28 @@
-# Markowitz 复现与鲁棒投资组合优化
+# Robust portfolio optimization
 
-[4 页中文导读](report/Guide-zh.pdf) · [26 页报告](report/Report.pdf) · [20 页汇报](presentation/Portfolio_Risk.pdf) · [可编辑 PPTX](presentation/Portfolio_Risk.pptx) · [50 页合订本](report/Markowitz-Collection.pdf)
+[**Interactive study**](https://odsbaron.github.io/markowitz-repro/) · [Full article](https://odsbaron.github.io/markowitz-repro/article.html) · [Report PDF](report/Report.pdf) · [Slides](presentation/Portfolio_Risk.pdf) · [PowerPoint](presentation/Portfolio_Risk.pptx) · [Chinese edition](README.zh-CN.md)
 
-用 CVXPY 和 Clarabel 复现 Boyd 等人的 [Markowitz Portfolio Construction at Seventy](https://web.stanford.edu/~boyd/papers/pdf/markowitz.pdf)。按原文显示精度核对[表 1 的 48 项结果](evidence/replication.csv)，**39 项一致**，[9 项有差异](report/Guide-zh.pdf#page=2)。
+We replicated eight portfolio rules from [Boyd et al. (2024)](https://web.stanford.edu/~boyd/papers/pdf/markowitz.pdf) using CVXPY and Clarabel. **39 of 48** estimates matched Table 1 at the published precision. We report [all nine discrepancies](https://odsbaron.github.io/markowitz-repro/article.html#mismatches).
 
-## 同样的 10% 风险上限，缩仓能替代重新优化吗？
+## Can scaling replace reoptimization?
 
-[基准模拟](evidence/scaling.csv)中，两组的事前年化压力波动率上限均为 10%。与等比例缩仓相比，加入协方差保护后重新优化，最大回撤减少了 **23.02 个百分点**，但实际波动率更常超标。
+Both strategies faced the same 10% annualized stressed volatility limit. In the [baseline simulation](evidence/scaling.csv), reoptimizing under covariance uncertainty reduced maximum drawdown by **23.02 percentage points**, but realized volatility exceeded 10% more often.
 
-![基准模拟中每月最深的日回撤，紫线为等比例缩仓，蓝线为协方差保护](docs/drawdown.svg)
+![Worst daily drawdown each month. The scaled portfolio lost 49.70% from its peak, compared with 26.68% for the reoptimized portfolio.](docs/site/figures/monthly.svg)
 
-| 指标 | 等比例缩仓 | 重新优化 |
+| Seed 1 | Scaled basic | Covariance only |
 | --- | ---: | ---: |
-| 年化波动率 | 5.95% | 8.77% |
-| 最大回撤 | 49.70% | 26.68% |
-| 超标窗口占比 | 0.00% | 20.75% |
+| Annualized volatility | 5.95% | 8.77% |
+| Maximum drawdown | 49.70% | 26.68% |
+| Windows above 10% | 0.00% | 20.75% |
 
-图表均使用种子 1。曲线显示[每月最深的日回撤](evidence/drawdown.csv)。超标率按 4,184 个重叠窗口计算，每个窗口含 252 期收益，年化波动率超过 10% 即为超标。
+The [chart](evidence/drawdown.csv) shows each month’s deepest loss from the running peak. The last row uses 4,184 overlapping windows of 252 returns.
 
-> 人工预测使用未来五期收益和全样本方差，股票池存在幸存者偏差，模拟未计市场冲击。结果仅用于比较配置规则。
+> Synthetic forecasts use future returns and full-sample variance. The stock universe has survivorship bias and the simulation omits market impact. These results compare allocation rules under controlled inputs.
 
-## 快速复现
+## Reproduce the results
 
-在 macOS 或 Linux 上安装 uv 后运行以下命令。项目使用 Python 3.12。
+On macOS or Linux, install uv and run the following commands. The project uses Python 3.12.
 
 ```bash
 git clone https://github.com/odsbaron/markowitz-repro.git
@@ -30,10 +30,8 @@ cd markowitz-repro
 bash run.sh check
 ```
 
-`check` 核对 12 张结果表和 3 组图表数据，无需下载行情。要实际运行优化器，执行 `bash run.sh smoke`，完成四组共 180 次求解。详见[复现指南](docs/reproduction.md)和[差异分析](docs/replication-audit.md)。
+The check verifies 12 published tables and three chart datasets without downloading market data. Run `bash run.sh smoke` for 180 optimization solves. See the [reproduction guide](docs/reproduce.md) for the full experiments and pinned inputs.
 
-## 课堂汇报
+## Present or read offline
 
-[三人讲稿与 26 道答辩题](presentation/Speaker_Notes.md) · [报告与汇报说明](docs/materials.md) · [下载仓库 ZIP](https://github.com/odsbaron/markowitz-repro/archive/refs/heads/main.zip)
-
-解压后用浏览器打开 `docs/index.html` 查阅资料，或打开 `presentation/Rehearsal.html` 计时排练。
+[Download the repository](https://github.com/odsbaron/markowitz-repro/archive/refs/heads/main.zip) and unzip it. Open [index.html](index.html) for the study or [Rehearsal.html](presentation/Rehearsal.html) for the 20 slides, timed speaker notes and 26 questions. The [50-page collection](report/Markowitz-Collection.pdf) includes a four-page Chinese guide, the English report and the slides.

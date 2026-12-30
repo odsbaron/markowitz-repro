@@ -56,17 +56,17 @@
   \pgfmathsetmacro{\yy}{.79+.272*(\v-6)}
   \draw[LightRule,line width=.4pt](1.1,\yy)--(13.9,\yy);
   \node[anchor=east,text=Muted] at (1.05,\yy){\v\%};}
-\draw[Indigo,thick] (3.45,{.79+.272*(#1-6)})--(11.7,{.79+.272*(#2-6)});
-\draw[Violet,thick,dashed] (3.45,{.79+.272*(#3-6)})--(11.7,{.79+.272*(#4-6)});
+\draw[Blue,line width=1.1pt] (3.45,{.79+.272*(#1-6)})--(11.7,{.79+.272*(#2-6)});
+\draw[Violet,line width=1.1pt,dashed] (3.45,{.79+.272*(#3-6)})--(11.7,{.79+.272*(#4-6)});
 \foreach \x/\v/\anchor in {3.45/#1/south,11.7/#2/north}{
-  \fill[Indigo] (\x,{.79+.272*(\v-6)}) circle(2.4pt);
-  \node[anchor=\anchor,text=Indigo,inner sep=3.5pt] at (\x,{.79+.272*(\v-6)}){\v\%};}
+  \fill[Blue] (\x,{.79+.272*(\v-6)}) circle(2.4pt);
+  \node[anchor=\anchor,text=Blue,inner sep=4pt] at (\x,{.79+.272*(\v-6)}){\textbf{\v\%}};}
 \foreach \x/\v/\anchor in {3.45/#3/north,11.7/#4/south}{
   \draw[Violet,fill=white,line width=.9pt](\x-.074,{.79+.272*(\v-6)-.074}) rectangle ++(.148,.148);
-  \node[anchor=\anchor,text=Violet,inner sep=3.5pt] at (\x,{.79+.272*(\v-6)}){\v\%};}
-\draw[Indigo,thick] (2,4.02)--(2.8,4.02);\fill[Indigo](2.4,4.02) circle(2.4pt);
+  \node[anchor=\anchor,text=Violet,inner sep=4pt] at (\x,{.79+.272*(\v-6)}){\textbf{\v\%}};}
+\draw[Blue,line width=1.1pt] (2,4.02)--(2.8,4.02);\fill[Blue](2.4,4.02) circle(2.4pt);
 \node[anchor=west] at (2.85,4.02){No mean protection};
-\draw[Violet,thick,dashed](8.3,4.02)--(9.1,4.02);\draw[Violet,fill=white] (8.63,3.95) rectangle ++(.14,.14);
+\draw[Violet,line width=1.1pt,dashed](8.3,4.02)--(9.1,4.02);\draw[Violet,fill=white] (8.63,3.95) rectangle ++(.14,.14);
 \node[anchor=west] at (9.15,4.02){Mean protection};
 \node at (3.45,.14){No covariance protection};
 \node at (11.7,.14){Covariance protection};
@@ -81,9 +81,9 @@
 \foreach \val [count=\idx] in {#1}{
   \pgfmathsetmacro{\xx}{1.28+1.35*(\idx-1)}
   \pgfmathsetmacro{\yy}{.52+.73*\val}
-  \ifdim\val pt>2pt\def\barcol{Violet}\else\def\barcol{Indigo}\fi
+  \ifdim\val pt>2pt\def\barcol{Violet}\else\def\barcol{Blue}\fi
   \fill[\barcol] (\xx-.39,.52) rectangle (\xx+.39,\yy);
   \node[anchor=south,fill=white,inner sep=1.3pt,text=Ink,font=\bfseries\fs{9.4}{11}] at (\xx,\yy+.02){\val};
   \node[text=Ink] at (\xx,.20){\idx};}
 \end{tikzpicture}}\par}
-\newcommand{\Research}[1]{\par\smallskip{\centering\includegraphics[width=.94\linewidth,height=3.38cm,keepaspectratio]{#1.pdf}\par}\smallskip}
+\newcommand{\Research}[1]{\par\vspace{-2pt}{\centering\includegraphics[width=\linewidth,height=3.74cm,keepaspectratio]{#1.pdf}\par}\vspace{-3pt}}
