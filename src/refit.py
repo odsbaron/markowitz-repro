@@ -1,7 +1,15 @@
 """Independent annual calibration. No author fit parameters are loaded."""
 
-from common import *
-import clarabel as cl, scipy.sparse as sp
+import collections
+import sys
+import time
+
+from common import R, b, np, pd, target, tu, utils
+
+# Initialize paths and thread limits before loading the numerical backend.
+# isort: split
+import clarabel as cl
+import scipy.sparse as sp
 
 
 class Cone:

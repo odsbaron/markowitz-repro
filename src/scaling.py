@@ -11,6 +11,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from weight_replay import replay
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument(
     "paths", type=Path, help="study paths with daily accounts and positions"
@@ -77,32 +79,14 @@ def load(seed, arm, pct, eta):
     return w, d.nav.to_numpy(), (path / "signal.sha256").read_text().strip()
 
 
-def replay(w):
-    # Rebuild each account from scratch including the new path's financing and trades.
-    cash, q = 1e6, np.zeros(w.shape[1])
-    nav, turnover = np.empty(n), np.empty(n)
-    for i in range(n):
-        cash = cash * cash_gross[i] + (np.minimum(q, 0) @ prev[i]) * short_rate[i]
-        current = q * p[i]
-        pre = cash + current.sum()
-        target = pre * w[i]
-        tr = target - current
-        fee = abs(tr) @ halfspread[i]
-        cash -= tr.sum() + fee
-        q = target / p[i]
-        nav[i] = pre - fee
-        turnover[i] = abs(tr).sum() / 2 / nav[i]
-    assert np.all(nav > 0)
-    return nav, turnover[1:].sum() * A / n
-
-
 def evaluate(seed, arm, w, old_nav=None, key=None, scale=None):
     nom, extra, stress = risks(w)
     if arm in ("scaled_none", "scaled_mean", "cov", "both"):
         np.testing.assert_allclose(stress, TARGET, rtol=0, atol=1e-4)
     else:
         np.testing.assert_allclose(nom, TARGET, rtol=0, atol=1e-4)
-    nav, turnover = replay(w)
+    nav, traded, _ = replay(w, p, prev, halfspread, cash_gross, short_rate)
+    turnover = traded[1:].sum() * A / n
     ret = pd.Series(nav, index=dates).pct_change().dropna()
     gap = ret.rolling(252).std().dropna() * annual_pct - TARGET
     assert len(gap) == 4184
@@ -164,13 +148,16 @@ for seed in range(1, 11):
         metrics[arm] = result
         if eta == 0:
             # Shrink every stock by the same factor. For g=0 keep all weights.
-            g = risks(w)[2]
+            g = np.hypot(result[1], result[2])
             scale = TARGET / np.maximum(TARGET, g)
             assert np.all((scale > 0) & (scale <= 1))
-            np.testing.assert_allclose(
-                risks(scale[:, None] * w)[2], np.minimum(TARGET, g), atol=1e-10, rtol=0
-            )
             result = evaluate(seed, "scaled_" + arm, scale[:, None] * w, scale=scale)
+            np.testing.assert_allclose(
+                np.hypot(result[1], result[2]),
+                np.minimum(TARGET, g),
+                atol=1e-10,
+                rtol=0,
+            )
             rows.append(result[0])
     assert (
         len(signals) == 1 and sig and sig == REF.loc[(seed, "none", 0, 0.0), "signal"]

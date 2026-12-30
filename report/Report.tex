@@ -54,7 +54,7 @@ Professor Xianhua Peng\par
 \ifx\duedate\empty\else\duedate\par\fi}
 \clearpage
 \levelone{Abstract}{abs}
-\noindent Can an investor obtain the benefits of robust optimization by shrinking every stock position in the same proportion? We replicated eight portfolio rules and separated the effects of mean and covariance uncertainty in a four-condition experiment. We then compared proportional scaling with reoptimization under the same 10\% annualized worst-case volatility limit. All rules used synthetic forecasts for 74 stocks on 4,436 rebalance dates. In the baseline simulation, scaling the basic portfolio produced 5.95\% realized volatility and a 49.70\% maximum drawdown. Reoptimizing under covariance uncertainty raised volatility to 8.77\% and reduced drawdown to 26.68\%. The mean absolute distance of trailing volatility from 10\% fell from 4.205 to 2.041 percentage points, although the fraction of windows above target rose from zero to 20.75\%. Reoptimization reduced both the mean absolute gap and drawdown in all ten paired noise draws. Adding mean protection reduced gross exposure while allowing more nominal risk on nearly every date. The appeal of each rule depends on the cost of exceeding the target. The forecasts use future returns, and all simulations share one market history. These results describe allocation choices under controlled inputs.
+\noindent Can a proportional cut in every stock position substitute for reoptimization under the same 10\% annualized risk limit? We replicated eight portfolio rules and matched 39 of 48 published estimates at their reported precision. We then varied protection against mean and covariance errors separately, holding synthetic forecasts fixed for 74 stocks on 4,436 dates. Scaling the basic portfolio yielded 5.95\% realized volatility and a 49.70\% maximum drawdown. Reoptimization under covariance uncertainty raised volatility to 8.77\% and reduced drawdown to 26.68\%. The mean absolute deviation of trailing volatility from the target fell from 4.205 to 2.041 percentage points. The share of windows above target rose from 0\% to 20.75\%. Reoptimization reduced both drawdown and mean absolute deviation in all ten paired noise draws. Adding mean protection lowered gross exposure on every date and raised nominal risk in 44,359 of 44,360 paired observations. The choice between covariance protection alone and joint protection depended on the cost of excess risk. All simulations use future returns to construct forecasts and share one market history. These results describe how allocation rules respond to controlled inputs.
 
 \textit{Keywords:} portfolio selection, robust optimization, covariance estimation, volatility targeting, replication
 \clearpage
@@ -70,7 +70,7 @@ We first replicated the eight rules in Table 1 of Boyd et al. (2024). We then va
 
 \levelone{Theoretical Framework}{framework}
 \leveltwo{Portfolio Choice Under Estimated Risk}
-Let \(w\) denote the vector of risky asset weights, \(c\) the cash weight, \(\mu\) the expected return vector, and \(\Sigma=BB^\top\) the estimated covariance matrix. As in the basic allocation rule of Boyd et al. (2024), cash absorbs the residual budget and has zero expected return in the objective. The simulated account accrues interest on cash. For a daily risk limit \(\tau>0\), the investor solves
+Let \(w\) denote stock weights, \(c\) the cash weight, \(\mu\) expected returns, and \(\Sigma=BB^\top\) the estimated covariance matrix. Boyd et al. (2024, Equation 1) require \(\mathbf{1}^\top w=1\). Their code allows residual cash, which earns interest in the account and contributes zero to the basic objective. For a daily risk limit \(\tau>0\), the investor solves
 \begin{equation}
 \max_{w,c}\ \mu^\top w
 \quad\text{subject to}\quad \|B^\top w\|_2\leq\tau,\quad \mathbf{1}^\top w+c=1 .
@@ -133,18 +133,18 @@ Thus \(g(w_S)=\min\{\tau,g(b)\}\). Scaling preserves every relative stock positi
 
 \levelone{Method}{method}
 \leveltwo{Data and Forecasts}
-The reference implementation (Stanford University Convex Optimization Group, 2026) contains 6,191 observations for 74 anonymized stocks. We set aside the first 1,250 observations, used the next 500 to initialize the estimates, and reserved the last five for forward returns. This procedure yielded 4,436 rebalance dates from September 19, 2006, through September 19, 2023. We estimated the covariance matrix using exponentially weighted daily returns with a half-life of 125 observations.
+The reference data (Stanford University Convex Optimization Group, 2026) cover 74 stocks on 6,191 dates through September 26, 2023. Boyd et al. (2024, Section 5.1) report September 22. We set aside the first 1,250 observations, used 500 for initialization and reserved the last five for forward returns. That left 4,436 rebalance dates from September 19, 2006, to September 19, 2023. We retained 157 dates on which every stock's price and volume repeated the preceding observation.
 
-The synthetic signal follows the experiment in Boyd et al. (2024). Let \(\bar r_{i,t+1:t+5}\) be the average simple return of asset \(i\) over the next five observations. For \(a=0.15^2\), the forecast is
+The manuscript specifies uncentered second moments. We followed the public code, which uses a centered, bias-corrected covariance estimate with a half-life of 125 observations. The estimate includes the closing prices used for execution. Appendix D examines both the estimator and trading on repeated observations. Let \(\bar r_{i,t+1:t+5}\) denote the mean of the next five simple returns. For \(a=0.15^2\), the forecast is
 \begin{equation}
  \mu_{it}=a(\bar r_{i,t+1:t+5}+\varepsilon_{it}),\quad
  \operatorname{Var}(\varepsilon_{it})=\operatorname{Var}(\bar r_i)(1-a)/a .
 \label{eq:forecast}
 \end{equation}
-The code estimates each forward-average variance after excluding the first 1,250 rows and draws zero-mean Gaussian noise with seed 1 for the baseline. We kept the draws identical across conditions. The use of future returns and full-sample information limits the interpretation of the results to a controlled comparison of allocation rules.
+The code estimates each stock's variance from all observations after the first 1,250. We shared zero-mean Gaussian draws across conditions (baseline seed 1). Both the variance estimate and the signal use future data.
 
 \leveltwo{Experimental Design}
-We reproduced the published benchmark strategies using the authors' data and public code. We used the saved annual parameters for the tuned portfolio and evaluated independent parameter selection separately. For the replication comparison, we rounded each local estimate to the precision of the corresponding entry in the original table.
+We ran the authors' eight rules with Clarabel, replaying the saved annual parameters and evaluating independent tuning separately. We compared estimates at the printed precision of Boyd et al. (2024, Table 1), two decimals for Sharpe ratios and one for all other measures.
 
 The baseline extension used a \(2\times2\) design. We independently varied the mean uncertainty radius and the covariance uncertainty coefficient in Equation~\ref{eq:joint}. Table~\ref{tab:design} identifies the four conditions. We used the same optimization routine for all four, including the two conditions already present in the original comparison. We retained the reference routine's loose bounds of 1,000 on position and trade magnitudes, leverage, and turnover.
 \begin{table}[!htbp]\begin{apafloat}
@@ -175,7 +175,7 @@ For \(\eta>0\), a fall in volatility-weighted exposure \(H_s\) raises nominal va
 \leveltwo{Trading Costs and Outcome Measures}
 Each account began with 1 million currency units. Cash accrued interest at the reference rate. Short positions incurred that rate plus 5 percentage points per year over the actual calendar interval. Each trade incurred half the quoted spread on its absolute value. The simulator omitted market impact. Realized returns include these charges even though the four objectives omit explicit costs.
 
-The 4,436 posttrade portfolio values gave 4,435 daily returns. We annualized them using \(A=4{,}436\times365.25/D\), where \(D\) denotes the number of elapsed calendar days. This gave approximately 260.95 observations per year. The hard daily risk budget was \(0.10/\sqrt{A}\). Annualized arithmetic return equaled the daily mean multiplied by \(A\). We multiplied the daily sample standard deviation by \(\sqrt{A}\) to obtain annualized volatility. The Sharpe ratio used the mean and standard deviation of daily excess returns with the same square-root scaling.
+The 4,436 posttrade portfolio values yielded 4,435 returns. The annualization factor \(A=4{,}436\times365.25/D\), with \(D\) elapsed calendar days, was about 260.95. The hard risk limit was \(0.10/\sqrt{A}\) per observation. We multiplied mean return by \(A\) and the sample standard deviation by \(\sqrt{A}\). For the Sharpe ratio, we subtracted each observation's reference rate, then scaled the ratio of the excess mean to its standard deviation by \(\sqrt{A}\).
 
 We defined gross leverage as the sum of absolute stock weights. Turnover averaged half the absolute traded value divided by posttrade net asset value (NAV) across all 4,436 dates, with zero recorded on the first date, then scaled by \(A\). Maximum drawdown measured the largest proportional decline in NAV from its previous peak. We report drawdown magnitudes as positive losses in tables.
 
@@ -235,7 +235,7 @@ Annual replay &41.76\%&8.80\%&4.65&38.61&1.63&6.47\%\\
 \tnote{Returns, volatility, and turnover are annualized. Turnover is a multiple of NAV. Peak \(L\) denotes maximum gross stock leverage after execution. Max DD denotes maximum drawdown. Annual replay uses the authors' saved parameters.}
 \end{apafloat}\end{table}
 
-The largest discrepancy in maximum drawdown occurred for the turnover-limited portfolio. Its drawdown was 24.45\% locally and 25.0\% in the manuscript. Tighter solver tolerances left the local estimate at 24.45\%. For the annual replay, the local drawdown of 6.469\% rounded to 6.5\%, compared with the reported 6.4\%.
+The turnover-limited portfolio had the largest drawdown discrepancy, 24.45\% locally and 25.0\% in the manuscript. Tighter tolerances left it at 24.45\%. Its annual turnover of 26.15 reflects both annualization and execution (Table~\ref{tab:turnover}). For the annual replay, drawdown of 6.469\% rounded to 6.5\%, compared with the reported 6.4\%.
 
 The leverage-limited portfolio had a higher Sharpe ratio than the jointly protected portfolio (1.86 vs. 1.64) and a smaller maximum drawdown (14.93\% vs. 24.68\%). Its annualized volatility exceeded the 10\% target by 1.85 percentage points. Its measured peak leverage of 1.63 exceeded the planned limit of 1.60 because paying the spread reduced the posttrade NAV used to calculate weights.
 
@@ -361,15 +361,15 @@ A proportional cut is a viable alternative for an investor concerned only with e
 
 The leverage cap also limited losses. Jagannathan and Ma (2003) restricted short positions in minimum-variance portfolios. Our results show that a gross leverage limit merits consideration even when the investor maximizes expected return.
 
-Relative to the unprotected portfolio, joint protection reduced annualized spread charges from 46.27\% to 18.40\% of NAV and short charges from 19.70\% to 6.31\%. These costs enter realized returns. At nearly 459 times NAV in annual turnover, the portfolio remains sensitive to market impact.
+Joint protection reduced annual spread charges from 46.27\% to 18.40\% of NAV and short charges from 19.70\% to 6.31\% relative to the unprotected portfolio. Skipping orders on repeated observations lowered annual turnover from 459 to 443 times NAV (Table~\ref{tab:execution}). At either level, market impact could materially affect execution costs.
 
 \leveltwo{Limitations}
 The sample contains only stocks with complete histories, which introduces survivorship bias. Evaluating investment performance would require a point-in-time universe, forecasts based on information available at each decision date, and an estimate of market impact.
 
-The ten seeds vary forecast noise on one historical path. The radius grid uses only the first seed. Overlapping windows share most observations, and the subperiods cover only two blocks of eight years. These checks describe sensitivity. They do not establish statistical significance or a universal preference threshold.
+The ten seeds vary forecast noise on one historical path. The radius grid and the additional tests in Appendix D use only the first seed. Adjacent windows overlap, and the subperiods cover two blocks of eight years. These comparisons cannot establish statistical significance or a universal threshold for the cost of excess risk.
 
 \leveltwo{Conclusion}
-An investor seeking to avoid rolling exceedances would have favored scaling the basic portfolio in this sample. Reoptimizing at the same stressed limit brought risk closer to 10\% and reduced drawdown in both paired comparisons. Among the four optimized rules, covariance protection alone gave the lowest volatility at seed 1. Joint protection used more of the nominal risk budget and reduced average undershooting. How investors value that improvement depends on the cost of exceeding their target.
+Scaling the basic portfolio avoided rolling exceedances in the baseline simulation. Reoptimization brought risk closer to 10\% and reduced drawdown in both paired comparisons. Among the four optimized rules, covariance protection alone gave the lowest volatility at seed 1. Joint protection reduced undershooting but increased overshooting. Across two risk estimates and two execution policies, the relative cost at which the ranking switched ranged from 1.834 to 1.971 at seed 1 (Table~\ref{tab:crossings}). The wider range across seeds cautions against using one threshold for every portfolio.
 
 \clearpage
 \levelone{References}{references}
@@ -385,13 +385,13 @@ An investor seeking to avoid rolling exceedances would have favored scaling the 
 We follow the \href{https://web.stanford.edu/~boyd/papers/pdf/markowitz.pdf}{January 5, 2024 manuscript} for Boyd et al. (2024) numbering. We used Python 3.12, CVXPY Base 1.7.1, Clarabel 0.11.1, NumPy 2.3.2 and pandas 2.3.1. The archive includes hashes of the paper and 19 source files.
 
 \leveltwo{Verification and Computation}
-The \href{https://github.com/odsbaron/markowitz-repro}{repository} includes code and results. Run \texttt{bash run.sh} with \texttt{full} for the paper, \texttt{ablation} for the four rules or \texttt{study} for all 72 paths. Each requires \texttt{uv}, and \texttt{full} also requires Poppler.
+In the \href{https://github.com/odsbaron/markowitz-repro}{repository}, run \texttt{bash run.sh check} with \texttt{uv} to verify the published summaries. Use \texttt{full} for the paper replication (requires Poppler), \texttt{ablation} for the four rules, \texttt{study} for all 72 paths and \texttt{estimators} for Appendix D. Only the latter four commands solve portfolios.
 
-Forecast hashes matched within each seed and differed across seeds. All 230,672 daily solves returned optimal status. Rebuilding 52 accounts from holdings, prices, spreads, interest and short fees gave maximum relative NAV error below \(3.2\times10^{-15}\) and maximum absolute error across six metrics below \(4.6\times10^{-13}\).
+Forecast hashes matched within seeds and differed across seeds. All 230,672 optimizations in the main study returned optimal status. Across 52 accounts, maximum relative NAV error was below \(3.2\times10^{-15}\) for one-step checks and \(2.6\times10^{-13}\) for cumulative reconstruction from initial capital. Maximum absolute error across six metrics was below \(4.6\times10^{-13}\).
 
-The 60 rows of \texttt{scaling.csv} cover 40 replayed baseline accounts (maximum relative NAV error below \(2\times10^{-13}\)) and 20 controls requiring no new solves. The 12 extra radius settings appear only in the original study.
+The 60 rows of \texttt{scaling.csv} cover 40 replayed baseline accounts (maximum relative NAV error below \(2\times10^{-13}\)) and 20 controls requiring no new solves. The other 12 optimized paths vary the uncertainty radii. Replaying the archive reproduced all seven study tables exactly.
 
-The timing test ran 212 solves at nine sizes, 30 repetitions at each of the seven smaller sizes and one at each of the two largest. The 50,000-asset, 500-factor case took 1,179 seconds. Timings depend on hardware and solver. We excluded the separate 55-size grid.
+The archived benchmark covered 212 solves at nine sizes, 30 at each of the seven smaller sizes and one at each of the two largest. The 50,000-asset, 500-factor case took 1,179 seconds. Times depend on hardware and solver. We excluded the separate 55-size grid.
 
 \leveltwo{Disclosure}
 We used AI assistance for code, data checks, mathematical exposition, writing, graphics, and the presentation. The instructor approved the use of AI for this project. Group review is pending.
@@ -414,6 +414,7 @@ Taking the inner product of stationarity with \(w\) thus gives \(f(w)=\nu g(w)\)
 \levelone{Appendix C}{mismatches}
 \centerlineapa{Discrepancies at Published Precision}
 \renewcommand{\thetable}{C\arabic{table}}\setcounter{table}{0}
+\renewcommand{\theHtable}{C.\arabic{table}}
 \begin{apafloat}
 \tbl{tab:gaps}{All Nine Discrepancies in the Replication of Boyd et al. (2024, Table 1)}
 \begin{values}{llrrrr}
@@ -431,5 +432,94 @@ Annual replay & Drawdown & 6.4 & 6.469 & +0.069 & 6.473\\
 \tnote{Difference equals local minus published, using percentage points for returns and drawdowns and native units otherwise. Tighter gives the estimate under tighter solver tolerances. A dash indicates an unavailable rerun. Annual replay uses saved annual coefficients.}
 \end{apafloat}
 
-The tighter run brought the Markowitz++ drawdown to 7.010\%, which rounds to the published 7.0\%. For the turnover limit the drawdown remained near 24.45\%, about 0.55 percentage points below the printed figure. Solver tolerances therefore explain some sensitivity but leave the latter gap unresolved. Without the original execution environment and unrounded outputs we cannot assign a unique cause to the remaining differences.
+The tighter run brought the Markowitz++ drawdown to 7.010\%, which rounds to the published 7.0\%. For the turnover limit, drawdown remained near 24.45\%, about 0.55 percentage points below the printed figure. Testing the manuscript's risk estimator widened that gap (Table~\ref{tab:estimators}). Without the original execution environment and unrounded outputs, we cannot assign a unique cause to the remaining differences.
+\clearpage
+\levelone{Appendix D}{sensitivity}
+\centerlineapa{Sensitivity to Risk Estimation and Trade Execution}
+\renewcommand{\thetable}{D\arabic{table}}\setcounter{table}{0}
+\renewcommand{\theHtable}{D.\arabic{table}}
+\leveltwo{Replacing the Risk Estimate}
+We held the 74 stocks, 4,436 dates, seed 1 forecasts and costs fixed. We solved the four rules in Table~\ref{tab:design} and the turnover-limited rule with each of two risk estimates. All \(2\times5\times4{,}436=44{,}360\) solves returned optimal status. The reruns use the same history as the main study. The original replication count remains 39 of 48.
+
+For the manuscript's second moment (Boyd et al., 2024, pp. 31--32), let \(r_t\) be the vector of simple returns and \(\beta=2^{-1/125}\). Starting at \(Q_0=0\) and \(m_0=0\), we updated
+\[
+Q_t=\beta Q_{t-1}+r_t r_t^\top,\qquad m_t=\beta m_{t-1}+1,\qquad M_t=Q_t/m_t .
+\]
+We obtained stock volatilities from the diagonal of \(M_t\) and verified the matrix by adding the weighted mean's outer product to the uncorrected weighted covariance. The substitution removes both centering and the finite-sample correction in the public code.
+
+\begin{apafloat}
+\tbl{tab:estimators}{Realized Outcomes After Reoptimization With Each Risk Estimate}
+\begin{values}{llrr}
+Portfolio & Outcome & Public code & Second moment\\\midrule
+Neither & Volatility & 14.473\% & 14.449\%\\
+Mean only & Volatility & 13.935\% & 13.917\%\\
+Covariance only & Volatility & 8.771\% & 8.758\%\\
+Both & Volatility & 9.032\% & 9.019\%\\
+Four conditions & Interaction (pp) & 0.799 & 0.793\\\midrule
+Turnover limit & Return & 18.932\% & 18.987\%\\
+Turnover limit & Sharpe ratio & 1.528 & 1.537\\
+Turnover limit & Maximum drawdown & 24.453\% & 23.408\%\\
+\end{values}
+\tnote{Returns and volatility are annualized. Equation~\ref{eq:interaction} uses unrounded estimates. The interaction is in percentage points (pp).}
+\end{apafloat}
+
+The interaction fell by 0.006 points. With the second moment, the turnover-limited return and Sharpe ratio rounded to the printed values of 19.0\% and 1.54. The drawdown gap relative to 25.0\% widened from 0.547 to 1.592 points.
+
+\clearpage
+\leveltwo{Skipping Orders on Repeated Observations}
+On 157 dates, prices and volumes repeated across all 74 stocks. These data alone cannot establish whether the market was closed. We kept the original dates and target weights. We compared trading on every date with holding shares fixed on the repeated dates. Both accounts accrued interest and short fees. Each subsequent trade used the account's own NAV and holdings. We omitted the turnover-limited rule because its feasible trades depend on previous positions.
+
+\begin{apafloat}
+\tbl{tab:execution}{Joint Protection With the Public Code's Risk Estimate}
+\begin{values}{lrrr}
+Outcome & Trade each date & Skip repeats & Change\\\midrule
+Annual turnover & 458.712 & 442.505 & \(-16.207\)\\
+Annual spread costs & 18.395\% & 17.716\% & \(-0.680\)\\
+Annual volatility & 9.032\% & 9.023\% & \(-0.009\)\\
+Maximum drawdown & 24.680\% & 24.027\% & \(-0.653\)\\
+Windows above 10\% & 22.634\% & 23.542\% & \(+0.908\)\\
+\end{values}
+\tnote{Changes use unrounded values, in NAV multiples for turnover and percentage points otherwise. We annualized the mean daily ratio of spread charges to posttrade NAV.}
+\end{apafloat}
+
+The 0.680-point saving was smaller than the 0.689 points originally charged on the repeated dates because skipping orders also changed subsequent trades.
+
+\begin{apafloat}
+\tbl{tab:crossings}{How the Cost of Excess Volatility Changes the Preferred Rule}
+\begin{values}{llrrr}
+Risk estimate & Execution & \(\lambda^*\) & Gain at \(\lambda=1\) & Gain at \(\lambda=2\)\\\midrule
+Public code & Trade each date & 1.834 & \(+0.07414\) & \(-0.01478\)\\
+Public code & Skip repeats & 1.928 & \(+0.07904\) & \(-0.00612\)\\
+Second moment & Trade each date & 1.870 & \(+0.07653\) & \(-0.01142\)\\
+Second moment & Skip repeats & 1.971 & \(+0.08160\) & \(-0.00247\)\\
+\end{values}
+\tnote{Gain is covariance-only loss minus joint loss in percentage points over 4,184 overlapping windows of 252 returns (Equations~\ref{eq:loss} and~\ref{eq:cross}). A positive gain favors joint protection.}
+\end{apafloat}
+
+At seed 1, joint protection won at equal costs and lost at double cost in all four cases, once by just 0.00247 points. In the baseline ten-seed test it won six times at double cost.
+
+\clearpage
+\leveltwo{Why Reported Turnover Exceeds 25 Times NAV}
+The turnover-limited rule caps planned turnover at \(25/252\) per observation. Let \(x_t\) be the vector of prior holdings valued at current prices, \(C_{t-1}\) prior cash and \(w_t\) the target stock weights. The optimizer calculates capital \(V_0\) before interest and short fees. The simulator adjusts capital to \(V_1\) for financing and subtracts the spread charge \(S_t\) to obtain \(V_2\).
+\[
+V_0=C_{t-1}+\mathbf{1}^{\top}x_t,\qquad
+V_1=V_0+\text{interest}-\text{short fees},\qquad V_2=V_1-S_t .
+\]
+The simulator applies \(w_t\) to \(V_1\), changing the dollar amount traded. Reported turnover uses this amount and the smaller denominator \(V_2\) (Table~\ref{tab:turnover}).
+
+\begin{apafloat}
+\tbl{tab:turnover}{Annual Turnover at Each Step of the Turnover-Limited Simulation}
+\begin{values}{llrr}
+Step & Daily measure & Public code & Second moment\\\midrule
+Planned & \(\|V_0 w_t-x_t\|_1/(2V_0)\) & 25.882197 & 25.882198\\
+After financing & \(\|V_1 w_t-x_t\|_1/(2V_1)\) & 26.148087 & 26.147540\\
+After spreads & \(\|V_1 w_t-x_t\|_1/(2V_2)\) & 26.149787 & 26.149239\\
+\end{values}
+\tnote{The annualization factor is 260.95168 for all 4,436 observations. The initial trade incurs spread charges and faces the cap. All three measures record zero turnover on that date.}
+\end{apafloat}
+
+With the public code's risk estimate, the largest planned ratio was 0.0992063485, just below \(25/252\). Annualizing at the observed frequency instead of 252 put planned turnover 0.882197 above 25. Financing added 0.265890 and the final denominator added 0.001700. On 4,432 of 4,435 subsequent dates, executed turnover before spreads exceeded \(25/252\) by more than \(10^{-6}\). The optimizer met its constraint on planned trades.
+
+\leveltwo{Forecast Disagreement at Fixed Weights}
+We also kept the joint weights from the public code and evaluated Equation~\ref{eq:risk} with \(M_t\). Stressed risk exceeded 10.0001\% on 1,638 dates and peaked at 10.1223\%. This compares two forecasts of the same positions. Each optimizer met its own risk limit within 0.0001 percentage points. The rolling exceedances in Table~\ref{tab:execution} measure realized volatility.
 \end{document}

@@ -1,6 +1,10 @@
 """Replay every distinct parameter vector with original CVXPY expressions."""
 
-from common import *
+import collections
+import json
+import sys
+
+from common import R, T, b, cp, gamma, pd, target, tu
 
 o = pd.read_csv(T / "tuning_results.csv", index_col=0)
 path = o.iloc[:, :5]

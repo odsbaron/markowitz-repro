@@ -1,5 +1,10 @@
-from common import *
+import hashlib
+import json
+import subprocess
+
 import pymupdf as pdf
+
+from common import INPUTS, REPO, ROOT, T, cols, names, np, params, pd
 
 D = ROOT / "reference"
 paper = INPUTS / "paper.pdf"
@@ -80,7 +85,6 @@ for a, c in zip(fig4, ["cvxpy", "solver", "other"]):
 print("timing", f4.sum(), f4.min(), f4.sum().sum())
 f4.to_csv(D / "fig4.csv")
 # The two tables contain no OCR. Read the exact typeset cells using the supplied PDF.
-import re, subprocess
 
 txt = subprocess.check_output(["pdftotext", "-layout", str(paper), "-"]).decode()
 raw = txt.split("Table 1: Back-test results")[0].rstrip().splitlines()[-8:]

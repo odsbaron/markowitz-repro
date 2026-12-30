@@ -1,4 +1,6 @@
-from common import *
+import collections
+
+from common import R, b, cp, pd, tu
 
 p, s, rf, v = b.load_data()
 orig = cp.Problem.solve

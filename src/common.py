@@ -1,4 +1,8 @@
-import os, sys, time, collections, json, hashlib
+"""Configure the pinned upstream code and numerical libraries before each run."""
+
+import json
+import os
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,9 +22,39 @@ for k in [
 os.environ.pop("CI", None)
 os.environ.update(MPLBACKEND="Agg")
 sys.dont_write_bytecode = True
-import numpy as np, pandas as pd, cvxpy as cp
-import backtest as b, taming as ta, tuning_utils as tu, utils
+import backtest as b
+import cvxpy as cp
+import numpy as np
+import pandas as pd
+import taming as ta
+import tuning_utils as tu
+import utils
 from loguru import logger
+
+# Re-export the pinned modules so all stages use the same data and solver.
+__all__ = [
+    "INPUTS",
+    "REPO",
+    "ROOT",
+    "R",
+    "T",
+    "b",
+    "cols",
+    "cp",
+    "g0",
+    "gamma",
+    "metrics",
+    "names",
+    "np",
+    "params",
+    "pd",
+    "peak_rss_mb",
+    "record",
+    "ta",
+    "target",
+    "tu",
+    "utils",
+]
 
 logger.remove()
 target = tu.Targets(25 / 252, 1.6, 0.10 / np.sqrt(252))
@@ -39,6 +73,14 @@ names = [
     "Timing",
 ]
 cols = ["Return", "Volatility", "Sharpe", "Turnover", "Leverage", "Drawdown"]
+
+
+def peak_rss_mb():
+    """ru_maxrss reports bytes on macOS and KiB on Linux. Export decimal MB."""
+    import resource
+
+    raw = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return raw * (1 if sys.platform == "darwin" else 1024) / 1e6
 
 
 def metrics(a):
@@ -66,14 +108,14 @@ def params():
 
 def record(a, i, counts):
     d = pd.DataFrame(
-        dict(
-            nav=a.portfolio_value,
-            cash=a.cash,
-            returns=a.portfolio_returns,
-            leverage=a.asset_weights.abs().sum(axis=1),
-            turnover=a.daily_turnover,
-            rf=b.load_data()[2].loc[a.history],
-        ),
+        {
+            "nav": a.portfolio_value,
+            "cash": a.cash,
+            "returns": a.portfolio_returns,
+            "leverage": a.asset_weights.abs().sum(axis=1),
+            "turnover": a.daily_turnover,
+            "rf": b.load_data()[2].loc[a.history],
+        },
         index=a.history,
     )
     assert np.isfinite(d.nav).all() and d.nav.min() > 0

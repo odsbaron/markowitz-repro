@@ -1,7 +1,12 @@
 """Install only hash-matched inputs. Never execute downloaded setup scripts."""
 
+import argparse
+import hashlib
+import json
+import subprocess
+import tempfile
+import zipfile
 from pathlib import Path
-import argparse, hashlib, json, subprocess, tempfile, zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 COMMIT = "db09a5c9e36c5002e616517f1884a22756c2db20"

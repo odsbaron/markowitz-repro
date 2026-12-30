@@ -1,4 +1,4 @@
-from common import *
+from common import R, T, b, cp, gamma, pd, target, tu
 
 # Fully retain the authors' CVXPY model and year selection. This cross-check
 # holds the data fixed and replaces MOSEK with Clarabel only.

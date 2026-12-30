@@ -1,4 +1,8 @@
-from common import *
+import collections
+import json
+import sys
+
+from common import R, b, cols, cp, g0, gamma, metrics, np, params, ta, target, tu
 
 i = int(sys.argv[1])
 orig = cp.Problem.solve

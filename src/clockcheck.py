@@ -1,4 +1,9 @@
-from common import *
+import time
+
+from common import R, b, cp, np, pd, target
+
+# Initialize paths and thread limits before loading the numerical backend.
+# isort: split
 import scaling_small as sc
 from cvxpy.reductions.solvers.conic_solvers.clarabel_conif import CLARABEL
 from cvxpy.reductions.solvers.solving_chain import SolvingChain

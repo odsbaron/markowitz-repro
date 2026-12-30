@@ -1,4 +1,4 @@
-from common import *
+from common import R, b, g0, np, params, pd
 
 index = b.load_data()[0].index
 keys = ["gamma_hold", "gamma_trade", "gamma_turn", "gamma_leverage", "gamma_risk"]

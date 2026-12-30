@@ -1,4 +1,6 @@
-from common import *
+import collections
+
+from common import cp, gamma, names, params, record, target, tu
 
 orig = cp.Problem.solve
 counts = collections.Counter()

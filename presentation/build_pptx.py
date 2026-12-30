@@ -33,8 +33,9 @@ tex = (root / "Portfolio_Risk.tex").read_text()
 notes = json.loads((root / "notes.json").read_text())
 frames = re.findall(r"\\begin\{frame\}(.*?)\\end\{frame\}", tex, re.DOTALL)[1:]
 assert (
-    len(frames) == 29
-    and len(notes) == 17
+    len(frames) == 19
+    and "".join(n["speaker"] for n in notes) == "A" * 7 + "B" * 5 + "C" * 6
+    and all(n["seconds"] > 0 and n["cue"].strip() and n["text"].strip() for n in notes)
     and all(
         sum(n["seconds"] for n in notes if n["speaker"] == who) == 300 for who in "ABC"
     )
@@ -83,19 +84,40 @@ def commands(frame, cmd):
     return [args(l) for l in frame.splitlines() if l.startswith("\\" + cmd + "{")]
 
 
-order = "basic weights mean bound risk joint scale forecast gross balance soft loss cross interaction kkt".split()
+order = [
+    "basic",
+    "weights",
+    "mean",
+    "bound",
+    "risk",
+    "joint",
+    "scale",
+    "forecast",
+    "gross",
+    "balance",
+    "soft",
+    "loss",
+    "cross",
+    "interaction",
+    "kkt",
+]
 numbers = {key: str(i) for i, key in enumerate(order, 1)}
-assert sorted(key for _, key in commands(tex, "Eq")) == sorted(order)
+# Keep the report's equation numbers even when a derivation is report-only.
+assert [key for _, key in commands(tex, "Eq")] == [
+    key for key in order if key not in {"soft", "interaction"}
+]
 
 
 def plain(t):
     t = re.sub(r"\\eqref\{eq:(\w+)\}", lambda x: "(" + numbers[x[1]] + ")", t)
     t = re.sub(r"\\(?:textup|bld)\{([^{}]+)\}", r"\1", t)
+    t = re.sub(r"\\\(-(\d+\.\d+)\\\)", r"−\1", t)
     return (
         t.replace(r"\(x_t\)", "xₜ")
         .replace(r"\(\lambda\)", "λ")
         .replace(r"\(\lambda=1\)", "λ = 1")
         .replace(r"\(\lambda=2\)", "λ = 2")
+        .replace(r"\(\lambda\geq0\)", "λ ≥ 0")
         .replace(r"\%", "%")
         .replace(r"\&", "&")
         .replace("--", "–")
@@ -173,7 +195,7 @@ def notes_for(i, src):
         s.notes_slide.notes_text_frame.text = f"{members[ord(a['speaker']) - 65][0]}  /  {a['seconds']} seconds\n\n{a['cue']}\n\n{a['text']}\n\n{src}"
     else:
         s.notes_slide.notes_text_frame.text = (
-            "For discussion after slide 17.\n"
+            f"For discussion after slide {len(notes)}.\n"
             + "\n".join(plain(v[0]) for v in commands(frames[i - 2], "Point"))
             + "\n"
             + src
@@ -264,37 +286,22 @@ def opening():
 
 
 def table(f, page):
-    i = {9: 1, 27: 2, 10: 3, 25: 4, 14: 5, 16: 6, 20: 7, 21: 8, 12: 9, 30: 10}[page]
     body = f.split("\\Data{", 1)[1].split("\n}", 1)[0].split("\n", 1)[1]
     rows = [
         [plain(z.strip()) for z in v.split("&")]
         for v in body.replace("\\midrule", "").split("\\\\")
         if v.strip()
     ]
-    widths = {
-        1: [206, 219, 164, 132, 143],
-        2: [204, 131, 193, 168, 168],
-        3: [202, 229, 244, 189],
-        4: [220, 220, 235, 189],
-        5: [196, 175, 153, 160, 180],
-        6: [129, 237, 255, 243],
-        7: [207, 174, 141, 151, 191],
-        8: [255, 203, 203, 203],
-        9: [212, 121, 202, 136, 193],
-        10: [205, 224, 145, 145, 145],
-    }[i]
-    row_height = {
-        1: 40,
-        2: 45,
-        3: 45,
-        4: 46,
-        5: 45,
-        6: 39,
-        7: 35,
-        8: 46,
-        9: 43,
-        10: 43,
-    }[i]
+    widths, row_height = {
+        9: ([206, 219, 164, 132, 143], 40),
+        10: ([202, 229, 244, 189], 45),
+        12: ([212, 121, 202, 136, 193], 43),
+        14: ([196, 175, 153, 160, 180], 45),
+        17: ([193, 185, 155, 160, 171], 43),
+        18: ([251, 244, 369], 43),
+    }[page]
+    alignments = re.search(r"\\Data\{[^}]+\}\{([lcr]+)\}", f)[1]
+    assert len(alignments) == len(widths) and sum(widths) == 864
     tb = s.shapes.add_table(
         len(rows), len(widths), Pt(48), Pt(155), Pt(864), Pt(len(rows) * row_height)
     ).table
@@ -308,13 +315,13 @@ def table(f, page):
             cell.margin_left = cell.margin_right = Pt(2)
             cell.margin_top = cell.margin_bottom = 0
             cell.vertical_anchor = MSO_ANCHOR.MIDDLE
-            fill(cell.fill, "F0F1FA" if i in (9, 10) and k in (1, 2) else white)
+            fill(cell.fill, "F0F1FA" if page in (12, 17) and k in (1, 2) else white)
             tc = cell._tc.get_or_add_tcPr()
             for side, show in [
                 ("L", False),
                 ("R", False),
                 ("T", k == 0),
-                ("B", k in (0, len(rows) - 1) or (i in (9, 10) and k == 2)),
+                ("B", k in (0, len(rows) - 1) or (page in (12, 17) and k == 2)),
             ]:
                 line = OxmlElement("a:ln" + side)
                 line.set("w", str(int(Pt(1.6 if (k > 0 or side == "T") else 1))))
@@ -328,18 +335,12 @@ def table(f, page):
                     line.append(OxmlElement("a:noFill"))
                 tc.insert(0, line)
             p = cell.text_frame.paragraphs[0]
-            p.alignment = (
-                left
-                if j == 0 or (j == 1 and i in (1, 3, 7, 10))
-                else center
-                if i == 1 and j == 4
-                else right
-            )
-            run(p, t, 19 if i == 3 else 20, indigo if not k else ink, not k)
+            p.alignment = {"l": left, "c": center, "r": right}[alignments[j]]
+            run(p, t, 19 if page == 10 else 20, indigo if not k else ink, not k)
 
 
 def plot(f, i):
-    line = i in (11, 26)
+    line = i == 11
     d = CategoryChartData()
     if i == 11:
         basic, cov, mean, both = map(float, commands(f, "Interaction")[0])
@@ -347,35 +348,25 @@ def plot(f, i):
         d.add_series("No mean protection", [basic, cov])
         d.add_series("Mean protection", [mean, both])
         top, step, unit = 16, 2, "%"
-    elif line:
-        d.categories = [str(i) for i in range(2007, 2023)]
-        for name, pts in zip(
-            ["Mean only", "Covariance only", "Both"],
-            commands(f, "YearPlot")[0],
-            strict=True,
-        ):
-            vals = [float(y) for y in re.findall(r",([\d.]+)\)", pts)]
-            assert len(vals) == 16
-            d.add_series(name, vals)
-        d.add_series("Target", [10] * 16)
-        top = 25
-        step = 5
-        unit = "%"
+    elif i == 16:
+        values = [float(v) for v in commands(f, "Crossings")[0][0].split(",")]
+        d.categories = [str(seed) for seed in range(1, len(values) + 1)]
+        d.add_series("Break-even cost", values)
+        colors = [violet if v > 2 else indigo for v in values]
+        top, step, unit = 5, 1, ""
     else:
         top, step, unit, bars = commands(f, "Bars")[0]
         unit = plain(unit)
         items = [v.split("/") for v in bars.split(",")][::-1]
         d.categories = [v[2] for v in items]
-        d.add_series(
-            "Annual turnover"
-            if i == 24
-            else "Maximum drawdown"
-            if i == 22
-            else "Annualized volatility",
-            [float(v[1]) for v in items],
-        )
+        d.add_series("Annualized volatility", [float(v[1]) for v in items])
+        colors = [palette[item[3]] for item in items]
     shape = s.shapes.add_chart(
-        XL_CHART_TYPE.LINE if line else XL_CHART_TYPE.BAR_CLUSTERED,
+        {
+            2: XL_CHART_TYPE.BAR_CLUSTERED,
+            11: XL_CHART_TYPE.LINE,
+            16: XL_CHART_TYPE.COLUMN_CLUSTERED,
+        }[i],
         Pt(43),
         Pt(166 if i != 2 else 195),
         Pt(871),
@@ -389,16 +380,16 @@ def plot(f, i):
     chart.has_title = False
     chart.has_legend = line
     ax = chart.value_axis
-    ax.minimum_scale = 6 if i == 11 else 5 if line else 0
+    ax.minimum_scale = 6 if line else 0
     ax.maximum_scale = float(top)
     ax.major_unit = float(step)
-    ax.tick_labels.number_format = '0"' + unit + '"'
+    ax.tick_labels.number_format = '0"%"' if unit else "0"
     ax.has_major_gridlines = True
     ax.major_gridlines.format.line.color.rgb = C(lt)
     ax.major_gridlines.format.line.width = Pt(0.7)
     for axis in [ax, chart.category_axis]:
         axis.tick_labels.font.name = sans
-        axis.tick_labels.font.size = Pt(13 if i == 26 else 16)
+        axis.tick_labels.font.size = Pt(16)
         axis.tick_labels.font.color.rgb = C(ink)
         axis.major_tick_mark = axis.minor_tick_mark = XL_TICK_MARK.NONE
         axis.format.line.fill.background()
@@ -408,55 +399,39 @@ def plot(f, i):
         chart.legend.font.name = sans
         chart.legend.font.size = Pt(16)
         for j, ser in enumerate(chart.series):
-            if i == 11:
-                col = violet if j else indigo
-                ser.format.line.color.rgb = C(col)
-                ser.format.line.width = Pt(2.3)
-                ser.smooth = False
-                ser.marker.style = (
-                    XL_MARKER_STYLE.SQUARE if j else XL_MARKER_STYLE.CIRCLE
-                )
-                ser.marker.size = 8
-                fill(ser.marker.format.fill, white if j else col)
-                ser.marker.format.line.color.rgb = C(col)
-                if j:
-                    ser.format.line.dash_style = MSO_LINE_DASH_STYLE.DASH
-                ser.has_data_labels = True
-                labels = ser.data_labels
-                labels.show_value = True
-                labels.number_format = '0.00"%"'
-                labels.font.size = Pt(16)
-                labels.font.color.rgb = C(col)
-                for k, point in enumerate(ser.points):
-                    point.data_label.position = (
-                        XL_LABEL_POSITION.ABOVE if k == j else XL_LABEL_POSITION.BELOW
-                    )
-                continue
-            ser.format.line.color.rgb = C([palette["Blue"], indigo, violet, ink][j])
-            ser.format.line.width = Pt(1.9)
+            col = violet if j else indigo
+            ser.format.line.color.rgb = C(col)
+            ser.format.line.width = Pt(2.3)
             ser.smooth = False
-            if j in (0, 3):
-                ser.format.line.dash_style = (
-                    MSO_LINE_DASH_STYLE.DASH if not j else MSO_LINE_DASH_STYLE.ROUND_DOT
+            ser.marker.style = XL_MARKER_STYLE.SQUARE if j else XL_MARKER_STYLE.CIRCLE
+            ser.marker.size = 8
+            fill(ser.marker.format.fill, white if j else col)
+            ser.marker.format.line.color.rgb = C(col)
+            if j:
+                ser.format.line.dash_style = MSO_LINE_DASH_STYLE.DASH
+            ser.has_data_labels = True
+            labels = ser.data_labels
+            labels.show_value = True
+            labels.number_format = '0.00"%"'
+            labels.font.size = Pt(16)
+            labels.font.color.rgb = C(col)
+            for k, point in enumerate(ser.points):
+                point.data_label.position = (
+                    XL_LABEL_POSITION.ABOVE if k == j else XL_LABEL_POSITION.BELOW
                 )
-            if j == 2:
-                ser.marker.style = XL_MARKER_STYLE.CIRCLE
-                ser.marker.size = 6
-                fill(ser.marker.format.fill, violet)
-                ser.marker.format.line.color.rgb = C(violet)
     else:
         pl = chart.plots[0]
-        pl.gap_width = 110 if len(items) > 2 else 180
+        pl.gap_width = 72 if i == 16 else 110
         pl.has_data_labels = True
         dl = pl.data_labels
         dl.position = XL_LABEL_POSITION.OUTSIDE_END
-        dl.number_format = '0.00"' + unit + '"'
+        dl.number_format = '0.00"%"' if unit else "0.000"
         dl.font.size = Pt(17)
         dl.font.bold = True
         dl.font.name = sans
         dl.font.color.rgb = C(ink)
-        for point, item in zip(chart.series[0].points, items):
-            fill(point.format.fill, palette[item[3]])
+        for point, color in zip(chart.series[0].points, colors, strict=True):
+            fill(point.format.fill, color)
 
 
 def equation(formula, key, w, h, cy):
@@ -472,13 +447,14 @@ def equation(formula, key, w, h, cy):
     assert m is not None
     p = box(480 - w / 2, cy - h / 2, w, h, align=center)
     p._p.getparent().find(qn("a:bodyPr")).set("wrap", "none")
-    p.font.size = Pt(23)
+    size = 21 if key == "loss" else 23
+    p.font.size = Pt(size)
     for el in m.iter("{http://schemas.openxmlformats.org/officeDocument/2006/math}r"):
         prop = el.find(qn("a:rPr"))
         if prop is None:
             prop = OxmlElement("a:rPr")
             el.insert(len(el) - 1, prop)
-        prop.set("sz", "2300")
+        prop.set("sz", str(size * 100))
     p._p.append(m)
     if key:
         box(
@@ -502,20 +478,10 @@ point_tops = {
     13: [90, 302, 515],
     14: [322, 430, 530],
     15: [94, 546],
-    16: [336, 431, 530],
-    17: [97, 226, 365, 504],
+    16: [414, 514],
+    17: [394, 513],
+    18: [406, 514],
     19: [93, 202, 375, 511],
-    20: [533],
-    21: [414, 516],
-    22: [410, 518],
-    23: [105, 250, 451, 554],
-    24: [420, 517],
-    25: [317, 411, 516],
-    26: [409, 502],
-    27: [421, 516],
-    28: [92, 457, 548],
-    29: [425, 523],
-    30: [401, 514],
 }
 math_boxes = {
     3: [(622, 46, 197), (453, 86, 362), (190, 75, 565)],
@@ -527,8 +493,6 @@ math_boxes = {
     13: [(800, 47, 195), (614, 44, 255), (458, 42, 400), (606, 45, 461)],
     15: [(800, 76, 201), (265, 74, 494)],
     19: [(800, 50, 161), (540, 96, 303), (386, 44, 467), (370, 44, 585)],
-    23: [(756, 45, 206), (441, 91, 383), (420, 44, 516)],
-    28: [(428, 42, 186)],
 }
 
 
@@ -538,13 +502,13 @@ def research(f):
     d = CategoryChartData()
     d.categories = data["categories"]
     for label, values in data["series"].items():
-        d.add_series(label + (" · loss (pp)" if key == "asymmetric" else ""), values)
+        d.add_series(label + " · loss (pp)", values)
     shape = s.shapes.add_chart(
         XL_CHART_TYPE.LINE,
         Pt(53),
-        Pt({"asymmetric": 250, "annual": 219, "radii": 152}[key]),
+        Pt(242),
         Pt(850),
-        Pt({"asymmetric": 194, "annual": 221, "radii": 252}[key]),
+        Pt(208),
         d,
     )
     chart = shape.chart
@@ -553,10 +517,13 @@ def research(f):
     chart.legend.position = XL_LEGEND_POSITION.TOP
     chart.legend.font.size = Pt(15)
     ax = chart.value_axis
-    ax.minimum_scale = 1.4 if key == "asymmetric" else 0
-    if key == "asymmetric":
-        ax.maximum_scale = 3.4
-        ax.major_unit = 0.5
+    chart.category_axis.has_title = True
+    title = chart.category_axis.axis_title.text_frame
+    title.text = "Relative cost of excess risk (λ)"
+    title.paragraphs[0].font.size = Pt(14)
+    ax.minimum_scale = 1.4
+    ax.maximum_scale = 3.4
+    ax.major_unit = 0.5
     ax.tick_labels.number_format = "0.0"
     ax.has_major_gridlines = True
     ax.major_gridlines.format.line.color.rgb = C(lt)
@@ -566,11 +533,7 @@ def research(f):
         axis.major_tick_mark = axis.minor_tick_mark = XL_TICK_MARK.NONE
         axis.format.line.fill.background()
     for j, ser in enumerate(chart.series):
-        color = (
-            [palette["Blue"], indigo, violet][j]
-            if key == "radii"
-            else [indigo, violet][j]
-        )
+        color = [indigo, violet][j]
         ser.format.line.color.rgb = C(color)
         ser.format.line.width = Pt(2.3)
         ser.smooth = False
@@ -579,7 +542,6 @@ def research(f):
         ser.marker.style = [
             XL_MARKER_STYLE.CIRCLE,
             XL_MARKER_STYLE.SQUARE,
-            XL_MARKER_STYLE.TRIANGLE,
         ][j]
         ser.marker.size = 6
         fill(ser.marker.format.fill, color)
@@ -602,7 +564,7 @@ def lecture(f, i):
             854,
             110,
             body,
-            23.5 if i in (7, 11, 12, 13, 14, 15, 16, 17, 19, 21, 28, 30) else 25,
+            23.5 if i in (7, 11, 12, 13, 14, 15, 16, 17, 18, 19) else 25,
             anchor=MSO_ANCHOR.TOP,
         )
     maths = [args(l) for l in f.splitlines() if l.startswith((r"\Eq{", r"\Derive{"))]
@@ -614,7 +576,7 @@ def lecture(f, i):
         box(28, 94, 904, 48, commands(f, "Caption")[0][0], 25, indigo, align=center)
     if r"\Data{" in f:
         table(f, i)
-    if r"\Bars{" in f or r"\YearPlot{" in f or r"\Interaction{" in f:
+    if r"\Bars{" in f or r"\Crossings{" in f or r"\Interaction{" in f:
         plot(f, i)
 
 

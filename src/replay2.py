@@ -1,4 +1,5 @@
-from refit import *
+from common import R, T, b, pd, tu
+from refit import Window
 
 p, s, rf, v = b.load_data()
 o = pd.read_csv(T / "tuning_results.csv", index_col=0)

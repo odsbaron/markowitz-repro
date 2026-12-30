@@ -1,4 +1,8 @@
-from common import *
+import hashlib
+import json
+
+from common import INPUTS, ROOT, R, np, pd
+from table1_audit import check_replication
 
 
 def table(n):
@@ -7,10 +11,7 @@ def table(n):
 
 for p, h in json.loads((ROOT / "reference/sources.json").read_text()).items():
     assert hashlib.sha256((INPUTS / p).read_bytes()).hexdigest() == h, p
-t = table("T1")
-assert len(t) == 48 and t.groupby("strategy").size().eq(6).all()
-assert t[["paper", "local", "delta"]].notna().all().all()
-assert np.allclose(t.local - t.paper, t.delta)
+matches = check_replication(ROOT / "comparison/T1.csv", results=R)
 for j in [*range(1, 9), 10, 11, 14]:
     d = json.loads((R / f"m{j}.json").read_text())
     assert (
@@ -30,7 +31,16 @@ for k, file in [("independent_cvxpy", "direct_fit21"), ("independent_cone", "fit
     d = pd.read_csv(R / (file + ".csv"))
     assert f[k].count() == 8 * len(d) and d.best.sum() == 1
 assert table("F3").query("strategy!='Refit'").delta.count() == 162
-assert table("F4").shape[0] == 4436 and not table("F4").isna().any().any()
+timing = table("F4")
+assert len(timing) == 4436 and not timing.isna().any().any()
+wall = timing[["wall_cvxpy", "wall_solver", "wall_other"]]
+assert np.isfinite(wall).all().all() and wall.ge(0).all().all()
+np.testing.assert_allclose(wall.sum(axis=1), timing.wall_total, atol=1e-12, rtol=0)
+negative = (timing.native_other < 0).sum()
+if negative:
+    print(
+        f"Native timing residual negative on {negative} dates. Use wall_* for time shares."
+    )
 a = table("T2")
 assert (
     a.repeats.tolist() == [30] * 7 + [1, 1]
@@ -43,7 +53,7 @@ assert len(pd.read_csv(R / "ledger.csv")) == 9
 assert len(table("risk_check")) == 9
 print(
     "Source checksums OK. T1",
-    t.display_match.sum(),
+    matches,
     "/ 48. F1-F4 checked. T2 n =",
     a.optimal.sum(),
 )

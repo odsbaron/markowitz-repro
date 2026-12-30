@@ -1,4 +1,4 @@
-from common import *
+from common import REPO, ROOT, R, b, np, params, pd, utils
 
 p, s, rf, v = b.load_data()
 print("rowcount", len(p), p.index[[0, -1]], p.shape)

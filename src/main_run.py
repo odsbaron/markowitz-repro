@@ -1,4 +1,8 @@
-from common import *
+import collections
+import sys
+import time
+
+from common import R, b, cp, g0, gamma, names, np, params, pd, record, ta, target, tu
 
 i = int(sys.argv[1])
 start = time.monotonic()

@@ -1,10 +1,11 @@
 """Generate vector plots and Office plot data from the same audited estimates."""
 
-from pathlib import Path
-import sys
 import json
-import pandas as pd
+import sys
+from pathlib import Path
+
 import matplotlib
+import pandas as pd
 
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
@@ -74,7 +75,7 @@ ax.annotate(
     r"$\lambda^* = $" + f"{cross:.3f}",
     xy=(cross, yc),
     xytext=(cross - 0.47, yc + 0.47),
-    arrowprops=dict(arrowstyle="-", color=ink, lw=0.75),
+    arrowprops={"arrowstyle": "-", "color": ink, "lw": 0.75},
     color=ink,
 )
 ax.set(

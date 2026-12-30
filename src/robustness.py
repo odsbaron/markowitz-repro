@@ -3,10 +3,10 @@
 import argparse
 import itertools
 import os
-from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = range(1, 11)
@@ -53,6 +53,7 @@ def run(config):
             env=env,
             stdout=log,
             stderr=subprocess.STDOUT,
+            check=False,  # Collect all failures before reporting the batch.
         )
     print(config, result.returncode, flush=True)
     return result.returncode

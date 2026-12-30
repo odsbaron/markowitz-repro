@@ -1,6 +1,6 @@
 """New diagnostic. Recover pre-spread target weights from holdings; compute both risk definitions."""
 
-from common import *
+from common import ROOT, R, b, names, np, pd, utils
 
 p, s, rf, v = b.load_data()
 p = p.iloc[1250:]
@@ -39,16 +39,16 @@ for i in range(9):
     L = abs(w).sum(1)
     T = abs(z).sum(1) / 2
     d = pd.DataFrame(
-        dict(
-            nominal_pct=risk,
-            worst_pct=wc,
-            gross=L,
-            turnover=T,
-            peak_trade=np.max(abs(z), axis=1),
-            min_weight=w.min(1),
-            max_weight=w.max(1),
-            cash=1 - w.sum(1),
-        ),
+        {
+            "nominal_pct": risk,
+            "worst_pct": wc,
+            "gross": L,
+            "turnover": T,
+            "peak_trade": np.max(abs(z), axis=1),
+            "min_weight": w.min(1),
+            "max_weight": w.max(1),
+            "cash": 1 - w.sum(1),
+        },
         index=dates,
     )
     if i == 1:

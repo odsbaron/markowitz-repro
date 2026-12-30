@@ -1,4 +1,6 @@
-from common import *
+import json
+
+from common import ROOT, R, T, cols, names, np, params, pd
 
 D = ROOT / "reference"
 C = ROOT / "comparison"
@@ -36,15 +38,15 @@ def positions():
         for j, c in enumerate(cols):
             x = ref.iloc[i, j]
             y = metric(i)[j]
-            line = dict(
-                strategy=names[i],
-                metric=c,
-                unit="%" if j in [0, 1, 5] else "ratio",
-                paper=x,
-                local=y,
-                delta=y - x,
-                display_match=same(x, y, j),
-            )
+            line = {
+                "strategy": names[i],
+                "metric": c,
+                "unit": "%" if j in [0, 1, 5] else "ratio",
+                "paper": x,
+                "local": y,
+                "delta": y - x,
+                "display_match": same(x, y, j),
+            }
             if i in [4, 5, 6, 7] and (R / f"tight{i}.json").exists():
                 u = json.loads((R / f"tight{i}.json").read_text())[c]
                 line.update(tight=u, tight_delta=u - x)
@@ -148,11 +150,10 @@ def graph2():
     rows = []
     for j in range(1, max(45, len(exact), len(run)) + 1):
         for col in orig:
-
-            def num(w):
-                return w.at[j, col] if j in w.index else np.nan
-
-            x, y, z, v, bv, cv = map(num, [orig, code, path, run, direct, exact])
+            x, y, z, v, bv, cv = (
+                frame.at[j, col] if j in frame.index else np.nan
+                for frame in (orig, code, path, run, direct, exact)
+            )
             rows.append(
                 [j, col, x, y, z, v, bv, cv, y - x, z - x, v - x, bv - x, cv - x]
             )
