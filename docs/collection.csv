@@ -1,8 +1,8 @@
 ﻿仓库相对路径,类别,来源与改动,字节数,SHA-256
 .python-version,d02d214 原件,.python-version,5,7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d
-README.md,说明文档,README.md,2588,068c226534900278b3ffd1a0802679ada4e090e23f413584e00ec5f37e23157e
-README.zh-CN.md,说明文档,README.zh-CN.md,2517,5e2d86dd8696cb1bfe30a409d555ce90d842cd3bb413457dc25b3eddf4d43963
-article.html,排版与图表,scripts/build_article.py · report/Report.tex,119247,78cba414babec2bc7a691852b428eda915bde3ada456f740524944924b03cff1
+README.md,说明文档,README.md,3024,4d53e7e6ec17b5511211196146dc7d481403ac14f67f14f7a4b011acd317e004
+README.zh-CN.md,说明文档,README.zh-CN.md,2853,ff7cc68c9662f411cb0a8ab3d55e15a226097eb6e21787bea73495b625e61357
+article.html,排版与图表,scripts/build_article.py · report/Report.tex,119253,e2918196acef392276ab470019cfc2ab642336e7fb9516eb13d3ef5fb0c0e403
 docs/drawdown.svg,排版与图表,evidence/drawdown.csv,43835,b7c607fdf10167de04623752a882f1d47b79faffb7a7e56cd6cd350dfafcfb8b
 docs/guide-zh.html,网页,docs/guide-zh.html,11954,1a3569a9f090117413ae8db0a33df522f96740227bab9090cff37d95445efb97
 docs/history/compare.html,历史底稿,2026-12-23 逐项对照.md，转为 HTML 并更新链接，校对研究口径,10495,2b3bbe9ed330e21c30f5444b09a5907afc11f2243a65992671a9753fe93bc96c
@@ -29,15 +29,19 @@ docs/history/tables/risk_check.csv,2026-12-23 原件,Markowitz精读与复现/co
 docs/history/tables/signal.csv,2026-12-23 原件,Markowitz精读与复现/results/signal.csv,696,adadf9202550eff1e6a0575f3a0ecf2276c9b2c7cb3a76b03dcbf8ae8dd05ca4
 docs/history/tables/windows.csv,2026-12-23 原件,Markowitz精读与复现/results/windows.csv,1693,d2d04cc22515282938785597e40969faefafb4529078d02ee5f683ffe40b95c3
 docs/index.html,网页,docs/index.html,11100,8fee9719a96131029d5d21be426552dd2fe14fc1d4e66193b4ac3e0a68a09c16
-docs/materials.md,说明文档,docs/materials.md,7016,79aed47f31bac8b052af7e63527560ca766a50d8bf4fc9502cf8017d290315c4
+docs/materials.md,说明文档,docs/materials.md,7372,c2ba710476d6502d94f4b08d78fdbfb8d9e42a4a249287ccb061c00e0bcdf38b
 docs/replication-audit.html,网页,docs/replication-audit.html,17901,2e5f72dd1ac6352875daaf08737073c4cb6849080138f4327d61609f60b5b13b
 docs/replication-audit.md,说明文档,docs/replication-audit.md,10503,f9f03a3a794918ce63332f7b9459b88efd3ba979f5839b8741cab4daa92b7680
 docs/replication.svg,排版与图表,evidence/replication.csv,56732,62db3bff20643f9cf799a44687873f135ceda6aea08592f51446bb433ab31b8c
-docs/reproduce.md,说明文档,docs/reproduce.md,7103,8507247ba0692b2562b95506e073963433385c86cd10ae9879c6ab3cdc5e3d64
+docs/reproduce.md,说明文档,docs/reproduce.md,7268,3355d8d5de9103e4401d552fb11cedba6fd59d38d666a7f65667c60721c18b74
 docs/reproduction.md,说明文档,docs/reproduction.md,13077,8fa018ba658533adf7167c38a65457d355605cd4e8e6df6a0bba46718e7d9bb6
 docs/risk-choice.svg,排版与图表,evidence/windows.csv · evidence/scaling.csv,71283,c1797576cc53b026fc8c46f612923c0652df632ceb9015e63e5fb7078af85245
 docs/site/article.css,网页源文件,docs/site/article.css,10387,aaed680aa549e3b16edb3ffa0614862e64bbb670ae17421eb6e03837f0935bba
 docs/site/article.js,网页源文件,docs/site/article.js,7479,3ed1c4084e901d861a29c1e18d146fd9f04b4ec1c0776428b3f4f2e2cefd3cc3
+docs/site/deck-loss.js,网页源文件,docs/site/deck-loss.js,2492,50fb3c6d66320a7d4b4bc23fc432d1304e1a9fd215886ad85a247084960bd0fa
+docs/site/deck.css,网页源文件,docs/site/deck.css,18659,dcadc6e320617f8c870898604d58e2198b3b1570e32196a725f85ee0df578d81
+docs/site/deck.html.j2,网页源文件,docs/site/deck.html.j2,17337,b5b3accccecd7a1737e478c8c0dd746927ca4a4bb773004d5682931d05cbf955
+docs/site/deck.js,网页源文件,docs/site/deck.js,9986,9d8ff3692f25cd6acda32550df6b415ac45ca8efe8330d715586f2e5d818a544
 docs/site/figures/annual.svg,网页矢量图,scripts/build_article.py · report/,59882,dba44a9e7b3aed87142e3caa682efb1edd0f723c085616f8d662d1e77daaaed9
 docs/site/figures/asymmetric.svg,网页矢量图,scripts/build_article.py · report/,45364,9a2fe13b2f8aae8ef1fc5e860dca5221c866026c516d94424cd7f19091eb14ed
 docs/site/figures/drawdowns.svg,网页矢量图,scripts/build_article.py · report/,278182,beb9607c4a2b54b5c91b430986b2c4aca99402aa1174cb096c7fc86c6216edde
@@ -51,7 +55,7 @@ docs/site/figures/rolling.svg,网页矢量图,scripts/build_article.py · report
 docs/site/figures/summaryplot.svg,网页矢量图,scripts/build_article.py · report/,55275,e8bca007b384e001681f19be1cd48adb4ac440a0ca6efcba2412a605e8c35ec3
 docs/site/mark.svg,图标,docs/site/mark.svg,238,3e3b7157e8dd8ed9cc4f8403214da0bc0e7dcf2697eb97cb01a0abb3cf00a65c
 docs/site/overview-zh.inc,网页源文件,docs/site/overview-zh.inc,7187,321b11ebb0979966db9f1a067ab5649f299fb79006761e4edfff7fd03f226a5f
-docs/site/overview.inc,网页源文件,docs/site/overview.inc,7104,9dd9fe141efdbbf1808ca8468f54fbd7b5b8277679bd85201b58ee2e606478b5
+docs/site/overview.inc,网页源文件,docs/site/overview.inc,7143,475d1433e72317d2060627f55dfc05544a517d0cc8ba6b5fb9992fcba5a5bdce
 evidence/annual.csv,d02d214 原件,evidence/annual.csv,1596,87cd4a7d697fbafff6f8ab355b431a930835c820947b0a713d041dc589fb5f02
 evidence/contrasts.csv,d02d214 原件,evidence/contrasts.csv,8013,12ab1c1620c92738a8f8b42ae8b04ad674e36092f20d1e25edae9a93e89234fc
 evidence/drawdown.csv,d02d214 原件,evidence/drawdown.csv,4742,ec495f74b1db317fb7da06b4943679535684151d823f12bb4f23c17854186d36
@@ -64,7 +68,8 @@ evidence/scaling_mechanism.csv,d02d214 原件,evidence/scaling_mechanism.csv,153
 evidence/scaling_pairs.csv,d02d214 原件,evidence/scaling_pairs.csv,1979,46b2c048d16554b9e9c677a0bc45cbaa10c71b3aaf494084f9048866fd1e56f8
 evidence/turnover.csv,d02d214 原件,evidence/turnover.csv,419,d784b08234693b45dbccf9b6383e30a3aea99a65cc956c361f550ff98a4ae367
 evidence/windows.csv,d02d214 原件,evidence/windows.csv,15384,36e95e652413672a933d03335e8cd93d748d06c76411ed29a4822f304bb87b51
-index.html,排版与图表,scripts/build_site.py · evidence/*.csv,20292,6b40146a8c634ba70ff1bf9f7f4ede294189611974a1d48a3ec9f6299853e802
+index.html,排版与图表,scripts/build_deck.py · presentation/ · evidence/*.csv,109789,73878461a96b9d7ce179d491cc8c0a8b24063b9ab5641446a32d7e97279491c3
+overview.html,排版与图表,scripts/build_site.py · evidence/*.csv,20337,1ee32f0ecf4a57cdb5d9e516ecb8a6b608f4bbdc2e0fe8a024f649b379cfb9ea
 presentation/Portfolio_Risk.pdf,排版与图表,presentation/Portfolio_Risk.tex,686760,551b4629f2f1c5e8bbfced4f7f55e1a7a8062e5b4b5195de846be3bfd97bbe4d
 presentation/Portfolio_Risk.pptx,排版与图表,presentation/build_pptx.py · Portfolio_Risk.tex,170279,da7584d5efa530ac0eb50fa170f053a984cdb6ed82d0d78ae3bd398cde210969
 presentation/Portfolio_Risk.tex,排版源文件,presentation/Portfolio_Risk.tex,14173,5759af2c6b8444903c9159129ee1231410d91148c7e45b2b9fbc1badcb54495d
@@ -103,7 +108,12 @@ report/study_figures.py,代码与测试,report/study_figures.py,4282,e96bab1b49e
 run.sh,d02d214 原件,run.sh,2795,1c60fdd2642c769c6d5cc43a1dbf6b4f15f1458f8d702930975d8603bf1601ba
 scripts/build_article.py,代码与测试,scripts/build_article.py,8769,bfdef378a02492a5039e1d7d64c5fc33dc3a16f9dc3df8c3c906c89c6a3badb9
 scripts/build_collection.py,代码与测试,scripts/build_collection.py,5081,59e9329464307f8d41f4c5918077f18b3c58c548d259ab66f2cbb1d5a79e471a
-scripts/build_site.py,代码与测试,scripts/build_site.py,12901,f86bd51dffd964b068e8def48444cabd4cc2508b4efb7ffa0110535970d51f17
+scripts/build_deck.py,代码与测试,scripts/build_deck.py,2243,5d90dd968a4f9e4adb895ec37d19ed7779345ba646030a27e5e50a54bb80171d
+scripts/build_site.py,代码与测试,scripts/build_site.py,12923,4dd2765f4496cc6de386cebb88209817020db8bfd613988232a4a682f2d77024
+scripts/deck_concepts.py,代码与测试,scripts/deck_concepts.py,9705,826bc67d79c3c50fb5d63805cbb42fb64069d94761420350f0b5ed8a06c3349a
+scripts/deck_data.py,代码与测试,scripts/deck_data.py,4883,1b7413352560a92634ec12887396c0a0000d544edb84d84bbdde63841dfef6cd
+scripts/deck_figures.py,代码与测试,scripts/deck_figures.py,11466,298777288184f80a556f0b240ea79fe228ce876420617cd6021357bb22f458d4
+scripts/deck_loss.py,代码与测试,scripts/deck_loss.py,6044,58161875a51fa798f4a5d369313db959277c86ac55cd8d3906b49804b7d52b9a
 scripts/fetch.py,d02d214 原件,scripts/fetch.py,3049,ce0e35f4de604331fe02a9ef29b1112abc3d714791e49abdc84ab4d575085438
 scripts/full.sh,d02d214 原件,scripts/full.sh,745,f5a7263f0f4c45e644cf58fa2b7bd172f0d40a1c0187006af93702b67d7bf798
 scripts/main.sh,d02d214 原件,scripts/main.sh,172,9d7edba8ff1b84582638a37e4dbf42909c380f97a05b99ba56a60e4c955c5b3e
@@ -145,13 +155,14 @@ src/testcone.py,d02d214 原件,src/testcone.py,2245,f434f0428b6504a431bc7905a404
 src/tune_exact.py,d02d214 原件,src/tune_exact.py,1653,63d921a3510168612db890f7c46c8e568bf7052a7d58395801d9ba4e32538f50
 src/verify.py,d02d214 原件,src/verify.py,1638,f49b6b0cef8aa20a9e20875ab4b7beedf2b4074b37953f85f3b4baf6300aec22
 src/weight_replay.py,d02d214 原件,src/weight_replay.py,1512,ce2f0a897bd227e1a717d6d10f4c9710ff6e30222f58c3ac611a6b068bcd245e
+tests/test_deck_data.py,代码与测试,tests/test_deck_data.py,8566,9c36fcbdddaefed8207914d9a63ae1327f8ba90294fc5c63bc2c3874a7be2d72
 tests/test_drawdown.py,代码与测试,tests/test_drawdown.py,1930,c6317742aeb0426afeca554db4f0b13c8e4c209cd877b0857af292949c1bce16
 tests/test_evidence.py,代码与测试,tests/test_evidence.py,7155,c5d1df4c095edc2d1e5df15b87baa2a1cf591d7410d570b5b40b2093d23aca98
 tests/test_ledger_audit.py,代码与测试,tests/test_ledger_audit.py,5051,9ebc723e731484400e7d4fc8f3fc5653fcfa53d9250ce8d4c77623617440ad4b
 tests/test_moments.py,代码与测试,tests/test_moments.py,1589,f07ac9d68091a4c8ae1e5f7e763a1b1326261976e27557c7273c49b3f4562fea
 tests/test_presentation.py,代码与测试,tests/test_presentation.py,8304,e0ed573f04602e8b5dee30f3ddaf9afc10d690c45cbdcefd91e3ea4d8b918649
-tests/test_publication.py,代码与测试,tests/test_publication.py,8230,bcc4b2b7498f5423d9004baa53272181d354b0a74ba2768aa76a4807dc58812e
+tests/test_publication.py,代码与测试,tests/test_publication.py,9592,0a82e5cdf89e4f69d8cd4b22b8334f73a2140110ee505c1ca2b0ced20b7fec33
 tests/test_table1_audit.py,代码与测试,tests/test_table1_audit.py,3353,63f09d18df6a4122403828378d8eddd96504d9ec49e3a19ad1b065f3518ac1f0
 tests/test_weight_replay.py,代码与测试,tests/test_weight_replay.py,1450,6a0cebd6e98e39f19c6d9302f12b290ed285e0f51935a86c07095810a58aabd4
 uv.lock,d02d214 原件,uv.lock,71424,6b7ef48ec3fea50c9a0eb65d1e5306d4c60acdd501cb96e16dbe2ca80ef0a476
-zh.html,排版与图表,scripts/build_site.py · evidence/*.csv,20604,6374db618c62a98d2a40175e74141e933a3fab9025f1a27bef2e3f4ea4dc3738
+zh.html,排版与图表,scripts/build_site.py · evidence/*.csv,20607,08dfc100119913201f2bb771dd9f5a3a4720553799e815899137f74c0c21ff52

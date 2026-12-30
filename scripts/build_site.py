@@ -1,4 +1,4 @@
-"""Build the English article and bilingual interactive overview. No network, JavaScript framework, or data API required."""
+"""Build the English presentation, full article and bilingual interactive overviews."""
 
 import csv
 import json
@@ -79,9 +79,9 @@ def render_page(title, authors, toc, article, english):
  <div class="masthead">
   <a class="brand" href="index.html">{nav_labels("金融优化", "Financial Optimization")} <i>/</i> MARKOWITZ</a>
   <nav aria-label="Main">
-   <a href="{nav_labels("zh", "index")}.html#abstract">{nav_labels("研究摘要", "Overview")}</a>
+   <a href="{nav_labels("zh", "overview")}.html#abstract">{nav_labels("研究摘要", "Overview")}</a>
    <a href="article.html">{nav_labels("英文全文", "Full article")}</a>
-   <a href="{nav_labels("zh", "index")}.html#materials">{nav_labels("复现资料", "Materials")}</a>
+   <a href="{nav_labels("zh", "overview")}.html#materials">{nav_labels("复现资料", "Materials")}</a>
    <a href="{REPO}">GitHub ↗</a>
   </nav>
  </div>
@@ -102,7 +102,7 @@ def render_page(title, authors, toc, article, english):
   </article>
  </div>
 </main>
-<footer><a href="{nav_labels("index", "zh")}.html">{nav_labels("English edition", "Chinese edition")}</a><a href="#top">{nav_labels("返回页首", "Back to top")} ↑</a></footer>
+<footer><a href="{nav_labels("overview", "zh")}.html">{nav_labels("English edition", "Chinese edition")}</a><a href="#top">{nav_labels("返回页首", "Back to top")} ↑</a></footer>
 </body>
 </html>
 """
@@ -350,9 +350,13 @@ def main():
     toc, article = render_article(source)
     export_figures()
     (ROOT / "article.html").write_text(render_page(title, authors, toc, article, True))
-    for english, name in [(True, "index.html"), (False, "zh.html")]:
+    for english, name in [(True, "overview.html"), (False, "zh.html")]:
         toc, article = overview(english)
         (ROOT / name).write_text(render_page(title, authors, toc, article, english))
+
+    import build_deck
+
+    build_deck.main()
 
 
 if __name__ == "__main__":

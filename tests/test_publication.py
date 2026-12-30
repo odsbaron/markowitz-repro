@@ -2,6 +2,7 @@
 
 import csv
 import json
+import re
 import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -48,7 +49,7 @@ class PublicationTests(unittest.TestCase):
         cls.report = ROOT / "report" / "Report.pdf"
         cls.zh = (ROOT / "zh.html").read_text(encoding="utf-8")
         cls.zh_readme = (ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
-        cls.index = (ROOT / "index.html").read_text(encoding="utf-8")
+        cls.overview = (ROOT / "overview.html").read_text(encoding="utf-8")
         cls.article = (ROOT / "article.html").read_text(encoding="utf-8")
         cls.readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
@@ -58,7 +59,7 @@ class PublicationTests(unittest.TestCase):
         with path.open(encoding="utf-8-sig", newline="") as stream:
             total = sum(1 for _ in csv.DictReader(stream))
         for name, text in {
-            "index": self.index,
+            "English overview": self.overview,
             "README": self.readme,
             "report": pdf_page(self.report, 2),
             "article": self.article.partition('id="abs"')[2].partition("</section>")[0],
@@ -98,8 +99,9 @@ class PublicationTests(unittest.TestCase):
 
         with self.subTest(document="article"):
             self.assertEqual(html_rows(self.article, "tab:scaling"), full)
-        with self.subTest(document="index"):
-            self.assertEqual(html_rows(self.index, "scaling"), slides)
+        with self.subTest(document="English overview"):
+            self.assertEqual(html_rows(self.overview, "scaling"), slides)
+        with self.subTest(document="Chinese overview"):
             self.assertEqual(html_rows(self.zh, "scaling"), chinese)
         # Read native cells so values elsewhere on the slide cannot mask a swap.
         with self.subTest(document="pptx"):
@@ -160,7 +162,7 @@ class PublicationTests(unittest.TestCase):
             for seed in range(1, 11)
         }
         self.assertEqual(len(monthly), 205)
-        for overview in (self.index, self.zh):
+        for overview in (self.overview, self.zh):
             embedded = overview.split('id="observations">')[1].split("</script>")[0]
             self.assertEqual(
                 json.loads(embedded), {"costs": expected, "months": monthly}
@@ -188,3 +190,31 @@ class PublicationTests(unittest.TestCase):
                             self.assertTrue(source.samples == bound.samples)
                         position += 1
             self.assertEqual(position, len(combined))
+
+    def test_web_presentation(self):
+        html = (ROOT / "index.html").read_text()
+        pages = re.findall(
+            r'<section id="slide-(\d+)"[^>]*>(.*?)</section>', html, re.DOTALL
+        )
+        self.assertEqual([int(key) for key, _ in pages], list(range(1, 21)))
+        by_id = dict(pages)
+        self.assertEqual(by_id["9"].count('class="match"'), 39)
+        self.assertEqual(by_id["9"].count('class="miss"'), 9)
+        self.assertIn("23.02 pp", by_id["12"])
+        self.assertIn("49.70%", by_id["12"])
+        self.assertIn("26.68%", by_id["12"])
+        for target in re.findall(r'href="article\.html#([^"]+)"', html):
+            self.assertIn(f'id="{target}"', self.article)
+
+        def embedded(source, name):
+            return json.loads(source.split(f'id="{name}">')[1].split("</script>")[0])
+
+        payload = embedded(html, "deck-data")
+        overview = embedded(self.overview, "observations")
+        self.assertEqual(payload["months"], overview["months"])
+        self.assertEqual(payload["windows"], overview["costs"])
+        self.assertEqual(len(payload["notes"]), 18)
+        self.assertEqual(
+            set(embedded(html, "old-anchors")),
+            set(re.findall(r'\bid="([^"]+)"', self.overview)),
+        )

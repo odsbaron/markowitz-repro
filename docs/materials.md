@@ -4,7 +4,7 @@
 
 ## 阅读与排练
 
-[中文交互导读](https://odsbaron.github.io/markowitz-repro/zh.html) · [英文全文与矢量图](https://odsbaron.github.io/markowitz-repro/article.html)
+[英文网页演示](https://odsbaron.github.io/markowitz-repro/) · [中文交互导读](https://odsbaron.github.io/markowitz-repro/zh.html) · [英文交互导读](https://odsbaron.github.io/markowitz-repro/overview.html) · [英文全文与矢量图](https://odsbaron.github.io/markowitz-repro/article.html)
 
 | 资料 | 合订本页码 | 主要内容 |
 | --- | --- | --- |
@@ -14,7 +14,7 @@
 
 下载合订本后，点击第 4 页的页码可跳到对应的公式、图表和附录。以下页码均按各自原稿标示。
 
-[下载仓库 ZIP](https://github.com/odsbaron/markowitz-repro/archive/refs/heads/main.zip) 并解压。从根目录打开 [`zh.html`](../zh.html) 阅读中文版，或从 [`article.html`](../article.html) 阅读英文全文。原[资料索引](index.html)仍可按问题查找报告、汇报和结果表。[排练页](../presentation/Rehearsal-zh.html)支持三人计时，包含全部投影片、逐页讲稿和 26 道答辩题，也可单独下载使用。
+[下载仓库 ZIP](https://github.com/odsbaron/markowitz-repro/archive/refs/heads/main.zip) 并解压。打开根目录的 [`index.html`](../index.html) 演示 20 页英文幻灯片，打开 [`zh.html`](../zh.html) 或 [`overview.html`](../overview.html) 阅读中英文导读，打开 [`article.html`](../article.html) 阅读英文全文。原[资料索引](index.html)仍可按问题查找报告、汇报和结果表。[排练页](../presentation/Rehearsal-zh.html)支持三人计时，包含全部投影片、逐页讲稿和 26 道答辩题，也可单独下载使用。
 
 [论文精读](history/reading.html)、[逐项对照](history/compare.html)和[缩仓与超标成本](history/scaling.html)保留了早期实验记录。其 [20 张附表](history/tables/)单列在历史资料中，未计入 `bash run.sh check` 的 12 张结果表。原论文和上游代码通过外链查阅。[报告资料清单](collection.csv)列出文件来源、大小及 SHA-256。
 
@@ -73,7 +73,7 @@ uv run --frozen python presentation/build_rehearsal.py
 
 ### 更新网页与合订本
 
-网页由 GitHub Pages 从 `main` 根目录发布。请保留 `.nojekyll`。英文全文从报告的 LaTeX 源文件生成，公式使用浏览器原生 MathML。中文版从 [导读正文](site/overview.inc) 和 [实验数据](../evidence/) 生成，图表无需远程脚本。
+网页由 GitHub Pages 从 `main` 根目录发布。请保留 `.nojekyll`。英文全文从报告的 LaTeX 源文件生成，公式使用浏览器原生 MathML。交互导读使用[中文模板](site/overview-zh.inc)、[英文模板](site/overview.inc)和[实验数据](../evidence/)。最后由[演示构建脚本](../scripts/build_deck.py)生成首页 `index.html`。
 
 在仓库根目录运行 `uv run --frozen python scripts/build_site.py`。除项目锁定的依赖外，还需要 Pandoc、XeLaTeX、TikZ、standalone 和报告字体。先更新报告的六幅独立 PDF 图，网页构建会把它们与三幅行内插图导出为 SVG。使用 `uv run --frozen python -m http.server 8000 --bind 127.0.0.1` 在本地预览。
 

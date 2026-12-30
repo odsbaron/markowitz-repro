@@ -1,6 +1,6 @@
 # Reproducing the portfolio experiments
 
-[Overview](../index.html) · [Full article](../article.html) · [Report PDF](../report/Report.pdf) · [Published results](../evidence/)
+[Web presentation](../index.html) · [Overview](../overview.html) · [Full article](../article.html) · [Report PDF](../report/Report.pdf) · [Published results](../evidence/)
 
 Run `check` to verify the published summaries, `smoke` to test the optimizer or `study` to reproduce the scaling comparison. Use `full` for the separate replication of Boyd et al. (2024).
 
@@ -79,7 +79,6 @@ The published pages open locally. Rebuilding them requires Pandoc and XeLaTeX wi
 uv run --frozen python scripts/build_site.py
 ```
 
-The build updates `index.html`, `article.html`, `zh.html` and `docs/site/figures/` from the report source, existing plots and published CSVs.
-
+The build updates the full article (`article.html`), the English and Chinese interactive overviews (`overview.html` and `zh.html`) and `docs/site/figures/`. It then calls [build_deck.py](../scripts/build_deck.py) to generate the 20-slide presentation at `index.html`.
 
 For a release, run `uv run --frozen python presentation/build_rehearsal.py` after rebuilding the slides. It exports vector previews to both rehearsal pages. To print the Chinese guide and bind it to the report and slides, use `uv run --frozen --with playwright python scripts/build_collection.py` with Google Chrome and Kaiti SC installed. The two standalone English PDFs and the website can be read without those tools.

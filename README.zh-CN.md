@@ -1,6 +1,6 @@
 # Markowitz 复现与鲁棒投资组合优化
 
-[**在线阅读**](https://odsbaron.github.io/markowitz-repro/zh.html) · [英文全文](https://odsbaron.github.io/markowitz-repro/article.html) · [4 页中文导读](report/Guide-zh.pdf) · [26 页报告](report/Report.pdf) · [20 页汇报](presentation/Portfolio_Risk.pdf) · [可编辑 PPTX](presentation/Portfolio_Risk.pptx) · [50 页合订本](report/Markowitz-Collection.pdf)
+[**中文交互导读**](https://odsbaron.github.io/markowitz-repro/zh.html) · [英文网页演示](https://odsbaron.github.io/markowitz-repro/) · [英文全文](https://odsbaron.github.io/markowitz-repro/article.html) · [4 页中文导读](report/Guide-zh.pdf) · [26 页报告](report/Report.pdf) · [20 页汇报](presentation/Portfolio_Risk.pdf) · [可编辑 PPTX](presentation/Portfolio_Risk.pptx) · [50 页合订本](report/Markowitz-Collection.pdf)
 
 用 CVXPY 和 Clarabel 复现 Boyd 等人的 [Markowitz Portfolio Construction at Seventy](https://web.stanford.edu/~boyd/papers/pdf/markowitz.pdf)。按原文显示精度核对[表 1 的 48 项结果](evidence/replication.csv)，**39 项一致**，[9 项有差异](report/Guide-zh.pdf#page=2)。
 
@@ -36,4 +36,6 @@ bash run.sh check
 
 [三人讲稿与 26 道答辩题](presentation/Speaker_Notes.md) · [报告与汇报说明](docs/materials.md) · [下载仓库 ZIP](https://github.com/odsbaron/markowitz-repro/archive/refs/heads/main.zip)
 
-解压后用浏览器打开根目录的 `zh.html` 离线阅读，或打开 `presentation/Rehearsal-zh.html` 计时排练。
+[演示第 12 页](https://odsbaron.github.io/markowitz-repro/#slide-12)对比缩仓与重新优化。用 `←`、`→` 翻页，空格前进，`F` 全屏，`S` 打开幻灯片列表，`N` 查看讲稿，`R` 重播，`Z` 放大图表。
+
+解压后用浏览器打开 `index.html` 演示，打开 `zh.html` 阅读中文导读，或打开 `presentation/Rehearsal-zh.html` 计时排练。

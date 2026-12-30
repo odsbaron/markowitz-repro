@@ -1,0 +1,236 @@
+{% macro icon(name) -%}
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-{{name}}"/></svg>
+{%- endmacro %}
+{% macro slide(n, title, subtitle, source, anchor, visual='') %}
+<section id="slide-{{n}}" class="slide" aria-roledescription="slide" aria-labelledby="title-{{n}}">
+  <div class="heading">
+    <h2 id="title-{{n}}">{{ title }}</h2>
+    <p>{{ subtitle }}</p>
+  </div>
+  <div class="body">
+    <div class="visual">{{ visual if visual else fig[n]|safe }}</div>
+    <aside class="finding">{{ caller() }}</aside>
+  </div>
+  <div class="source">
+    <a href="article.html#{{ anchor }}" target="_blank" rel="noopener">{{ source }} {{icon("external")}}</a>
+    {% if n in fig %}<button type="button" data-zoom title="Enlarge chart (Z)">{{icon("zoom")}} <span>Enlarge</span></button>{% endif %}
+    <button type="button" data-replay title="Replay animation (R)">{{icon("replay")}} Replay</button>
+  </div>
+</section>
+{% endmacro %}
+{% macro summary(value, label, detail) %}
+<strong class="stat">{{value}}</strong><h3>{{label}}</h3><p>{{detail}}</p>
+{% endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Robust Portfolio Optimization · Markowitz</title>
+<meta name="description" content="A 20-slide presentation on mean and covariance uncertainty. Explore the risk budget, drawdowns and the cost of exceeding a volatility target.">
+<link rel="icon" href="docs/site/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="docs/site/deck.css">
+<script type="application/json" id="old-anchors">{{source_ids|tojson}}</script>
+<script defer src="docs/site/deck.js"></script>
+<script defer src="docs/site/deck-loss.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 2 1.8 5v15Q7 17 12 20q5-3 10.2 0V5Q17 2 12 6v14"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5zM14 2v6h6M9 12h7m-7 5h7"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M2 2h8v8H2zM14 2h8v8h-8zM2 14h8v8H2zM14 14h8v8h-8z"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6M6 10h8M10 6v8"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><path d="M13 3H4v18h15v-8M9 15l1-4L20 1l3 3-10 10-4 1z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M20.5 10a9 9 0 1 0-1 7M21 4v7h-7"/></symbol>
+</svg>
+<header>
+  <a href="#slide-1" class="brand"><img src="docs/site/mark.svg" alt="">Markowitz</a>
+  <span class="course">Financial Optimization</span>
+  <nav aria-label="Resources">
+    <a href="overview.html" title="Explore the interactive study">{{icon("book")}}Study</a>
+    <a class="paper" href="article.html" target="_blank" rel="noopener">{{icon("paper")}}Paper {{icon("external")}}</a>
+    <button id="full" aria-label="Full screen" title="Full screen (F)" aria-pressed="false">{{icon("full")}}</button>
+  </nav>
+</header>
+<main id="stage" aria-label="Presentation" aria-roledescription="carousel">
+<section id="slide-1" class="slide cover" aria-roledescription="slide" aria-labelledby="title-1">
+  <div class="identity">
+    <h1 id="title-1">Robust Portfolio <em>Optimization</em></h1>
+    <p>Mean and Covariance Uncertainty</p>
+    <div class="roster">
+    {% for name,number in roster %}
+      <span>{{name}}<small>{{number}}</small></span>
+    {% endfor %}
+    </div>
+    <div class="school">HSBC Business School, Peking University</div>
+  </div>
+  {{fig[1]|safe}}
+</section>
+
+{% call slide(2,"What does a 10% risk limit buy?", "Forecast limit and realized annual volatility · Seed 1","Table 3 · Four portfolio rules", "tab:four") %}
+  {{summary("%.2f pp"|format(d.vol.none-d.vol.both),"lower realized volatility","Can a proportional cut in every position achieve the same result?")}}
+{% endcall %}
+{% call slide(3,"Where the return line meets the risk limit","Two stocks and residual cash · Illustrative feasible weights","Theory · Equations 1–2","eq:weights") %}
+  <strong class="formula">Σ⁻¹μ</strong><h3>sets the direction</h3>
+  <p>The last point of contact gives the highest forecast return. The risk budget sets the scale.</p>
+{% endcall %}
+{% call slide(4,"Forecast errors pull in opposite directions","A long position loses when its return falls. A short loses when its return rises.","Theory · Equation 3","eq:mean") %}
+  <strong class="formula">μᵀw − ρᵀ|w|</strong><h3>worst-case return</h3>
+  <p>Both errors can hit their limits at once. A common error bound penalizes total absolute exposure.</p>
+{% endcall %}
+{% call slide(5,"One shock reaches the variance bound","Give each volatility the sign of its position. Multiply the vector by its transpose.","Theory · Equations 4–5","eq:risk") %}
+  <strong class="formula">Δ* = ηvvᵀ</strong><h3>a rank-one shock</h3>
+  <p>This positive semidefinite shock reaches every adverse bound. It adds <span class="math">η(sᵀ|w|)²</span> to variance.</p>
+{% endcall %}
+{% call slide(6,"Two sources of risk share one budget","The optimizer subtracts a mean penalty and limits stressed volatility.","Joint optimization · Equation 6","eq:joint") %}
+  {{summary("10%","stressed volatility","Add the two squared components, then take the square root. The optimizer enforces this bound with one cone constraint.")}}
+{% endcall %}
+{% call slide(7,"Scaling keeps stock proportions fixed","Two-stock illustration · The risk limit is 10% and the starting risk is 20%.","Proportional scaling · Equation 7","eq:scale") %}
+  {{summary("½","of each position","Cash takes the balance. Reoptimization can also change the mix of the two stocks.")}}
+{% endcall %}
+{% call slide(8,"The forecast looks five returns ahead","74 stocks · 4,436 rebalances · September 2006 to September 2023","Simulation design · Equation 8","eq:forecast") %}
+  <h3>A controlled simulation</h3>
+  <p>Every rule gets the same forecast noise within a seed. Future returns and full-sample variance make the signal unavailable in real time.</p>
+{% endcall %}
+
+{% set matrix %}
+<table class="matrix" aria-label="Replication results at published precision">
+  <thead><tr><th scope="col">Rule</th>{% for metric in metrics %}<th scope="col">{{metric}}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for label, row in d.matrix %}
+    <tr class="appear" style="--delay:{{loop.index0 * 95}}ms"><th scope="row">{{label}}</th>
+    {% for same in row %}
+      <td class="{{'match' if same else 'miss'}}" aria-label="{{'Match' if same else 'Difference'}}">{{'✓' if same else '×'}}</td>
+    {% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endset %}
+{% call slide(9, matches ~ " of 48 estimates match the paper","✓ Match at printed precision · × Difference","Appendix C · All nine discrepancies","mismatches",matrix) %}
+  <strong class="stat">24.45%</strong><h3>turnover-limited drawdown</h3>
+  <p>The paper reports 25.0%. Tighter tolerances left the gap unchanged.</p>
+{% endcall %}
+
+{% set factorial %}
+<table class="factor" aria-label="Annualized realized volatility at seed one">
+<thead><tr><th></th><th scope="col">Covariance off</th><th scope="col">Covariance on</th></tr></thead>
+<tbody>
+{% for label, arms in [("Mean off",["none","cov"]),("Mean on",["mean","both"])] %}
+<tr><th scope="row">{{label}}</th>
+{% for arm in arms %}<td class="appear" style="--delay:{{['none','mean','cov','both'].index(arm)*300}}ms">{{"%.2f%%"|format(d.vol[arm])}}</td>{% endfor %}
+</tr>
+{% endfor %}
+</tbody></table>
+{% endset %}
+{% call slide(10,"Switch each protection on and off","Realized annual volatility under the same 10% forecast limit · Seed 1","Tables 1 and 3 · Model comparison","tab:four",factorial) %}
+  {{summary("17,744","optimal solves","Read across each row to isolate covariance protection. Read down each column to isolate the mean penalty.")}}
+{% endcall %}
+{% call slide(11,"Covariance protection drives the decline","Realized annual volatility · Seed 1 · Differences use unrounded estimates.","Figure 1 · Interaction","fig:interact") %}
+  <strong class="stat">{{"%+.2f"|format((d.vol.none-d.vol.cov)-(d.vol.mean-d.vol.both))}} pp</strong>
+  <h3>interaction</h3>
+  <p>The decline is {{"%.2f"|format(d.vol.none-d.vol.cov)}} points without a mean penalty and {{"%.2f"|format(d.vol.mean-d.vol.both)}} with it. All ten seeds give a positive interaction.</p>
+{% endcall %}
+{% call slide(12,"Reoptimization reduced the deepest loss","Worst daily drawdown in each month · Seed 1","Table 5 · 205 months","tab:scaling") %}
+  <strong class="stat">{{"%.2f"|format(d.scaling.scaled_none[1]-d.scaling.cov[1])}} pp</strong><h3>smaller maximum drawdown</h3>
+  <p>Realized volatility rose from {{"%.2f%%"|format(d.scaling.scaled_none[0])}} to {{"%.2f%%"|format(d.vol.cov)}}. More windows exceeded 10%.</p>
+{% endcall %}
+{% call slide(13,"Less leverage can allow more nominal risk","Average daily shares of stressed variance · Seed 1","Risk budget · Equations 9–10","eq:balance") %}
+  {{summary("44,359","of 44,360 comparisons","Nominal risk rose in all but one. A smaller uncertainty term leaves more room for nominal variance when the risk limit binds.")}}
+{% endcall %}
+{% call slide(14,"Tracking improves despite more overshoots","Mean distance from 10% in percentage points · 4,184 overlapping windows of 252 returns · Seed 1","Table 4 · Mean absolute deviations","tab:track") %}
+  {{summary("77.84%","of windows closer to target","Joint protection reduced shortfall by 0.163 points and added 0.089 to overshoot. Both averages include zeros.")}}
+{% endcall %}
+{% call slide(15,"When does the preferred rule change?","Loss equals mean shortfall plus λ times mean overshoot · Seed 1 · 252 returns per window","Figure 4 · Fixed portfolio paths","fig:asym") %}
+  <div class="control"><label for="cost-input">Overshoot cost</label>
+  <strong class="stat">λ = <output id="cost-value" for="cost-input">2.00</output></strong>
+  <input id="cost-input" type="range" min="0" max="4" step="0.01" value="2"></div>
+  <p id="cost-result" aria-live="polite">Covariance only wins by 0.01478 pp.</p>
+{% endcall %}
+{% call slide(16,"The threshold varies across forecasts","Break-even overshoot cost by noise seed · All ten simulations share one market history.","Table 6 · Paired comparisons","tab:seeds") %}
+  <strong class="stat" id="seed-wins">6 / 10</strong><h3>joint wins at λ = 2</h3>
+  <div class="control"><label for="length-input">Window</label>
+    <select id="length-input">{% for n in [126,252,504] %}<option value="{{n}}"{{' selected' if n == 252}}>{{n}} returns</option>{% endfor %}</select></div>
+  <p id="seed-result" aria-live="polite">Break-even costs range from 1.799 to 4.452.</p>
+{% endcall %}
+{% call slide(17,"Execution can narrow the margin","Break-even overshoot cost · Hold shares or trade on 157 repeated rows · Seed 1","Table D3 · 252-return windows","tab:crossings") %}
+  {{summary("0.00247 pp","smallest winning margin","At twice the cost, covariance alone wins in all four cases. Financing continues even when shares stay fixed.")}}
+{% endcall %}
+
+{% set decisions %}
+<div class="decisions">
+  <div class="appear"><h3>Ceiling</h3><p>To avoid overshoots, scale the basic portfolio.</p><div class="dots" aria-hidden="true">{% for i in range(10) %}<i class="appear" style="--delay:{{i*66}}ms"></i>{% endfor %}</div><b>0 of 10 seeds had an overshoot</b></div>
+  <div class="appear" style="--delay:.56s"><h3>Target</h3><p>To stay close to 10%, reoptimize the weights.</p><div class="dots" aria-hidden="true">{% for i in range(10) %}<i class="appear" style="--delay:{{560+i*66}}ms"></i>{% endfor %}</div><b>10 of 10 seeds tracked more closely</b></div>
+</div>
+{% endset %}
+{% call slide(18,"Is 10% a ceiling or a target?","Two objectives lead to different choices · Ten paired forecast seeds · 252-return windows","Discussion · Tables 3–6","discussion",decisions) %}
+  <h3>The trade-off</h3><p>Reoptimization reduced drawdowns but overshot more often. Future information, survivor selection and omitted market impact limit the conclusion to this simulation.</p>
+{% endcall %}
+
+{% set proof %}
+<ol class="proof">
+  <li class="appear">At a positive optimum <i>w</i>, suppose <span class="math">g(w) &lt; τ</span>.</li>
+  <li class="appear" style="--delay:.42s">Scale by <span class="math">k = τ / g(w) &gt; 1</span>. Cash absorbs the change.</li>
+  <li class="appear" style="--delay:.84s">Then <span class="math">g(kw) = τ</span> and <span class="math">f(kw) = kf(w) &gt; f(w)</span>. This contradicts optimality.</li>
+</ol>
+{% endset %}
+{% call slide(19,"Why the risk limit binds","Appendix · Positive definite covariance, a positive risk budget and unrestricted cash.","Appendix B · KKT conditions","kkt",proof) %}
+  <strong class="formula">g(w) = τ</strong><h3>at a positive optimum</h3><p>Both stressed risk <i>g</i> and net forecast return <i>f</i> scale in direct proportion to the weights.</p>
+{% endcall %}
+{% set references %}
+<ol class="references">
+  <li class="appear"><a href="https://doi.org/10.1111/j.1540-6261.1952.tb01525.x">Markowitz (1952)</a><span> · Portfolio Selection</span></li>
+  <li class="appear" style="--delay:.15s"><a href="https://doi.org/10.1287/moor.28.1.1.14260">Goldfarb &amp; Iyengar (2003)</a><span> · Robust Portfolio Selection Problems</span></li>
+  <li class="appear" style="--delay:.3s"><a href="https://doi.org/10.1111/1540-6261.00580">Jagannathan &amp; Ma (2003)</a><span> · Risk Reduction in Large Portfolios</span></li>
+  <li class="appear" style="--delay:.45s"><a href="https://web.stanford.edu/~boyd/papers/pdf/markowitz.pdf">Boyd et al. (2024)</a><span> · Markowitz Portfolio Construction at Seventy</span></li>
+  <li class="appear" style="--delay:.6s"><a href="https://github.com/cvxgrp/markowitz-reference/tree/db09a5c9e36c5002e616517f1884a22756c2db20">Stanford CVX Group</a><span> · Reference implementation at <code>db09a5c9</code></span></li>
+</ol>
+{% endset %}
+{% call slide(20,"References and research materials","Appendix · Paper references follow the January 5, 2024 manuscript.","Full bibliography","references",references) %}
+  <div class="files">
+    <a href="report/Report.pdf">Report PDF {{icon("external")}}</a>
+    <a href="presentation/Portfolio_Risk.pptx" download>Editable PowerPoint {{icon("external")}}</a>
+    <a href="presentation/Portfolio_Risk.pdf">Slides PDF {{icon("external")}}</a>
+    <a href="presentation/Rehearsal.html">Rehearsal and Q&amp;A {{icon("external")}}</a>
+    <a href="https://github.com/odsbaron/markowitz-repro">Data and code {{icon("external")}}</a>
+    <a href="zh.html">Chinese edition {{icon("external")}}</a>
+  </div>
+{% endcall %}
+</main>
+<footer>
+  <nav class="segments" aria-label="Jump to slide"></nav>
+  <div class="toolbar">
+    <div class="tools">
+      <button id="slides" aria-label="Slides" title="Slides (S)" aria-haspopup="dialog">{{icon("grid")}}<span>Slides</span></button>
+      <button id="notes" aria-label="Notes" title="Speaker notes (N)" aria-haspopup="dialog">{{icon("notes")}}<span>Notes</span></button>
+    </div>
+    <span class="count" aria-live="polite" aria-atomic="true">01 / 20</span>
+    <div class="arrows">
+      <button id="prev" aria-label="Previous slide" title="Previous slide (←)">{{icon("left")}}</button>
+      <button id="next" aria-label="Next slide" title="Next slide (→)">{{icon("right")}}</button>
+    </div>
+  </div>
+</footer>
+<dialog id="zoom" aria-labelledby="zoom-title">
+  <div class="dialog-head"><h2 id="zoom-title"></h2><button data-close aria-label="Close enlarged chart">{{icon("close")}}</button></div>
+  <div class="big-figure" tabindex="0"></div>
+</dialog>
+<dialog id="chooser" aria-labelledby="list-title">
+  <div class="dialog-head"><h2 id="list-title">Slides</h2><button data-close aria-label="Close slides">{{icon("close")}}</button></div>
+  <nav aria-label="Table of contents"></nav>
+  <p class="hint">← → Navigate &nbsp; · &nbsp; Space Advance &nbsp; · &nbsp; F Full screen &nbsp; · &nbsp; N Notes &nbsp; · &nbsp; R Replay &nbsp; · &nbsp; Z Enlarge</p>
+</dialog>
+<dialog id="speaker" aria-labelledby="script-title">
+  <div class="dialog-head"><h2 id="script-title">Speaker notes</h2><button data-close aria-label="Close notes">{{icon("close")}}</button></div>
+  <p id="timing"></p><p id="script"></p>
+  <div class="note-tools"><a id="original" target="_blank" rel="noopener">PDF slide {{icon("external")}}</a>
+  <a href="presentation/Rehearsal.html" target="_blank" rel="noopener">Timed rehearsal {{icon("external")}}</a></div>
+</dialog>
+<script type="application/json" id="deck-data">{{ {"windows":d.windows,"notes":notes,"months":d.months}|tojson }}</script>
+</body>
+</html>

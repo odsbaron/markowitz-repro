@@ -1,6 +1,6 @@
-# Robust portfolio optimization
+# Robust Portfolio Optimization
 
-[**Interactive study**](https://odsbaron.github.io/markowitz-repro/) · [Full article](https://odsbaron.github.io/markowitz-repro/article.html) · [Report PDF](report/Report.pdf) · [Slides](presentation/Portfolio_Risk.pdf) · [PowerPoint](presentation/Portfolio_Risk.pptx) · [Chinese edition](README.zh-CN.md)
+[**Web presentation**](https://odsbaron.github.io/markowitz-repro/) · [Interactive study](https://odsbaron.github.io/markowitz-repro/overview.html) · [Full article](https://odsbaron.github.io/markowitz-repro/article.html) · [Report PDF](report/Report.pdf) · [Slides PDF](presentation/Portfolio_Risk.pdf) · [PowerPoint](presentation/Portfolio_Risk.pptx) · [Chinese edition](README.zh-CN.md)
 
 We replicated eight portfolio rules from [Boyd et al. (2024)](https://web.stanford.edu/~boyd/papers/pdf/markowitz.pdf) using CVXPY and Clarabel. **39 of 48** estimates matched Table 1 at the published precision. We report [all nine discrepancies](https://odsbaron.github.io/markowitz-repro/article.html#mismatches).
 
@@ -34,4 +34,6 @@ The check verifies 12 published tables and three chart datasets without download
 
 ## Present or read offline
 
-[Download the repository](https://github.com/odsbaron/markowitz-repro/archive/refs/heads/main.zip) and unzip it. Open [index.html](index.html) for the study or [Rehearsal.html](presentation/Rehearsal.html) for the 20 slides, timed speaker notes and 26 questions. The [50-page collection](report/Markowitz-Collection.pdf) includes a four-page Chinese guide, the English report and the slides.
+The 20-slide web presentation supports direct links such as [slide 12](https://odsbaron.github.io/markowitz-repro/#slide-12) for the scaling comparison. Use `←` and `→` to navigate or `Space` to advance. Press `F` for full screen, `S` for the slide list, `N` for notes, `R` to replay and `Z` to enlarge a chart.
+
+[Download the repository](https://github.com/odsbaron/markowitz-repro/archive/refs/heads/main.zip) and unzip it. Open [index.html](index.html) to present, [overview.html](overview.html) to explore the study or [Rehearsal.html](presentation/Rehearsal.html) for timed speaker notes and 26 questions. The [50-page collection](report/Markowitz-Collection.pdf) includes a four-page Chinese guide, the English report and the slides.

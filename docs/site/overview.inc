@@ -54,9 +54,9 @@
 <h2><span>05</span>Research materials</h2>
 <dl class="files">
 <dt>Study</dt><dd><a href="article.html">Full article</a><a href="report/Report.pdf">Report (26 pages)</a><a href="article.html#references">References</a><a href="article.html#appendix">Methods and disclosure</a></dd>
-<dt>Talk</dt><dd><a href="presentation/Portfolio_Risk.pdf">Slides (20 pages)</a><a href="presentation/Portfolio_Risk.pptx" download>Editable PowerPoint</a><a href="presentation/Rehearsal.html">Rehearsal and Q&amp;A</a></dd>
+<dt>Talk</dt><dd><a href="index.html">Web presentation</a><a href="presentation/Portfolio_Risk.pdf">Slides (PDF)</a><a href="presentation/Portfolio_Risk.pptx" download>Editable PowerPoint</a><a href="presentation/Rehearsal.html">Rehearsal and Q&amp;A</a></dd>
 <dt>Replication</dt><dd><a href="https://github.com/odsbaron/markowitz-repro/blob/main/docs/reproduce.md">Run the experiments</a><a href="https://github.com/odsbaron/markowitz-repro/tree/main/evidence">12 data tables</a><a href="reference/sources.json">Input checksums</a><a href="https://web.stanford.edu/~boyd/papers/pdf/markowitz.pdf">Original paper</a></dd>
 <dt>Chinese</dt><dd><a href="zh.html">Interactive guide</a><a href="report/Guide-zh.pdf">Four-page guide</a><a href="report/Markowitz-Collection.pdf">Bilingual collection</a></dd>
 </dl>
-<p class="note">To read offline, <a href="https://github.com/odsbaron/markowitz-repro/archive/refs/heads/main.zip">download and unzip the repository</a> and open <code>index.html</code>. External references require an internet connection.</p>
+<p class="note">To read offline, <a href="https://github.com/odsbaron/markowitz-repro/archive/refs/heads/main.zip">download and unzip the repository</a> and open <code>overview.html</code>. External references require an internet connection.</p>
 </section>
